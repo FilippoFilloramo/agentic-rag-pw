@@ -1,0 +1,427 @@
+{
+ "nome": "fixed-lessicale-k5",
+ "configurazione": {
+  "vista": "fixed",
+  "recupero": "lessicale",
+  "rerank": false,
+  "k": 5
+ },
+ "data": "2026-12-17T15:03:55",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.619,
+  "mrr": 0.4762,
+  "ndcg_at_k": 0.3134
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6696
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.75,
+   "mrr": 0.5625,
+   "ndcg_at_k": 0.566
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 0.8,
+   "mrr": 0.55,
+   "ndcg_at_k": 0.3194
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 0.8,
+   "mrr": 0.6,
+   "ndcg_at_k": 0.2761
+  }
+ },
+ "latenza_ms": {
+  "mediana": 67.6,
+  "massima": 104.8,
+  "totale": 1320.1
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 1881,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 104.8,
+   "chunks": [
+    "fixed:tub:00495",
+    "fixed:tub:00010",
+    "fixed:pagamenti:00127",
+    "fixed:antiriciclaggio:00042",
+    "fixed:pagamenti:00126"
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6131471927654584,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 89.5,
+   "chunks": [
+    "fixed:tub:00705",
+    "fixed:tub:00704",
+    "fixed:tub:00709",
+    "fixed:antiriciclaggio:00042",
+    "fixed:pagamenti:00126"
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 57.9,
+   "chunks": [
+    "fixed:antiriciclaggio:00395",
+    "fixed:antiriciclaggio:00396",
+    "fixed:tub:00174",
+    "fixed:pagamenti:00127",
+    "fixed:pagamenti:00131"
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 44.5,
+   "chunks": [
+    "fixed:pagamenti:00065",
+    "fixed:pagamenti:00066",
+    "fixed:tub:00833",
+    "fixed:tub:00983",
+    "fixed:tub:01116"
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 33.1,
+   "chunks": [
+    "fixed:pagamenti:00196",
+    "fixed:pagamenti:00199",
+    "fixed:pagamenti:00200",
+    "fixed:pagamenti:00178",
+    "fixed:pagamenti:00184"
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 45.7,
+   "chunks": [
+    "fixed:antiriciclaggio:00396",
+    "fixed:antiriciclaggio:00175",
+    "fixed:tub:00932",
+    "fixed:antiriciclaggio:00012",
+    "fixed:tub:00987"
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 51.0,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:00113",
+    "fixed:tub:01075",
+    "fixed:tub:00116",
+    "fixed:tub:00127"
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.43067655807339306,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 87.4,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:00113",
+    "fixed:tub:01075",
+    "fixed:tub:00114",
+    "fixed:tub:01067"
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6131471927654584,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 45.5,
+   "chunks": [
+    "fixed:tub:00705",
+    "fixed:tub:00745",
+    "fixed:pagamenti:00169",
+    "fixed:tub:00000",
+    "fixed:tub:00740"
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 67.8,
+   "chunks": [
+    "fixed:tub:00518",
+    "fixed:antiriciclaggio:00058",
+    "fixed:tub:00924",
+    "fixed:antiriciclaggio:00059",
+    "fixed:antiriciclaggio:00057"
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 95.2,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:00089",
+    "fixed:tub:00113",
+    "fixed:tub:00127",
+    "fixed:tub:01067"
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 90.3,
+   "chunks": [
+    "fixed:tub:00043",
+    "fixed:tub:00044",
+    "fixed:tub:00091",
+    "fixed:tub:00116",
+    "fixed:tub:00090"
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.2640681225725909,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 90.9,
+   "chunks": [
+    "fixed:tub:00199",
+    "fixed:tub:00044",
+    "fixed:tub:00067",
+    "fixed:tub:00107",
+    "fixed:tub:00116"
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 67.6,
+   "chunks": [
+    "fixed:tub:00037",
+    "fixed:tub:00019",
+    "fixed:antiriciclaggio:00093",
+    "fixed:tub:00116",
+    "fixed:tub:00724"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 58.8,
+   "chunks": [
+    "fixed:tub:00058",
+    "fixed:tub:00199",
+    "fixed:pagamenti:00143",
+    "fixed:tub:00033",
+    "fixed:tub:00044"
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 67.8,
+   "chunks": [
+    "fixed:tub:00176",
+    "fixed:tub:00199",
+    "fixed:tub:00058",
+    "fixed:tub:00175",
+    "fixed:tub:00179"
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 67.9,
+   "chunks": [
+    "fixed:tub:00058",
+    "fixed:tub:00199",
+    "fixed:tub:00068",
+    "fixed:tub:00723",
+    "fixed:tub:00059"
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 86.6,
+   "chunks": [
+    "fixed:tub:00058",
+    "fixed:tub:00199",
+    "fixed:tub:00033",
+    "fixed:tub:00044",
+    "fixed:tub:00055"
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 26.0,
+   "chunks": [
+    "fixed:tub:00518",
+    "fixed:tub:00204",
+    "fixed:tub:00205",
+    "fixed:tub:00210",
+    "fixed:tub:00249"
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 10,
+   "latenza_ms": 18.7,
+   "chunks": [
+    "fixed:pagamenti:00000",
+    "fixed:pagamenti:00001",
+    "fixed:pagamenti:00008",
+    "fixed:pagamenti:00002",
+    "fixed:pagamenti:00006"
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 23.1,
+   "chunks": [
+    "fixed:pagamenti:00001",
+    "fixed:pagamenti:00002",
+    "fixed:pagamenti:00031",
+    "fixed:tub:00014",
+    "fixed:pagamenti:00006"
+   ]
+  }
+ ],
+ "paragone": "fixed-vettoriale-k5"
+}

@@ -1,0 +1,93 @@
+{
+ "intervallo": [
+  1,
+  19
+ ],
+ "conti": {
+  "L-01": {
+   "fixed": 5,
+   "hierarchical": 3
+  },
+  "L-02": {
+   "fixed": 2,
+   "hierarchical": 2
+  },
+  "L-03": {
+   "fixed": 6,
+   "hierarchical": 5
+  },
+  "L-04": {
+   "fixed": 11,
+   "hierarchical": 5
+  },
+  "L-05": {
+   "fixed": 7,
+   "hierarchical": 5
+  },
+  "G-01": {
+   "fixed": 6,
+   "hierarchical": 5
+  },
+  "G-02": {
+   "fixed": 7,
+   "hierarchical": 5
+  },
+  "G-03": {
+   "fixed": 1,
+   "hierarchical": 1
+  },
+  "G-04": {
+   "fixed": 2,
+   "hierarchical": 2
+  },
+  "G-05": {
+   "fixed": 7,
+   "hierarchical": 5
+  },
+  "C-01": {
+   "fixed": 1,
+   "hierarchical": 1
+  },
+  "C-02": {
+   "fixed": 1,
+   "hierarchical": 1
+  },
+  "C-03": {
+   "fixed": 2,
+   "hierarchical": 1
+  },
+  "C-04": {
+   "fixed": 1,
+   "hierarchical": 1
+  },
+  "Q-01": {
+   "fixed": 6,
+   "hierarchical": 5
+  },
+  "Q-02": {
+   "fixed": 11,
+   "hierarchical": 5
+  },
+  "Q-03": {
+   "fixed": 2,
+   "hierarchical": 1
+  },
+  "Q-04": {
+   "fixed": 1,
+   "hierarchical": 1
+  },
+  "Q-05": {
+   "fixed": 5,
+   "hierarchical": 3
+  },
+  "B-01": {
+   "fixed": 10,
+   "hierarchical": 9
+  },
+  "B-02": {
+   "fixed": 1,
+   "hierarchical": 1
+  }
+ },
+ "fuori": []
+}

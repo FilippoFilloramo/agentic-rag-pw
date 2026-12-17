@@ -10,7 +10,9 @@ from src.llm.client import LLMProvider
 from src.llm.embedding import Embedder, FastEmbedEmbedder, OpenAIEmbedder
 from src.llm.openai_provider import OpenAIProvider
 from src.llm.replay import ReplayProvider
+from src.llm.rerank import FastEmbedReranker, Reranker
 from src.observability.cost_tracker import CostTracker, Listino
+from src.services.rag_config import RAGConfig
 
 
 @cache  # un client per processo: tiene il suo pool di connessioni
@@ -70,3 +72,11 @@ def embedder_per_comando(tracker: CostTracker | None) -> Embedder:
         Listino.da(settings),
         tracker,
     )
+
+@cache  # un gigabyte di modello: uno per processo, e solo se una configurazione lo chiede
+def _reranker() -> FastEmbedReranker:
+    return FastEmbedReranker(settings.reranker_model, settings.fastembed_cache_path)
+
+
+def get_reranker(cfg: RAGConfig) -> Reranker | None:
+    return _reranker() if cfg.rerank else None

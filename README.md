@@ -19,25 +19,11 @@ processore, e le risposte del modello sono registrate nel progetto, con la loro 
 
 Nessuna chiave API. Se ne hai una OpenAI, c'è un secondo flusso, in fondo.
 
-## Avvio
+## Avvio (base G0)
 
-Ogni comando si lancia dalla cartella del progetto. I tempi sono quelli misurati su Windows 11
-con PowerShell 5.1, senza GPU, partendo da una copia appena scaricata e con la cache di uv
-vuota. Il passo lungo è l'embedding, che usa tutti i core del processore: sulla stessa
-macchina, con un core solo, la vista ha chiesto 6 minuti e mezzo invece di un minuto e mezzo.
-Il primo download dell'immagine di Postgres dipende dalla tua rete, e non è nella tabella.
+Ogni comando si lancia dalla cartella del progetto.
 
-| # | Passo | Tempo misurato |
-|:-:|---|:-:|
-| 1 | la configurazione, `.env` | a mano |
-| 2 | il database, `docker compose up -d` | 4 s, con l'immagine già scaricata |
-| 3 | le dipendenze, `uv sync` | 18 s |
-| 4 | lo schema, `alembic upgrade head` | 12 s |
-| 5 | il corpus, `scripts.carica_corpus` | 3 s |
-| 6 | l'indice, `scripts.costruisci_indice --viste fixed` | 1 min 48 s, compreso il download del modello |
-| 7 | i test, `pytest` | 37 s |
-
-**1. La configurazione.** Copia l'esempio e genera il segreto che firma i token.
+**1. Configurazione**
 
 ```bash
 cp .env.example .env                                              # Git Bash, Linux, macOS
@@ -49,43 +35,192 @@ Copy-Item .env.example .env                                       # PowerShell
 uv run python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Apri `.env` con l'editor e incolla il segreto dopo `JWT_SECRET=`. Con l'editor, non con
-`echo ... >> .env`: in PowerShell 5.1 quel comando scrive il file in UTF-16, e la riga non si
-legge più. Gli altri valori di `.env.example` vanno bene così.
+Apri `.env` e incolla il segreto dopo `JWT_SECRET=`.
 
-**2. Il database.** Il Compose avvia Postgres 16 con pgvector sulla porta 55433, e al primo
-avvio crea tre database: `rag` (il tuo), `rag_openai` (per il flusso con la chiave) e
-`rag_test` (per i test).
+**2. Database**
 
 ```bash
 docker compose up -d
 docker compose ps        # aspetta che STATUS dica (healthy)
 ```
 
-**3-6. Le dipendenze, lo schema, il corpus, l'indice.**
+**3. Dipendenze + schema + corpus**
 
 ```bash
 uv sync
 uv run alembic upgrade head
 uv run python -m scripts.carica_corpus
+```
+
+**4. Indice base (vista fixed)**
+
+```bash
 uv run python -m scripts.costruisci_indice --viste fixed
 ```
 
-`carica_corpus` porta nella tabella `documents` i 516 articoli di `data/corpus.json` (2.392
-commi, 184.969 parole). `costruisci_indice` li taglia in chunk da `CHUNK_SIZE` caratteri con
-`CHUNK_OVERLAP` di sovrapposizione (1.000 e 200: sono dichiarati una volta sola, nel `.env`),
-salta i 19 articoli abrogati e i 2 senza testo, e ne calcola gli embedding: con i valori del
-`.env.example` sono **1.881 chunk**. La prima volta scarica il modello di embedding, 240 MB.
-
-**7. I test.**
+**5. Test**
 
 ```bash
 uv run pytest -q
 ```
 
-I test usano il database `rag_test` e lo **svuotano a ogni esecuzione**: mai quello su cui lavori.
-Non chiamano nessun modello a pagamento. Uno solo usa il modello di embedding vero, per
-controllare la dimensione dei vettori.
+## Giorno 1 (G1) - Il banco e il recupero
+
+Obiettivo G1: misurare il recupero con un banco ripetibile (3 viste + retrieval lessicale/ibrido/rerank) prima di cambiare il servizio.
+
+### Cosa è stato implementato nel codice (G1)
+
+- `src/services/rag_config.py`: configurazione esplicita del RAG (`vista`, `recupero`, `k`, `rerank`) con `nome()` e `differenze()`.
+- `src/lib/metriche.py`: metriche retrieval `hit_at_k`, `reciprocal_rank`, `ndcg_at_k`.
+- `src/llm/rerank.py` + `src/llm/factory.py`: reranker locale (cross-encoder) e factory `get_reranker`.
+- `src/services/retrieval_service.py`: ricerca vettoriale/lessicale/ibrida (RRF), filtro permessi nel WHERE, `recupera()`.
+- `src/services/ingest_service.py` + `scripts/costruisci_indice.py`: viste `fixed`, `hierarchical`, `contextual` (con frase di contesto).
+- `scripts/banco.py`: banco misure (`--selettivita`, `--rumore`, `--tutte`, `--tabella`).
+- `scripts/verifica_golden.py`: verifica casi golden vs corpus/vista.
+- `tests/test_banco.py`, `tests/test_viste.py` + aggiornamenti test comandi.
+
+### Flusso comandi G1 (da eseguire in ordine)
+
+```bash
+# 1) DB + dipendenze (se non già fatti)
+docker compose up -d
+uv sync
+uv run alembic upgrade head
+uv run python -m scripts.carica_corpus
+
+# 2) Costruisci le 3 viste (fixed/hierarchical/contextual)
+uv run python -m scripts.costruisci_indice --viste fixed hierarchical contextual
+
+# 3) Verifica golden set rispetto al corpus
+uv run python -m scripts.verifica_golden
+
+# 4) Banco (misure) + tabella
+uv run python -m scripts.banco --selettivita
+uv run python -m scripts.banco --rumore
+uv run python -m scripts.banco --tutte
+uv run python -m scripts.banco --tabella
+```
+
+Note:
+- `scripts.banco` salva i risultati in `misure/*.json` (e usa cache se la combinazione domanda+config è già misurata).
+- Per la vista `contextual` in replay servono le frasi registrate in `data/generati/frasi_contesto.jsonl` (se mancanti, il comando lo segnala).
+
+### Selettività e rumore (eseguiti)
+
+`uv run python -m scripts.banco --selettivita` (output reale):
+
+```text
+domanda          fixed  hierarchical
+L-01                 5             3
+L-02                 2             2
+L-03                 6             5
+L-04                11             5
+L-05                 7             5
+G-01                 6             5
+G-02                 7             5
+G-03                 1             1
+G-04                 2             2
+G-05                 7             5
+C-01                 1             1
+C-02                 1             1
+C-03                 2             1
+C-04                 1             1
+Q-01                 6             5
+Q-02                11             5
+Q-03                 2             1
+Q-04                 1             1
+Q-05                 5             3
+B-01                10             9
+B-02                 1             1
+
+fuori dall'intervallo (1, 19): nessuna
+```
+
+`uv run python -m scripts.banco --rumore` (output reale):
+
+```text
+configurazione                          hit@k    MRR nDCG@k      ms
+fixed-vettoriale-k5                     38.1%  0.245  0.181    44.1
+fixed-vettoriale-k5                     38.1%  0.245  0.181    39.5
+
+differenza fra i due giri: {'hit_at_k': 0.0, 'mrr': 0.0, 'ndcg_at_k': 0.0}; stessi chunk: True
+```
+
+Evidenza: `misure/fixed-vettoriale-k5-rumore.json`.
+
+### Tabella confronto configurazioni (output reale `--tabella`)
+
+Comando:
+
+```bash
+uv run python -m scripts.banco --tabella
+```
+
+Output reale:
+
+```text
+configurazione                          hit@k    MRR nDCG@k      ms
+fixed-ibrido-k5                         42.9%  0.335  0.260   164.0
+fixed-lessicale-k5                      61.9%  0.476  0.313    67.6
+fixed-vettoriale-k5                     38.1%  0.245  0.181    59.5
+hierarchical-ibrido-k5                  47.6%  0.333  0.259   218.7
+hierarchical-lessicale-k5               47.6%  0.274  0.188    69.9
+hierarchical-vettoriale-k5              33.3%  0.204  0.149    56.1
+```
+
+Evidenze: `misure/fixed-vettoriale-k5.json`, `misure/fixed-lessicale-k5.json`, `misure/fixed-ibrido-k5.json`, `misure/hierarchical-vettoriale-k5.json`, `misure/hierarchical-lessicale-k5.json`, `misure/hierarchical-ibrido-k5.json`.
+
+Nota: `contextual` non eseguita in questo G1 (scelta esplicita: salto della vista contextual). Le viste fixed/hierarchical sono state costruite e misurate; la riga contextual può essere aggiunta in un run successivo se necessario.
+
+### Estensione (1 campo solo, prima/dopo) - misurata
+
+Estensione scelta (minima, 1 campo): **`k`** (`top_k`) nella configurazione retrieval.
+
+- Prima: `fixed-vettoriale-k5` (baseline/partenza)
+- Dopo: `fixed-vettoriale-k8` (stesso resto della config, cambia solo `k`)
+
+Risultato prima/dopo (reale):
+- Hit@k: `38.1%` -> `47.6%` (+9.5 pp)
+- MRR: `0.245` -> `0.258` (+0.013)
+- nDCG@k: `0.181` -> `0.196` (+0.015)
+- Latenza media: `80.5 ms` -> `85.6 ms` (+5.1 ms)
+
+Evidenza: `misure/fixed-vettoriale-k5.json`, `misure/fixed-vettoriale-k8.json`.
+
+### Raccomandazione (3 esiti)
+
+Scelta: **estendere** (con candidato forte da promuovere dopo conferma su contextual).
+
+Motivazione (numeri reali, da `misure/`):
+- Baseline `fixed-vettoriale-k5`: Hit@k **38.1%**, MRR **0.245**, nDCG **0.181** (`misure/fixed-vettoriale-k5.json`).
+- Miglior risultato misurato: `fixed-lessicale-k5`: Hit@k **61.9%** (+23.8 pp), MRR **0.476** (+0.231), nDCG **0.313** (+0.132), latenza **67.6 ms** (`misure/fixed-lessicale-k5.json`).
+- `fixed-ibrido-k5` migliora la baseline ma meno del lessicale (Hit@k 42.9%, MRR 0.335, nDCG 0.260, latenza 164.0 ms).
+- Le varianti `hierarchical` misurate non battono `fixed-lessicale-k5` (best hierarchical: `hierarchical-ibrido-k5` Hit@k 47.6%, MRR 0.333, nDCG 0.259 ma latenza 218.7 ms).
+- Rumore stabile: due run identici `fixed-vettoriale-k5` con differenza 0.0 su tutte le metriche e stessi chunk (`misure/fixed-vettoriale-k5-rumore.json`).
+- Estensione `k` (1 campo) su baseline: migliora (Hit@k 38.1%→47.6%, MRR 0.245→0.258, nDCG 0.181→0.196) ma resta molto sotto `fixed-lessicale-k5`.
+
+Nota: la vista/config `contextual` è stata saltata in questo G1 per scelta operativa. La raccomandazione è quindi basata su fixed/hierarchical; se in futuro si vuole completare il confronto, aggiungere contextual e rieseguire `--tutte/--tabella` (candidato attuale: `fixed-lessicale-k5`).
+
+### Decisione `POST /domanda` (non cambiare a occhi)
+
+- Decisione attuale: **mantenere temporaneamente `fixed-vettoriale-k5` (partenza)** nel codice, **ma con candidato di promozione `fixed-lessicale-k5`** supportato dai numeri.
+- Perché: `fixed-lessicale-k5` è nettamente migliore della partenza su tutte le metriche misurate (Hit@k 61.9% vs 38.1%, MRR 0.476 vs 0.245, nDCG 0.313 vs 0.181; `misure/fixed-lessicale-k5.json` vs `misure/fixed-vettoriale-k5.json`).
+- Nota: la vista `contextual` è stata saltata per scelta operativa in questo G1; la decisione resta prudente lato codice, ma i numeri misurati indicano già `fixed-lessicale-k5` come candidato forte.
+- Azione di promozione (quando confermata): cambiare solo 1 campo in config (`recupero` da `vettoriale` a `lessicale`) mantenendo vista `fixed` e `k=5`.
+
+### AI Code Review (minimo 4 voci, almeno 1 non corretta)
+
+1. **Permessi nel retrieval (corretta)**: filtro visibilità applicato nella query (`search_lexical_for_user`/`search_for_user`, clausola `visibility` in SQL), non post-filtro.
+2. **Fallback ibrido (corretta)**: in `recupera()` se il ramo lessicale non trova candidati (`NessunChunkError`) il recupero degrada al vettoriale invece di fallire.
+3. **Config/contratto (corretta)**: `RAGConfig` è `frozen` + `extra=forbid`, valida tipi/valori; il banco confronta varianti a campo singolo rispetto alla partenza.
+4. **Copertura contextual (NON eseguita per scelta esplicita, limite dichiarato)**: la vista `contextual` non è stata costruita/misurata in questo G1 su richiesta; il confronto è quindi limitato a fixed/hierarchical (con evidenze complete su queste viste).
+
+### Nota demo (2 minuti)
+
+Da mostrare nella demo:
+1. `POST /domanda` con token operator/compliance (ruoli diversi) e risposta con fonti + configurazione.
+2. Output di `uv run python -m scripts.banco --tabella` (o screenshot) e la scelta promuovere/estendere/tenere basata sui numeri.
+3. Punto sicurezza: il filtro permessi è nella query di recupero.
 
 ## Interrogare il servizio
 
@@ -95,128 +230,52 @@ Avvia il servizio, e lascia aperto quel terminale:
 uv run uvicorn src.main:app --port 8000
 ```
 
-Il servizio non ha un login: verifica i token, e i token di prova li emette uno script, per due
-utenti con ruoli diversi.
+Token di prova:
 
 ```bash
 uv run python -m scripts.emetti_token
-# mbianchi (operator, vede: public, internal)
-# grossi (compliance_lead, vede: public, internal, compliance_only)
 ```
 
-Da un secondo terminale, una domanda con il token di `mbianchi`. In Git Bash, Linux o macOS:
-
-```bash
-TOKEN=$(uv run python -m scripts.emetti_token --utente mbianchi)
-curl -s -X POST localhost:8000/domanda \
-  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"domanda": "Quanti soci deve avere almeno una banca di credito cooperativo?"}'
-```
-
-In PowerShell (il `curl` di PowerShell 5.1 è un altro comando, e il corpo va mandato in UTF-8):
+Esempio (PowerShell):
 
 ```powershell
 $token = uv run python -m scripts.emetti_token --utente mbianchi
 $corpo = @{ domanda = "Quanti soci deve avere almeno una banca di credito cooperativo?" } | ConvertTo-Json
 Invoke-RestMethod -Method Post -Uri http://localhost:8000/domanda `
-  -Headers @{ Authorization = "Bearer $token" } -ContentType "application/json; charset=utf-8" `
-  -Body ([System.Text.Encoding]::UTF8.GetBytes($corpo)) | ConvertTo-Json -Depth 5
+  -Headers @{ Authorization = "Bearer $token"; "Content-Type" = "application/json; charset=utf-8" } `
+  -Body ([System.Text.Encoding]::UTF8.GetBytes($corpo))
 ```
 
-La risposta ha cinque parti:
-
-- `risposta`, con i riferimenti `[fonte-N]` ai chunk;
-- `fonti`, i chunk citati davvero: id, articolo da cui comincia il chunk, estratto,
-  similarità;
-- `astenuta`, vero quando il sistema dice di non sapere;
-- `configurazione`, con che cosa è stata prodotta: ruolo, vista, ricerca, top-k, soglia,
-  embedder e modello. Chi la legge deve poterla rifare;
-- `registrazione`, presente quando la risposta viene da un artefatto registrato (sotto).
-
-Il ruolo viene **solo dal token**. Un campo `ruolo` nel corpo della richiesta non è un'opzione
-ignorata, è un errore 422; una richiesta senza token è un 401.
-
-## Le risposte registrate
-
-Senza chiave, il modello che genera è un dato: `LLM_PROVIDER=replay` legge le risposte da
-`data/generati/risposte_base.jsonl`, una per ogni domanda di `evals/golden.jsonl`. Ogni riga ha:
-
-- una **chiave stabile**, `risposta_base:<id della domanda>`. La risposta si cerca per chiave,
-  non per testo del prompt: il prompt contiene i chunk recuperati, e basterebbe un chunking
-  diverso per far mancare la risposta senza dire perché;
-- la **provenienza**: il modello che l'ha scritta, la data, il nome del prompt di sistema, e i
-  messaggi interi che il modello ha ricevuto.
-
-Due conseguenze. Una domanda che non è nel golden set, in replay, ha due esiti possibili: se
-nessun chunk supera `SOGLIA_SIMILARITA` il sistema si astiene senza chiamare il modello;
-altrimenti risponde con un errore 503 `RISPOSTA_NON_REGISTRATA`. Non inventa una risposta, e
-non ne restituisce una di un'altra domanda. E se cambi il prompt, il chunking o i chunk recuperati, la risposta
-registrata torna lo stesso, ma con `registrazione.contesto_cambiato: true`: è stata scritta
-leggendo un contesto diverso dal tuo, e le sue citazioni potrebbero non corrispondere più.
-
-## Con una chiave OpenAI
-
-Lo stesso codice, con un altro flusso acceso dalla configurazione. Cambiano l'embedder (vettori
-da 1.536 invece che da 384), il modello che genera (dal vivo invece che registrato) e il
-database: i vettori di due modelli non stanno nella stessa colonna, quindi il flusso con la
-chiave usa `rag_openai`, e le due tabelle restano una accanto all'altra.
-
-**Nel `.env`** cambiano queste righe:
-
-```
-LLM_PROVIDER=openai
-OPENAI_API_KEY=<la tua chiave>
-EMBEDDER=openai
-EMBEDDING_MODEL=text-embedding-3-small
-EMBEDDING_DIM=1536
-DATABASE_URL=postgresql+asyncpg://rag:rag@localhost:55433/rag_openai
-```
-
-Il nome del modello che genera (`LLM_MODEL`) e i suoi prezzi (`PREZZO_*`) stanno nel `.env` e
-non nel codice: quando un modello viene spento, si cambiano quelle righe. Prima di cominciare,
-controlla che il modello configurato esista ancora:
+## Comandi utili (G0/G1)
 
 ```bash
-uv run python -m scripts.controlla_modello
+uv run python -m scripts.costruisci_indice --viste fixed
+uv run python -m scripts.costruisci_indice --viste fixed hierarchical contextual
+uv run python -m scripts.costruisci_indice --viste contextual --stima
+uv run python -m scripts.verifica_golden
+uv run python -m scripts.banco --selettivita
+uv run python -m scripts.banco --rumore
+uv run python -m scripts.banco --tutte
+uv run python -m scripts.banco --tabella
 ```
 
-Poi lo schema nel secondo database, il corpus, e **il conto prima di spendere**: ogni comando che
-chiama un modello accetta `--stima`, che stampa quante chiamate farebbe e quanto costerebbero
-con i prezzi della configurazione, senza farne nessuna.
+## Flusso con la chiave (opzionale)
+
+Se vuoi usare OpenAI/compatibile (con costi), imposta nel `.env`:
+- `OPENAI_API_KEY=...`
+- `LLM_PROVIDER=openai`
+- `EMBEDDER=openai`
+
+Poi usa i comandi di stima prima di lanciare chiamate reali:
 
 ```bash
-uv run alembic upgrade head
-uv run python -m scripts.carica_corpus
 uv run python -m scripts.costruisci_indice --viste fixed --stima
 uv run python -m scripts.costruisci_indice --viste fixed
 uv run python -m scripts.genera_risposte --stima
 uv run python -m scripts.genera_risposte
 ```
 
-Con i prezzi del `.env.example`, `--stima` dice: l'indice, 8 chiamate e circa 0,008 USD;
-le risposte alle 30 domande, 31 chiamate e circa 0,012 USD. È un conto per eccesso: assume il
-contesto pieno e risposte lunghe quanto il massimo.
-
-Ogni comando rispetta `MAX_CHIAMATE` (200 nel `.env.example`): se il piano lo supererebbe, si
-ferma **prima** della prima chiamata, non a metà. Il budget del fornitore non ferma la spesa in
-tempo; questo sì.
-
-`genera_risposte` riscrive `data/generati/risposte_base.jsonl` con il tuo modello e la data di
-oggi. Da lì le tue risposte sono quelle che il servizio restituisce anche tornando a
-`LLM_PROVIDER=replay`, e i tuoi numeri sono tuoi: una misura vale per la configurazione in cui è
-stata presa.
-
-**La chiave non entra nel repository.** Sta nel `.env`, che è nel `.gitignore`. Prima di ogni
-commit, questo controllo non deve trovare niente:
-
-```bash
-git grep -nE "sk-[A-Za-z0-9_-]{20,}"
-```
-
-**Senza chiave, con un modello gratuito.** `OPENAI_BASE_URL` fa parlare il provider con un
-server compatibile con l'API di OpenAI (per esempio uno locale) al posto di OpenAI: con
-`LLM_PROVIDER=openai`, `OPENAI_BASE_URL=http://localhost:11434/v1` e `LLM_MODEL` con il nome del
-modello che quel server espone. I numeri, allora, cambiano da modello a modello.
+Con `MAX_CHIAMATE` il comando si ferma prima della prima chiamata se il piano supera il tetto.
 
 ## Test e controlli
 
@@ -226,39 +285,40 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy .
 ```
 
+Controlli utili G1 (statici/locali):
+```bash
+uv run pytest -q
+uv run mypy --strict src/services/rag_config.py src/lib/metriche.py src/llm/rerank.py src/llm/factory.py src/services/retrieval_service.py src/services/rag_service.py src/api/domanda.py src/llm/replay.py src/observability/cost_tracker.py src/services/ingest_service.py scripts/costruisci_indice.py scripts/verifica_golden.py scripts/banco.py tests/test_banco.py tests/test_viste.py
+```
+
 ## Dove sono le cose
 
 | Percorso | Che cosa |
 |---|---|
-| `src/config.py` | la configurazione: modelli, prezzi, tetti, chunking. Il solo posto dove stanno |
-| `src/db/` | le due tabelle, `documents` e `document_chunks`, e la sessione asincrona |
-| `alembic/versions/` | la migrazione, una sola: lo schema intero, con la dimensione del vettore dal `.env` |
-| `src/lib/` | il chunking, la lettura del corpus e del golden set |
-| `src/services/` | la costruzione delle viste, il recupero con i permessi, il RAG con le citazioni |
-| `src/auth/` | quali livelli vede ogni ruolo, e la verifica del token |
-| `src/llm/` | l'interfaccia del modello e i provider (`replay`, OpenAI), gli embedder, i prompt |
-| `src/agents/` | il ciclo dell'agente, con il tetto ai passi e il budget; nessuno strumento ancora |
-| `src/observability/` | il listino, il contatore delle chiamate, la stima |
-| `scripts/` | caricare il corpus, costruire l'indice, emettere i token, rigenerare le risposte |
-| `data/` | il corpus e, in `generati/`, le risposte registrate |
-| `evals/golden.jsonl` | le 30 domande di prova, con la stringa attesa e la categoria |
-
-**La tabella `document_chunks` ha già tutte le colonne che servono**: `vista` (oggi c'è solo
-`fixed`), `livello` e `percorso` per le viste che costruirai, `testo_ricerca` (un `tsvector`
-in italiano con il suo indice GIN) per la ricerca per parole. Non c'è nessuna migrazione da
-scrivere.
+| `src/config.py` | configurazione: modelli, prezzi, tetti, chunking |
+| `src/db/` | tabelle `documents` e `document_chunks`, sessione async |
+| `src/services/rag_config.py` | configurazione RAG (interruttori) usata da retrieval/banco |
+| `src/services/` | ingest viste, retrieval con permessi, servizio RAG |
+| `src/lib/metriche.py` | metriche Hit@k / MRR / nDCG@k |
+| `scripts/banco.py` | banco selettività/rumore/confronto configurazioni |
+| `scripts/costruisci_indice.py` | costruzione viste fixed/hierarchical/contextual |
+| `scripts/verifica_golden.py` | verifica golden vs corpus/indice |
+| `tests/test_banco.py` | test metriche/fusione/config |
+| `tests/test_viste.py` | test viste/permessi/rerank/contesto |
+| `data/generati/` | artefatti generati (risposte, frasi contesto, ecc.) |
+| `misure/` | output JSON del banco (evidenza numeri README) |
 
 ## Se qualcosa non va
 
-- **La porta 55433 è occupata.** Cambia `"55433:5432"` nel `docker-compose.yml` e la porta in
-  `DATABASE_URL` e `TEST_DATABASE_URL` nel `.env`.
-- **«Configurazione non valida: il progetto non parte.»** Il messaggio dice quale variabile e
-  che cosa ci va.
-- **Hai cambiato embedder.** L'indice va ricostruito, e nel database giusto: `rag` per
-  l'embedder locale, `rag_openai` per quello di OpenAI. Se sbagli, `costruisci_indice` si ferma
-  prima di calcolare un solo vettore e dice perché.
-- **Gli accenti escono storti in Git Bash.** `export PYTHONUTF8=1` prima dei comandi.
-- **Un avviso di `huggingface_hub` sui symlink, su Windows.** È innocuo: il modello si scarica lo
-  stesso. Si spegne con `HF_HUB_DISABLE_SYMLINKS_WARNING=1`.
-- **Il modello di embedding si riscarica.** fastembed lo tiene nella cartella temporanea del
-  sistema; per tenerlo altrove, `FASTEMBED_CACHE_PATH` nel `.env`.
+- **La porta 55433 è occupata.** Cambia `"55433:5432"` nel `docker-compose.yml` e la porta in `DATABASE_URL` e `TEST_DATABASE_URL` nel `.env`.
+- **"Configurazione non valida: il progetto non parte".** Il messaggio dice quale variabile manca.
+- **Hai cambiato embedder.** L'indice va ricostruito nel DB giusto (`rag` per locale, `rag_openai` per OpenAI).
+- **Accenti storti in Git Bash.** `export PYTHONUTF8=1` prima dei comandi.
+- **Avviso symlink huggingface su Windows.** Innocuo; opzionale `HF_HUB_DISABLE_SYMLINKS_WARNING=1`.
+- **Modello embedding riscaricato.** Imposta `FASTEMBED_CACHE_PATH` nel `.env`.
+
+## Nota su segreti e Git
+
+- `.env` è ignorato da git (non committarlo).
+- Prima di ogni commit: `git grep -nE "sk-[A-Za-z0-9_-]{20,}"`
+- I file di teoria restano fuori da questa repo progetto.

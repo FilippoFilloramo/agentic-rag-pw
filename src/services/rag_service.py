@@ -12,7 +12,9 @@ from src.exceptions import LLMProviderError
 from src.lib.golden import id_della_domanda, normalizza
 from src.llm.client import LLMProvider
 from src.llm.embedding import Embedder
+from src.llm.rerank import Reranker
 from src.llm.types import Message
+from src.services.rag_config import RAGConfig
 from src.services.retrieval_service import RetrievalResult, RetrievalService
 from src.types.domanda import Fonte
 
@@ -20,8 +22,9 @@ logger = logging.getLogger(__name__)
 
 # La configurazione di partenza: chunking fisso, solo ricerca vettoriale. Il resto (quanti
 # chunk, quale soglia) sta nella configurazione.
-VISTA_DI_PARTENZA = "fixed"
-RICERCA_DI_PARTENZA = "vettoriale"
+PARTENZA = RAGConfig()
+VISTA_DI_PARTENZA = PARTENZA.vista
+RICERCA_DI_PARTENZA = PARTENZA.recupero
 PROMPT_SISTEMA = "rag_sistema_v1"
 
 RIFIUTO = "Non ho trovato informazioni sufficienti nei documenti disponibili."
@@ -111,20 +114,26 @@ class RAGService:
         llm: LLMProvider,
         prompt: str,
         *,
-        top_k: int,
+        config: RAGConfig,
         soglia: float,
+        reranker: Reranker | None = None,
     ) -> None:
         self.retrieval = retrieval
         self.embedder = embedder
         self.llm = llm
         self.prompt = prompt
-        self.top_k = top_k
+        self.config = config
         self.soglia = soglia
+        self.reranker = reranker
 
     async def recupera(self, domanda: str, role: str) -> list[RetrievalResult]:
-        vettore = await self.embedder.embed_one(domanda)
-        return await self.retrieval.search_for_user(
-            vettore, role, vista=VISTA_DI_PARTENZA, top_k=self.top_k, soglia=self.soglia
+        return await self.retrieval.recupera(
+            self.config,
+            domanda,
+            role,
+            embedder=self.embedder,
+            soglia=self.soglia,
+            reranker=self.reranker,
         )
 
     async def rispondi(self, domanda: str, user: UserContext) -> Esito:

@@ -59,9 +59,28 @@ async def test_max_chiamate_ferma_il_comando_prima_della_prima_chiamata(
 
 
 async def test_una_vista_che_arrivera_nel_corso_ha_gia_il_suo_nome(capsys):
-    assert await costruisci_indice.main(["--viste", "hierarchical"]) == 2
+    assert await costruisci_indice.main(["--viste", "raptor"]) == 2
     assert "la costruirai nel corso" in capsys.readouterr().out
     assert await costruisci_indice.main(["--viste", "inventata"]) == 2
+
+
+async def test_stima_della_vista_contestuale_conta_le_frasi_senza_chiederle(
+    indice_di_prova, flusso_openai, capsys
+):
+    """Una frase per chunk, più l'embedding: il conto prima di lanciare, nessuna chiamata."""
+    esito = await costruisci_indice.main(["--viste", "contextual", "--stima", "--campione", "1"])
+    uscita = capsys.readouterr().out
+    assert esito == 0
+    assert "vista contextual: 1 chunk" in uscita
+    assert f"{1 + math.ceil(1 / OpenAIEmbedder.LOTTO)} chiamate al modello" in uscita
+
+
+async def test_max_chiamate_ferma_la_vista_contestuale_prima_della_prima_frase(
+    indice_di_prova, flusso_openai, monkeypatch, capsys
+):
+    monkeypatch.setattr(settings, "max_chiamate", 2)  # servono 2 frasi e 1 lotto di embedding
+    assert await costruisci_indice.main(["--viste", "contextual"]) == 1
+    assert "MAX_CHIAMATE è 2" in capsys.readouterr().out
 
 
 async def test_la_stima_locale_non_ha_chiamate(indice_di_prova, capsys):

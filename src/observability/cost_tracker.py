@@ -45,6 +45,14 @@ class Stima:
     tokens_uscita: int
     costo_usd: Decimal
 
+    def __add__(self, altra: "Stima") -> "Stima":
+        return Stima(
+            self.chiamate + altra.chiamate,
+            self.tokens_ingresso + altra.tokens_ingresso,
+            self.tokens_uscita + altra.tokens_uscita,
+            self.costo_usd + altra.costo_usd,
+        )
+
     def righe(self, cosa: str) -> str:
         return (
             f"stima per {cosa}: {self.chiamate} chiamate al modello, "

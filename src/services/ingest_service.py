@@ -1,7 +1,10 @@
 # src/services/ingest_service.py — dagli articoli ai chunk di una vista dell'indice
+import asyncio
 import bisect
+import re
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from datetime import date
 from itertools import groupby
 from typing import Any
 
@@ -10,10 +13,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.db.models import Document, DocumentChunk
 from src.exceptions import DimensioneErrataError
-from src.lib.chunking import chunk_spans
+from src.lib.chunking import chunk_spans, chunk_text
 from src.lib.corpus import e_abrogato, intestazione
+from src.llm.client import LLMProvider
 from src.llm.embedding import Embedder
-
+from src.llm.replay import Provenienza, RigaArtefatto, RispostaRegistrata
+from src.llm.types import LLMResponse, Message, impronta_messaggi
 
 @dataclass
 class Chunk:
@@ -82,6 +87,148 @@ def chunks_fixed(documenti: list[Document], chunk_size: int, overlap: int) -> li
                 )
             )
     return chunks
+
+
+# La vista gerarchica: un articolo è una foglia finché sta in FOGLIA_MASSIMA caratteri; oltre,
+# si scende ai commi, e un comma troppo lungo si spezza dove il testo si spezza da sé.
+FOGLIA_MASSIMA = 1500
+MINIMO_FOGLIA = 60  # sotto, un pezzo non si recupera mai: si riattacca a quello prima
+ELENCO = re.compile(r"(?=(?:^|\s)[a-z]{1,2}(?:-[a-z]+)?\)\s)")  # «a) ... b) ...»
+
+
+def spezza_lungo(testo: str, chunk_size: int, overlap: int) -> list[str]:
+    """Un comma più lungo di una foglia: prima le lettere di un elenco, poi le frasi, e solo
+    come ultima scelta la lunghezza fissa, che è il chunking cieco che questa vista evita."""
+    if len(testo) <= FOGLIA_MASSIMA:
+        return [testo]
+    pezzi = [p.strip() for p in ELENCO.split(testo) if p.strip()]
+    if len(pezzi) < 2:
+        pezzi = [p.strip() + "." for p in testo.split(". ") if p.strip()]
+    uniti: list[str] = []
+    for p in pezzi:
+        if uniti and len(uniti[-1]) + len(p) + 1 <= FOGLIA_MASSIMA:
+            uniti[-1] = f"{uniti[-1]} {p}"
+        else:
+            uniti += [p] if len(p) <= FOGLIA_MASSIMA else chunk_text(p, chunk_size, overlap)
+    if len(uniti) > 1 and len(uniti[-1]) < MINIMO_FOGLIA:
+        uniti[-2] = f"{uniti[-2]} {uniti.pop()}"
+    return uniti
+
+
+def chunks_hierarchical(
+    documenti: list[Document], chunk_size: int, overlap: int
+) -> list[Chunk]:
+    """La vista `hierarchical`: il chunking segue articoli e commi, mai a cavallo di due.
+
+    Ogni foglia porta la sua intestazione DENTRO il testo indicizzato: «TITOLO V > CAPO I >
+    Art. 106. Albo degli intermediari finanziari > comma 2». Accanto, in una colonna, il numero
+    dell'articolo non lo vedrebbero né il vettore né `testo_ricerca`, e una domanda che nomina
+    l'articolo non troverebbe la cosa che nomina.
+    """
+    chunks: list[Chunk] = []
+    contatori: dict[str, int] = {}
+    for a in sorted((d for d in documenti if indicizzabile(d)), key=lambda d: d.ordine):
+        if len(a.testo) <= FOGLIA_MASSIMA or not a.commi:
+            foglie: list[tuple[list[str], str]] = [
+                ([], p) for p in spezza_lungo(a.testo, chunk_size, overlap)
+            ]
+        else:
+            foglie = [
+                ([f"comma {c['numero'].rstrip('.')}" if c["numero"] else "comma unico"], p)
+                for c in a.commi
+                for p in spezza_lungo(f"{c['numero']} {c['testo']}".strip(), chunk_size, overlap)
+            ]
+        for etichetta, pezzo in foglie:
+            percorso = [*a.percorso, intestazione(a.numero, a.rubrica), *etichetta]
+            n = contatori.get(a.sigla, 0)
+            contatori[a.sigla] = n + 1
+            chunks.append(
+                Chunk(
+                    id=f"hierarchical:{a.sigla}:{n:05d}",
+                    document_id=a.id,
+                    chunk_index=n,
+                    vista="hierarchical",
+                    content=" > ".join(percorso) + "\n" + pezzo,
+                    percorso=percorso,
+                    visibility=a.visibility,
+                    metadata={"sigla": a.sigla, "articolo": a.numero, "articoli": [a.id]},
+                )
+            )
+    return chunks
+
+
+PROMPT_CONTESTO = "frase_contesto_v1"
+
+
+def chiave_contesto(fisso: Chunk) -> str:
+    """La chiave stabile della frase: l'id del chunk fisso a cui sta davanti."""
+    return f"frase_contesto:{fisso.id}"
+
+
+def messaggi_contesto(
+    prompt: str, fisso: Chunk, documenti: dict[str, Document]
+) -> list[Message]:
+    """Che cosa riceve il modello per situare un chunk: il decreto, le intestazioni degli
+    articoli che il chunk tocca, e il chunk. Solo gli articoli del chunk: la frase
+    non porta dentro testo di altri documenti, quindi può ereditarne la visibilità."""
+    articoli = [documenti[i] for i in fisso.metadata["articoli"]]
+    righe = "\n".join(
+        " > ".join([*a.percorso, intestazione(a.numero, a.rubrica)]) for a in articoli
+    )
+    utente = f"DECRETO\n{articoli[0].documento}\n\nARTICOLI\n{righe}\n\nFRAMMENTO\n{fisso.content}"
+    return [Message(role="system", content=prompt), Message(role="user", content=utente)]
+
+
+async def chunks_contextual(
+    fissi: list[Chunk], documenti: dict[str, Document], llm: LLMProvider, prompt: str
+) -> list[tuple[Chunk, LLMResponse]]:
+    """La vista `contextual`: gli STESSI chunk fissi, con una frase davanti.
+
+    Lo stesso chunking del termine di paragone, perché un esperimento cambia una cosa sola: se
+    cambiassero insieme il chunking e la frase, il numero non si saprebbe a chi attribuirlo. La
+    frase viene dal modello, cercata per chiave: in replay da data/generati/frasi_contesto.jsonl.
+    """
+    limite = asyncio.Semaphore(8)  # con un modello vero, otto richieste insieme e non mille
+
+    async def uno(f: Chunk) -> tuple[Chunk, LLMResponse]:
+        async with limite:
+            r = await llm.complete(
+                messaggi_contesto(prompt, f, documenti), max_tokens=300, chiave=chiave_contesto(f)
+            )
+        frase = r.content.strip()
+        nuovo = replace(
+            f,
+            id=f.id.replace("fixed:", "contextual:", 1),
+            vista="contextual",
+            content=f"{frase}\n{f.content}",
+            metadata={**f.metadata, "frase": frase, "dal_chunk": f.id},
+        )
+        return nuovo, r
+
+    return list(await asyncio.gather(*(uno(f) for f in fissi)))
+
+
+def riga_frase(
+    prompt: str, fisso: Chunk, documenti: dict[str, Document], r: LLMResponse, note: str = ""
+) -> RigaArtefatto:
+    """La frase come artefatto: la chiave, il testo, e la provenienza con i messaggi interi."""
+    messaggi = messaggi_contesto(prompt, fisso, documenti)
+    return RigaArtefatto(
+        chiave=chiave_contesto(fisso),
+        risposta=RispostaRegistrata(
+            content=r.content.strip(),
+            tokens_ingresso=r.tokens_ingresso,
+            tokens_uscita=r.tokens_uscita,
+        ),
+        provenienza=Provenienza(
+            modello=r.model,
+            data=date.today(),
+            prompt=PROMPT_CONTESTO,
+            impronta_prompt=impronta_messaggi(messaggi),
+            messaggi=messaggi,
+            note=note,
+        ),
+    )
 
 
 class IngestService:

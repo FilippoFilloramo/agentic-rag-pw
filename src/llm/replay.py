@@ -46,14 +46,19 @@ def leggi_artefatti(cartella: Path) -> dict[str, RigaArtefatto]:
     """
     righe: dict[str, RigaArtefatto] = {}
     for file in sorted(cartella.glob("*.jsonl")):
-        for n, testo in enumerate(file.read_text(encoding="utf-8").splitlines(), start=1):
-            if not testo.strip():
-                continue
-            riga = RigaArtefatto.model_validate_json(testo)
+        for n, riga in enumerate(leggi_file(file), start=1):
             if riga.chiave in righe:
                 raise ValueError(f"{file.name}:{n}: la chiave {riga.chiave} è già registrata")
             righe[riga.chiave] = riga
     return righe
+
+
+def leggi_file(file: Path) -> list[RigaArtefatto]:
+    """Le righe di un file di artefatti, nell'ordine; nessuna se il file non c'è."""
+    if not file.exists():
+        return []
+    testi = file.read_text(encoding="utf-8").splitlines()
+    return [RigaArtefatto.model_validate_json(t) for t in testi if t.strip()]
 
 
 def scrivi_artefatti(file: Path, righe: list[RigaArtefatto]) -> None:

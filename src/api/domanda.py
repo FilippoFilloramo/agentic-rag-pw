@@ -11,17 +11,16 @@ from src.llm.client import LLMProvider
 from src.llm.embedding import Embedder
 from src.llm.factory import get_embedder, get_llm_provider
 from src.llm.prompt import load_prompt
-from src.services.rag_service import (
-    PROMPT_SISTEMA,
-    RICERCA_DI_PARTENZA,
-    VISTA_DI_PARTENZA,
-    RAGService,
-)
+from src.services.rag_config import RAGConfig
+from src.services.rag_service import PROMPT_SISTEMA, RAGService
 from src.services.retrieval_service import RetrievalService
 from src.types.domanda import ConfigurazioneUsata, DomandaRequest, DomandaResponse, Registrazione
 
 router = APIRouter(tags=["Domanda"])
 PROMPT = load_prompt(PROMPT_SISTEMA)
+# La configurazione del servizio è quella di partenza, con il k del .env. Il ruolo non ne fa
+# parte: arriva dal token, e nessun campo della richiesta lo può cambiare.
+CONFIG = RAGConfig(k=settings.top_k)
 
 
 def get_rag_service(
@@ -34,7 +33,7 @@ def get_rag_service(
         embedder,
         llm,
         PROMPT,
-        top_k=settings.top_k,
+        config=CONFIG,
         soglia=settings.soglia_similarita,
     )
 
@@ -60,9 +59,9 @@ async def domanda(
         astenuta=esito.astenuta,
         configurazione=ConfigurazioneUsata(
             ruolo=user.role,
-            vista=VISTA_DI_PARTENZA,
-            ricerca=RICERCA_DI_PARTENZA,
-            top_k=settings.top_k,
+            vista=CONFIG.vista,
+            ricerca=CONFIG.recupero,
+            top_k=CONFIG.k,
             soglia_similarita=settings.soglia_similarita,
             embedder=settings.embedder,
             embedding_model=settings.embedding_model,

@@ -1,4 +1,4 @@
-# src/config.py — la configurazione: il solo posto dove stanno modelli, prezzi, tetti e chunking
+﻿# src/config.py â€” la configurazione: il solo posto dove stanno modelli, prezzi, tetti e chunking
 import re
 import sys
 from decimal import Decimal
@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     environment: Literal["development", "test", "production"] = "development"
     debug: bool = False
 
-    # obbligatorie, e non vuote: una riga «DATABASE_URL=» nel .env non basta a far partire.
-    # La description è quella che legge chi avvia, quando la variabile manca.
+    # obbligatorie, e non vuote: una riga Â«DATABASE_URL=Â» nel .env non basta a far partire.
+    # La description Ã¨ quella che legge chi avvia, quando la variabile manca.
     database_url: str = Field(
         min_length=1,
         description="la stringa di connessione, postgresql+asyncpg://rag:rag@localhost:55433/rag",
@@ -37,7 +37,7 @@ class Settings(BaseSettings):
         'uv run python -c "import secrets; print(secrets.token_urlsafe(48))"',
     )
 
-    # ---- il modello che genera. «replay» legge le risposte registrate in data/generati/
+    # ---- il modello che genera. Â«replayÂ» legge le risposte registrate in data/generati/
     llm_provider: Literal["replay", "openai"] = "replay"
     llm_model: str = "gpt-6-luna"
     openai_api_key: str = ""
@@ -55,6 +55,9 @@ class Settings(BaseSettings):
     embedding_model: str = ""  # vuoto: quello dell'embedder scelto, da EMBEDDER_NOTI
     embedding_dim: int = 0  # 0: quella del modello scelto
     fastembed_cache_path: str | None = None  # dove si scarica il modello locale
+    # il cross-encoder del rerank, locale come l'embedder; si scarica solo se una configurazione
+    # lo chiede (circa 1,1 GB)
+    reranker_model: str = "jinaai/jina-reranker-v2-base-multilingual"
 
     # ---- i tetti: ogni comando che chiama un modello si ferma prima di superarli
     max_chiamate: int = Field(default=200, ge=1)
@@ -66,10 +69,10 @@ class Settings(BaseSettings):
     chunk_size: int = Field(default=1000, ge=100)
     chunk_overlap: int = Field(default=200, ge=0)
     top_k: int = Field(default=5, ge=1)
-    # Sotto questa similarità un chunk non entra nel contesto; se non ne resta nessuno, il
+    # Sotto questa similaritÃ  un chunk non entra nel contesto; se non ne resta nessuno, il
     # modello non si chiama. Con l'embedder locale nessuna domanda del golden set ci finisce
-    # sotto, nemmeno quelle la cui risposta non è nel corpus: qui la soglia da sola non basta
-    # ad astenersi. E non è un numero universale: dipende dall'embedder.
+    # sotto, nemmeno quelle la cui risposta non Ã¨ nel corpus: qui la soglia da sola non basta
+    # ad astenersi. E non Ã¨ un numero universale: dipende dall'embedder.
     soglia_similarita: float = 0.25
     dati_generati: str = "data/generati"
 
@@ -77,7 +80,7 @@ class Settings(BaseSettings):
     def _completa_e_controlla(self) -> Self:
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP deve essere minore di CHUNK_SIZE")
-        # «OPENAI_BASE_URL=» nel .env vale come assente, e così la cartella del modello
+        # Â«OPENAI_BASE_URL=Â» nel .env vale come assente, e cosÃ¬ la cartella del modello
         self.openai_base_url = self.openai_base_url or None
         self.fastembed_cache_path = self.fastembed_cache_path or None
         if not self.embedding_model:
@@ -109,7 +112,7 @@ def spiega(errore: ValidationError) -> str:
     """Da un errore di validazione al messaggio per chi avvia: quale variabile, cosa ci va, dove."""
     righe = ["Configurazione non valida: il progetto non parte."]
     for e in errore.errors():
-        if not e["loc"]:  # un controllo fra più variabili: il messaggio dice già quali
+        if not e["loc"]:  # un controllo fra piÃ¹ variabili: il messaggio dice giÃ  quali
             righe.append(f"  - {str(e['msg']).removeprefix('Value error, ')}")
             continue
         campo = str(e["loc"][0])
@@ -136,3 +139,4 @@ def carica() -> Settings:
 
 
 settings = carica()  # qui, in avvio: se manca qualcosa, il processo si ferma e dice cosa
+
