@@ -1,0 +1,6 @@
+# a capo LF nel repository e nella copia di lavoro, anche su Windows
+* text=auto eol=lf
+# i dati restano byte per byte come sono stati prodotti: niente conversioni
+data/*.json -text
+data/generati/*.jsonl -text
+evals/*.jsonl -text

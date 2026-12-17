@@ -1,0 +1,25 @@
+# Postgres 16 con pgvector. Al primo avvio lo script in docker/initdb crea, accanto a «rag»:
+#   rag_openai  per l'indice con l'embedder di OpenAI (vettori da 1536 invece che da 384)
+#   rag_test    per i test, che lo svuotano a ogni esecuzione
+# L'immagine è fissata per impronta: la stessa versione di Postgres e di pgvector ovunque.
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a
+    container_name: lipari-rag-db
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "55433:5432"
+    volumes:
+      - lipari-rag-dati:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  lipari-rag-dati:

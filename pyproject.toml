@@ -1,0 +1,67 @@
+[project]
+name = "lipari-rag-compliance"
+version = "0.1.0"
+description = "L'assistente normativo dell'ufficio Compliance di LipariBank: un RAG che si misura."
+requires-python = ">=3.12"
+dependencies = [
+    # il servizio
+    "fastapi==0.141.1",
+    "uvicorn[standard]==0.54.0",
+    "pydantic-settings==2.15.0",
+    "pyjwt==2.15.0",
+    # la persistenza
+    "sqlalchemy[asyncio]==2.1.1",
+    "asyncpg==0.31.0",
+    "alembic==1.20.0",
+    "pgvector==0.5.0",
+    # i modelli: l'embedding locale e, se configurato, quello via API
+    "fastembed==0.9.1",
+    "numpy==2.5.4",
+    "openai==3.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.16.9",
+    "mypy==2.3.1",
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "httpx==0.28.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# la migrazione si legge come la scrive Alembic: non si riformatta
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "ANN", "ASYNC", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Body", "fastapi.Header"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN001", "ANN201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+# Una funzione di test non restituisce niente e riceve fixture: annotarla è rumore, ed è la
+# stessa regola che ruff applica ai test qui sopra. Il corpo si controlla comunque.
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
