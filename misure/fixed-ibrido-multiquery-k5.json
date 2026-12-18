@@ -1,0 +1,556 @@
+{
+ "nome": "fixed-ibrido-multiquery-k5",
+ "configurazione": {
+  "vista": "fixed",
+  "recupero": "ibrido",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "multiquery",
+  "riassunti": false,
+  "trasformazione_condizionale": false
+ },
+ "data": "2026-12-18T16:04:59",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.619,
+  "mrr": 0.45,
+  "ndcg_at_k": 0.3189
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 0.5,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.3155
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.4,
+   "mrr": 0.3,
+   "ndcg_at_k": 0.2428
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.75,
+   "mrr": 0.425,
+   "ndcg_at_k": 0.5044
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.75,
+   "ndcg_at_k": 0.4313
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 0.4,
+   "mrr": 0.4,
+   "ndcg_at_k": 0.1357
+  }
+ },
+ "latenza_ms": {
+  "mediana": 155.1,
+  "massima": 389.0,
+  "totale": 3641.3
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 1881,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 101.5,
+   "chunks": [
+    "fixed:antiriciclaggio:00016",
+    "fixed:tub:01100",
+    "fixed:tub:01014",
+    "fixed:antiriciclaggio:00398",
+    "fixed:tub:00577"
+   ],
+   "ricerche": [
+    "Che cosa disciplina l'articolo 106 del Testo Unico Bancario?",
+    "Quale oggetto ha la disciplina dettata dall'articolo 106 del Testo unico delle leggi in materia bancaria e creditizia?",
+    "Di che cosa si occupa l'articolo 106 del Testo Unico Bancario?",
+    "Di cosa parla l'art. 106 del TUB?"
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 127.3,
+   "chunks": [
+    "fixed:pagamenti:00167",
+    "fixed:antiriciclaggio:00016",
+    "fixed:tub:00790",
+    "fixed:tub:00798",
+    "fixed:pagamenti:00020"
+   ],
+   "ricerche": [
+    "Che cosa prevede l'articolo 117 del TUB sulla forma dei contratti?",
+    "Quali prescrizioni di forma stabilisce l'articolo 117 del Testo unico delle leggi in materia bancaria e creditizia per i contratti?",
+    "Che cosa richiede l'articolo 117 del Testo Unico Bancario riguardo alla forma dei contratti?",
+    "Secondo l'art. 117 del TUB, che forma deve avere un contratto con il cliente?"
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 131.3,
+   "chunks": [
+    "fixed:antiriciclaggio:00405",
+    "fixed:antiriciclaggio:00532",
+    "fixed:tub:01087",
+    "fixed:pagamenti:00132",
+    "fixed:antiriciclaggio:00406"
+   ],
+   "ricerche": [
+    "Che cosa stabilisce l'articolo 49 del decreto antiriciclaggio?",
+    "Quali disposizioni sono contenute nell'articolo 49 del decreto legislativo in materia di prevenzione del riciclaggio e del finanziamento del terrorismo?",
+    "Qual è il contenuto normativo dell'articolo 49 del decreto antiriciclaggio?",
+    "Che cosa prevede per la banca e per i clienti l'articolo 49 della normativa antiriciclaggio?"
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 195.2,
+   "chunks": [
+    "fixed:pagamenti:00066",
+    "fixed:tub:00013",
+    "fixed:pagamenti:00204",
+    "fixed:pagamenti:00020",
+    "fixed:pagamenti:00037"
+   ],
+   "ricerche": [
+    "Che cosa dice l'articolo 11 del decreto sui servizi di pagamento?",
+    "Quali disposizioni sono contenute nell'articolo 11 del decreto legislativo relativo ai servizi di pagamento nel mercato interno?",
+    "Qual è il contenuto normativo dell'articolo 11 del decreto di recepimento della direttiva sui servizi di pagamento?",
+    "Che cosa prevede l'articolo 11 della normativa sui servizi di pagamento per la banca e per il cliente che opera con bonifici, carte e altri strumenti di pagamento?"
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 127.7,
+   "chunks": [
+    "fixed:tub:00113",
+    "fixed:tub:01086",
+    "fixed:tub:01096",
+    "fixed:antiriciclaggio:00016",
+    "fixed:tub:00089"
+   ],
+   "ricerche": [
+    "Qual e' il contenuto dell'articolo 34 del TUB?",
+    "Che cosa dispone l'articolo 34 del Testo Unico delle leggi in materia bancaria e creditizia?",
+    "Quale disciplina stabilisce l'articolo 34 del decreto legislativo recante il Testo Unico Bancario?",
+    "Cosa prevede l'art. 34 del TUB e che cosa regola in concreto per la banca?"
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 303.5,
+   "chunks": [
+    "fixed:antiriciclaggio:00175",
+    "fixed:antiriciclaggio:00396",
+    "fixed:pagamenti:00147",
+    "fixed:pagamenti:00090",
+    "fixed:pagamenti:00146"
+   ],
+   "ricerche": [
+    "Qual e' il limite al trasferimento di denaro contante fra soggetti diversi?",
+    "Qual è il valore oltre il quale è vietato il trasferimento di denaro contante effettuato a qualsiasi titolo tra soggetti diversi, persone fisiche o giuridiche?",
+    "Qual è la soglia massima entro cui è consentito trasferire contanti da una persona a un'altra?",
+    "Fino a quale importo un cliente può pagare o trasferire in contanti a un altro soggetto senza violare il limite all'uso del contante?"
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 162.0,
+   "chunks": [
+    "fixed:tub:00114",
+    "fixed:tub:00128",
+    "fixed:tub:00111",
+    "fixed:tub:01067",
+    "fixed:tub:00127"
+   ],
+   "ricerche": [
+    "Quanti soci deve avere almeno una banca di credito cooperativo?",
+    "Qual è il numero minimo dei soci di cui deve essere composta una banca di credito cooperativo?",
+    "Quanti soci servono come minimo per costituire e mantenere una BCC?",
+    "Esiste un limite minimo alla compagine sociale di una banca di credito cooperativo e qual è?"
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 148.1,
+   "chunks": [
+    "fixed:tub:00114",
+    "fixed:antiriciclaggio:00198",
+    "fixed:tub:00710",
+    "fixed:tub:00124",
+    "fixed:tub:00111"
+   ],
+   "ricerche": [
+    "Qual e' il valore nominale massimo di azioni che un socio di una banca di credito cooperativo puo' possedere?",
+    "Qual è il valore nominale complessivo massimo delle azioni che ciascun socio di una banca di credito cooperativo può detenere?",
+    "Fino a quale valore nominale di azioni può arrivare un singolo socio di una BCC?",
+    "Esiste un tetto al valore nominale della partecipazione azionaria di un socio in una banca di credito cooperativo e a quanto ammonta?"
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.2640681225725909,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 134.3,
+   "chunks": [
+    "fixed:tub:00853",
+    "fixed:tub:00822",
+    "fixed:tub:00715",
+    "fixed:tub:00706",
+    "fixed:tub:00138"
+   ],
+   "ricerche": [
+    "Che cosa devono indicare i contratti bancari riguardo al tasso di interesse?",
+    "Quali elementi relativi al tasso d'interesse devono essere indicati nei contratti aventi ad oggetto operazioni e servizi bancari?",
+    "Cosa bisogna scrivere nel contratto con il cliente a proposito del tasso di interesse applicato?",
+    "Quali informazioni sul tasso di interesse è obbligatorio riportare nei contratti bancari?"
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 152.6,
+   "chunks": [
+    "fixed:tub:00496",
+    "fixed:antiriciclaggio:00342",
+    "fixed:tub:00740",
+    "fixed:tub:00514",
+    "fixed:tub:00008"
+   ],
+   "ricerche": [
+    "Quali attivita' possono svolgere gli intermediari finanziari oltre alla concessione di finanziamenti?",
+    "Quali attività possono essere esercitate dagli intermediari finanziari in aggiunta all'attività di concessione di finanziamenti sotto qualsiasi forma?",
+    "Oltre a erogare finanziamenti, quali altre attività può svolgere una società finanziaria?",
+    "Quali attività diverse dalla concessione di credito sono consentite agli intermediari finanziari?"
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.6309297535714575,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 166.3,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:00114",
+    "fixed:tub:00124",
+    "fixed:tub:01067",
+    "fixed:tub:00127"
+   ],
+   "ricerche": [
+    "Ai soci di una banca di credito cooperativo si applica qualche norma sul recesso prevista per le banche popolari?",
+    "Le disposizioni in materia di recesso del socio dettate per le banche popolari trovano applicazione anche nei confronti dei soci delle banche di credito cooperativo?",
+    "Se un socio di una BCC esce dalla compagine sociale, valgono anche per lui le regole sul recesso previste per le popolari?",
+    "Ci sono norme sul recesso dei soci di banca popolare che si estendono anche ai soci di una banca di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 184.4,
+   "chunks": [
+    "fixed:tub:00043",
+    "fixed:tub:00044",
+    "fixed:tub:00042",
+    "fixed:tub:00048",
+    "fixed:tub:00091"
+   ],
+   "ricerche": [
+    "Alle obbligazioni convertibili in azioni proprie emesse da una banca quali norme si applicano?",
+    "Quale disciplina si applica alle obbligazioni convertibili in azioni proprie emesse dalle banche?",
+    "Quando una banca emette bond convertibili nelle proprie azioni, quali regole deve rispettare?",
+    "A quali disposizioni normative è sottoposta l'emissione, da parte di una banca, di obbligazioni convertibili in azioni della banca emittente?"
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 155.1,
+   "chunks": [
+    "fixed:tub:00091",
+    "fixed:tub:00462",
+    "fixed:tub:00114",
+    "fixed:tub:00099",
+    "fixed:tub:00194"
+   ],
+   "ricerche": [
+    "In caso di recesso da una banca popolare resta fermo qualche obbligo?",
+    "Nel caso di recesso del socio da una banca popolare, restano fermi taluni obblighi?",
+    "Se un socio esce da una banca popolare esercitando il recesso, ci sono obblighi che continuano a valere?",
+    "Il recesso dalla compagine sociale di una banca popolare lascia comunque in essere qualche obbligo?"
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 223.0,
+   "chunks": [
+    "fixed:tub:00724",
+    "fixed:tub:00020",
+    "fixed:tub:00128",
+    "fixed:tub:00027",
+    "fixed:tub:00037"
+   ],
+   "ricerche": [
+    "Il CICR puo' stabilire con una propria deliberazione delle modalita' generali in materia bancaria?",
+    "Il Comitato interministeriale per il credito e il risparmio è competente a stabilire, con propria deliberazione, modalità di carattere generale in materia bancaria?",
+    "Il CICR può fissare con una sua delibera regole generali per l'attività bancaria?",
+    "Rientra nei poteri del CICR definire tramite deliberazione modalità generali applicabili alla materia bancaria?"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 389.0,
+   "chunks": [
+    "fixed:tub:00596",
+    "fixed:pagamenti:00146",
+    "fixed:pagamenti:00147",
+    "fixed:tub:00881",
+    "fixed:pagamenti:00071"
+   ],
+   "ricerche": [
+    "Quanti contanti posso dare a mio cognato senza passare dalla banca?",
+    "Qual è il limite al trasferimento di denaro contante, effettuato a qualsiasi titolo tra soggetti diversi, da una persona fisica a favore del proprio cognato senza il tramite di banche o di altri intermediari abilitati?",
+    "Qual è la soglia sull'uso del contante quando un cliente consegna denaro direttamente al cognato, senza fare operazioni in banca?",
+    "Qual è la somma massima in contanti che posso consegnare a mio cognato senza passare da un'operazione in banca?"
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 224.7,
+   "chunks": [
+    "fixed:pagamenti:00080",
+    "fixed:tub:00723",
+    "fixed:tub:00441",
+    "fixed:tub:00442",
+    "fixed:tub:00166"
+   ],
+   "ricerche": [
+    "Mi hanno clonato la carta e mi hanno svuotato il conto: in quanto tempo la banca deve ridarmi i soldi?",
+    "Entro quale termine il prestatore di servizi di pagamento deve rimborsare al pagatore l'importo delle operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata e addebitate sul suo conto?",
+    "In quanto tempo la banca deve riaccreditare al cliente le operazioni disconosciute fatte con la carta clonata che gli hanno svuotato il conto?",
+    "Se mi clonano la carta e mi prosciugano il conto, entro quanto tempo la banca deve restituirmi i soldi?"
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 167.5,
+   "chunks": [
+    "fixed:pagamenti:00071",
+    "fixed:tub:00596",
+    "fixed:antiriciclaggio:00411",
+    "fixed:pagamenti:00111",
+    "fixed:antiriciclaggio:00400"
+   ],
+   "ricerche": [
+    "La banca mi ha fatto firmare un foglio senza darmene copia: vale lo stesso?",
+    "È valido il contratto sottoscritto dal cliente qualora la banca non gli abbia consegnato un esemplare del medesimo?",
+    "Se faccio firmare un modulo al cliente e non gli lascio la sua copia, il documento firmato resta valido?",
+    "Quali conseguenze ha sulla validità di un documento firmato in banca la mancata consegna della copia al cliente?"
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 169.2,
+   "chunks": [
+    "fixed:tub:00114",
+    "fixed:tub:00128",
+    "fixed:tub:00120",
+    "fixed:tub:01078",
+    "fixed:tub:00116"
+   ],
+   "ricerche": [
+    "Voglio entrare in una banca di paese come socio: ci sono limiti a quante quote posso comprare?",
+    "Quali limiti sono previsti alla partecipazione al capitale di una banca di credito cooperativo da parte di ciascun socio?",
+    "Un nuovo socio di una BCC quante quote può sottoscrivere al massimo?",
+    "Chi diventa socio di una banca cooperativa locale può acquistare quante azioni vuole o c'è un tetto?"
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 132.7,
+   "chunks": [
+    "fixed:tub:00519",
+    "fixed:tub:00496",
+    "fixed:tub:00061",
+    "fixed:tub:00518",
+    "fixed:tub:00762"
+   ],
+   "ricerche": [
+    "Chi controlla le finanziarie che danno prestiti?",
+    "A quale autorità è attribuita la vigilanza sugli intermediari finanziari autorizzati all'esercizio nei confronti del pubblico dell'attività di concessione di finanziamenti sotto qualsiasi forma?",
+    "Chi vigila sulle società finanziarie non bancarie che erogano credito alla clientela?",
+    "Quale ente ha il compito di controllare le società finanziarie che concedono prestiti?"
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 10,
+   "latenza_ms": 115.3,
+   "chunks": [
+    "fixed:pagamenti:00001",
+    "fixed:tub:00014",
+    "fixed:pagamenti:00006",
+    "fixed:pagamenti:00094",
+    "fixed:pagamenti:00009"
+   ],
+   "ricerche": [
+    "Che cosa si intende per servizi di pagamento?",
+    "Quali attività rientrano nella definizione di servizi di pagamento ai sensi della disciplina dei servizi di pagamento nel mercato interno?",
+    "Quali operazioni sono considerate servizi di pagamento dalla normativa?",
+    "Quali prodotti e operazioni rientrano nel perimetro dei servizi di pagamento secondo la PSD2?"
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.6309297535714575,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 130.6,
+   "chunks": [
+    "fixed:pagamenti:00006",
+    "fixed:pagamenti:00001",
+    "fixed:pagamenti:00032",
+    "fixed:pagamenti:00075",
+    "fixed:pagamenti:00094"
+   ],
+   "ricerche": [
+    "Che cosa si intende per operazione di pagamento?",
+    "Quale nozione di operazione di pagamento è accolta dalla disciplina dei servizi di pagamento?",
+    "Cosa intendiamo esattamente in banca quando parliamo di un'operazione di pagamento?",
+    "Come viene definita l'operazione di pagamento?"
+   ]
+  }
+ ],
+ "paragone": "fixed-ibrido-k5"
+}

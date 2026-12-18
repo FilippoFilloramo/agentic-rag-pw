@@ -137,7 +137,9 @@ async def main(argv: list[str]) -> int:
     p.add_argument("--uscita", type=Path, default=USCITA)
     args = p.parse_args(argv)
 
-    casi = carica_casi()
+    casi = [
+        c for c in carica_casi() if not c.storia
+    ]  # una domanda multi-turno da sola non si capisce
     stima = stima_risposte(casi)
     print(stima.righe(f"{len(casi)} risposte con {settings.llm_model}"))
     if args.stima:

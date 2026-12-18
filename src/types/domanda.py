@@ -1,5 +1,11 @@
 # src/types/domanda.py — il contratto dell'endpoint POST /domanda
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
+
+# partenza: il RAG del progetto di partenza; migliore: la migliore configurazione fissa senza
+# reranker; agente: il recupero lo decide l'agente, entro un tetto ai passi e un budget
+Modalita = Literal["partenza", "migliore", "agente"]
 
 
 class DomandaRequest(BaseModel):
@@ -8,6 +14,7 @@ class DomandaRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     domanda: str = Field(..., min_length=5, max_length=1000)
+    modalita: Modalita = "partenza"
 
 
 class Fonte(BaseModel):
@@ -24,7 +31,8 @@ class ConfigurazioneUsata(BaseModel):
     """Con che cosa è stata prodotta la risposta: chi la legge deve poterla rifare."""
 
     ruolo: str
-    vista: str
+    modalita: str = "partenza"
+    vista: str  # «agente» quando le viste le sceglie l'agente
     ricerca: str
     top_k: int
     soglia_similarita: float
@@ -32,6 +40,10 @@ class ConfigurazioneUsata(BaseModel):
     embedding_model: str
     llm_provider: str
     llm_model: str
+    # solo con l'agente: quante volte ha chiesto al modello, come si è fermato, che cosa ha cercato
+    passi: int | None = None
+    uscita: str | None = None
+    ricerche: list[dict[str, str]] | None = None
 
 
 class Registrazione(BaseModel):

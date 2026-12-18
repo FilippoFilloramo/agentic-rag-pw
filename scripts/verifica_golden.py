@@ -29,6 +29,8 @@ def problemi() -> list[str]:
             elif normalizza(c.assente) in tutto:
                 trovati.append(f"{c.id}: «{c.assente}» è nel corpus, l'astensione non è provata")
             continue
+        if any(pertinente(t.testo, c.atteso or "") for t in c.storia):
+            trovati.append(f"{c.id}: la storia contiene già la risposta attesa")
         sigla, numero = c.fonte["sigla"], c.fonte["articolo"]
         if sigla == "*":
             continue  # una domanda d'insieme: nessun chunk la contiene da solo

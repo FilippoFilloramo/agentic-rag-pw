@@ -1,4 +1,4 @@
-# src/services/retrieval_service.py — il recupero, fra i chunk che il ruolo può leggere
+﻿# src/services/retrieval_service.py — il recupero, fra i chunk che il ruolo può leggere
 import re
 from typing import Any
 
@@ -89,12 +89,14 @@ class RetrievalService:
     # chiedere k chunk, buttare i riservati e consegnarne meno di k; e vorrebbe dire che
     # un testo riservato è comunque passato per la memoria del processo.
     # L'ordine ha un secondo criterio, l'id: a parità di distanza, lo stesso ordine ogni volta.
+    # Più viste insieme sono l'albero collassato di RAPTOR: foglie e riassunti nella stessa
+    # classifica, e il filtro dei permessi vale per gli uni e per gli altri.
     SQL = sql(
         """
         SELECT id, document_id, content, chunk_metadata,
                1 - (embedding <=> CAST(:q AS vector)) AS similarity
         FROM document_chunks
-        WHERE vista = :vista
+        WHERE vista = ANY(:viste)
           AND visibility = ANY(:livelli)
           AND 1 - (embedding <=> CAST(:q AS vector)) >= :soglia
         ORDER BY embedding <=> CAST(:q AS vector), id
@@ -109,7 +111,7 @@ class RetrievalService:
         SELECT id, document_id, content, chunk_metadata,
                ts_rank_cd(testo_ricerca, websearch_to_tsquery('italian', :rango)) AS similarity
         FROM document_chunks
-        WHERE vista = :vista
+        WHERE vista = ANY(:viste)
           AND visibility = ANY(:livelli)
           AND testo_ricerca @@ websearch_to_tsquery('italian', :filtro)
         ORDER BY testo_ricerca @@ websearch_to_tsquery('italian', :frase) DESC,
@@ -129,6 +131,7 @@ class RetrievalService:
         vista: str,
         top_k: int,
         soglia: float,
+        riassunti: bool = False,
     ) -> list[RetrievalResult]:
         """I chunk più vicini FRA QUELLI che questo ruolo può leggere, in una vista.
 
@@ -139,7 +142,7 @@ class RetrievalService:
             self.SQL,
             {
                 "q": str(query_vec),
-                "vista": vista,
+                "viste": [vista, "raptor"] if riassunti else [vista],
                 "livelli": visible_to(role),
                 "soglia": soglia,
                 "k": top_k,
@@ -148,7 +151,7 @@ class RetrievalService:
         return [_risultato(r) for r in righe]
 
     async def search_lexical_for_user(
-        self, domanda: str, role: str, *, vista: str, top_k: int
+        self, domanda: str, role: str, *, vista: str, top_k: int, riassunti: bool = False
     ) -> list[RetrievalResult]:
         """I chunk che contengono le parole della domanda, in OR, fra quelli del ruolo."""
         parole, frase = termini(domanda), frase_articolo(domanda)
@@ -161,7 +164,7 @@ class RetrievalService:
                 "rango": parole or filtro,
                 "filtro": filtro,
                 "frase": frase or filtro,
-                "vista": vista,
+                "viste": [vista, "raptor"] if riassunti else [vista],
                 "livelli": visible_to(role),
                 "k": top_k,
             },
@@ -177,21 +180,42 @@ class RetrievalService:
         embedder: Embedder,
         soglia: float,
         reranker: Reranker | None = None,
+        ricerche: list[str] | None = None,
+        lessicale: str | None = None,
     ) -> list[RetrievalResult]:
         """I primi `cfg.k` chunk per la domanda, con gli interruttori della configurazione.
 
-        Il ramo lessicale cerca sempre sulla domanda così come l'ha scritta chi chiede.
+        `ricerche` sono i testi che il ramo vettoriale cerca al posto della domanda, quando una
+        trasformazione li ha prodotti (più di uno con la multi-query: le classifiche si fondono
+        per posizione). Il ramo lessicale cerca sulla domanda così come l'ha scritta chi chiede,
+        perché una riformulazione può perdere i codici e i nomi che l'utente ha scritto; o su
+        `lessicale`, quando chi chiama lo dà: la domanda multi-turno riscritta con la sua storia.
         """
-        n = CANDIDATI if cfg.rerank or cfg.recupero == "ibrido" else cfg.k
+        testi = ricerche or [domanda]
+        fondere = cfg.rerank or cfg.recupero == "ibrido" or len(testi) > 1
+        n = CANDIDATI if fondere else cfg.k
         classifiche: list[list[RetrievalResult]] = []
         if cfg.recupero != "lessicale":
-            vettore = await embedder.embed_one(domanda)
-            classifiche.append(
-                await self.search_for_user(vettore, role, vista=cfg.vista, top_k=n, soglia=soglia)
-            )
+            if len(testi) == 1:
+                vettori = [await embedder.embed_one(testi[0])]
+            else:
+                vettori = await embedder.embed(testi)
+            for vettore in vettori:
+                classifiche.append(
+                    await self.search_for_user(
+                        vettore,
+                        role,
+                        vista=cfg.vista,
+                        top_k=n,
+                        soglia=soglia,
+                        riassunti=cfg.riassunti,
+                    )
+                )
         if cfg.recupero != "vettoriale":
             classifiche.append(
-                await self.search_lexical_for_user(domanda, role, vista=cfg.vista, top_k=n)
+                await self.search_lexical_for_user(
+                    lessicale or domanda, role, vista=cfg.vista, top_k=n, riassunti=cfg.riassunti
+                )
             )
         candidati = fondi_rrf(classifiche)[:n] if len(classifiche) > 1 else classifiche[0]
         if cfg.rerank:

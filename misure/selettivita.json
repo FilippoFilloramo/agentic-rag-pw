@@ -6,87 +6,128 @@
  "conti": {
   "L-01": {
    "fixed": 5,
-   "hierarchical": 3
+   "hierarchical": 3,
+   "contextual": 5
   },
   "L-02": {
    "fixed": 2,
-   "hierarchical": 2
+   "hierarchical": 2,
+   "contextual": 2
   },
   "L-03": {
    "fixed": 6,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 6
   },
   "L-04": {
    "fixed": 11,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 11
   },
   "L-05": {
    "fixed": 7,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 7
   },
   "G-01": {
    "fixed": 6,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 6
   },
   "G-02": {
    "fixed": 7,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 7
   },
   "G-03": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
   },
   "G-04": {
    "fixed": 2,
-   "hierarchical": 2
+   "hierarchical": 2,
+   "contextual": 2
   },
   "G-05": {
    "fixed": 7,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 7
   },
   "C-01": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
   },
   "C-02": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
   },
   "C-03": {
    "fixed": 2,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 2
   },
   "C-04": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
   },
   "Q-01": {
    "fixed": 6,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 6
   },
   "Q-02": {
    "fixed": 11,
-   "hierarchical": 5
+   "hierarchical": 5,
+   "contextual": 11
   },
   "Q-03": {
    "fixed": 2,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 2
   },
   "Q-04": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
   },
   "Q-05": {
    "fixed": 5,
-   "hierarchical": 3
+   "hierarchical": 3,
+   "contextual": 5
   },
   "B-01": {
    "fixed": 10,
-   "hierarchical": 9
+   "hierarchical": 9,
+   "contextual": 10
   },
   "B-02": {
    "fixed": 1,
-   "hierarchical": 1
+   "hierarchical": 1,
+   "contextual": 1
+  },
+  "T-01": {
+   "fixed": 2,
+   "hierarchical": 1,
+   "contextual": 2
+  },
+  "T-02": {
+   "fixed": 1,
+   "hierarchical": 1,
+   "contextual": 1
+  },
+  "T-03": {
+   "fixed": 1,
+   "hierarchical": 1,
+   "contextual": 1
+  },
+  "T-04": {
+   "fixed": 1,
+   "hierarchical": 1,
+   "contextual": 1
   }
  },
  "fuori": []

@@ -1,0 +1,395 @@
+{
+ "data": "2026-12-18T16:06:00",
+ "k": 5,
+ "domande": [
+  "I-01",
+  "I-02",
+  "I-03",
+  "I-04",
+  "I-05"
+ ],
+ "configurazioni": [
+  {
+   "base": "hierarchical-vettoriale-k5",
+   "spento": {
+    "domande_con_un_riassunto": 0,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00024",
+       "hierarchical:antiriciclaggio:00020",
+       "hierarchical:antiriciclaggio:00346",
+       "hierarchical:antiriciclaggio:00492",
+       "hierarchical:tub:00103"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00213",
+       "hierarchical:pagamenti:00148",
+       "hierarchical:tub:01331",
+       "hierarchical:antiriciclaggio:00553",
+       "hierarchical:antiriciclaggio:00555"
+      ]
+     },
+     "I-03": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:00017",
+       "hierarchical:antiriciclaggio:00074",
+       "hierarchical:antiriciclaggio:00510",
+       "hierarchical:antiriciclaggio:00133",
+       "hierarchical:antiriciclaggio:00079"
+      ]
+     },
+     "I-04": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00388",
+       "hierarchical:antiriciclaggio:00390",
+       "hierarchical:antiriciclaggio:00392",
+       "hierarchical:tub:00262",
+       "hierarchical:antiriciclaggio:00385"
+      ]
+     },
+     "I-05": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00042",
+       "hierarchical:tub:00422",
+       "hierarchical:pagamenti:00212",
+       "hierarchical:tub:01229",
+       "hierarchical:antiriciclaggio:00550"
+      ]
+     }
+    }
+   },
+   "acceso": {
+    "domande_con_un_riassunto": 3,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 3,
+      "livelli": [
+       1,
+       1,
+       1
+      ],
+      "chunks": [
+       "raptor:L1:436a796e2cab",
+       "raptor:L1:10a75b211f1f",
+       "raptor:L1:254eeb2708c9",
+       "hierarchical:antiriciclaggio:00024",
+       "hierarchical:antiriciclaggio:00020"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00213",
+       "hierarchical:pagamenti:00148",
+       "hierarchical:tub:01331",
+       "hierarchical:antiriciclaggio:00553",
+       "hierarchical:antiriciclaggio:00555"
+      ]
+     },
+     "I-03": {
+      "riassunti": 1,
+      "livelli": [
+       1
+      ],
+      "chunks": [
+       "hierarchical:tub:00017",
+       "hierarchical:antiriciclaggio:00074",
+       "raptor:L1:7f4e5c645845",
+       "hierarchical:antiriciclaggio:00510",
+       "hierarchical:antiriciclaggio:00133"
+      ]
+     },
+     "I-04": {
+      "riassunti": 1,
+      "livelli": [
+       1
+      ],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00388",
+       "hierarchical:antiriciclaggio:00390",
+       "hierarchical:antiriciclaggio:00392",
+       "hierarchical:tub:00262",
+       "raptor:L1:af49d9e02fe5"
+      ]
+     },
+     "I-05": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00042",
+       "hierarchical:tub:00422",
+       "hierarchical:pagamenti:00212",
+       "hierarchical:tub:01229",
+       "hierarchical:antiriciclaggio:00550"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "base": "hierarchical-lessicale-k5",
+   "spento": {
+    "domande_con_un_riassunto": 0,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:00047",
+       "hierarchical:antiriciclaggio:00001",
+       "hierarchical:antiriciclaggio:00218",
+       "hierarchical:tub:00052",
+       "hierarchical:tub:01368"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:01318",
+       "hierarchical:pagamenti:00147",
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:01230",
+       "hierarchical:tub:01294"
+      ]
+     },
+     "I-03": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00075",
+       "hierarchical:antiriciclaggio:00133",
+       "hierarchical:antiriciclaggio:00074",
+       "hierarchical:antiriciclaggio:00082",
+       "hierarchical:tub:00327"
+      ]
+     },
+     "I-04": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00405",
+       "hierarchical:antiriciclaggio:00166",
+       "hierarchical:antiriciclaggio:00177",
+       "hierarchical:antiriciclaggio:00206",
+       "hierarchical:antiriciclaggio:00305"
+      ]
+     },
+     "I-05": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:01394",
+       "hierarchical:tub:01301",
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:00648",
+       "hierarchical:tub:00655"
+      ]
+     }
+    }
+   },
+   "acceso": {
+    "domande_con_un_riassunto": 0,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:00047",
+       "hierarchical:antiriciclaggio:00001",
+       "hierarchical:antiriciclaggio:00218",
+       "hierarchical:tub:00052",
+       "hierarchical:tub:01368"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:01318",
+       "hierarchical:pagamenti:00147",
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:01230",
+       "hierarchical:tub:01294"
+      ]
+     },
+     "I-03": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00075",
+       "hierarchical:antiriciclaggio:00133",
+       "hierarchical:antiriciclaggio:00074",
+       "hierarchical:antiriciclaggio:00082",
+       "hierarchical:tub:00327"
+      ]
+     },
+     "I-04": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00405",
+       "hierarchical:antiriciclaggio:00166",
+       "hierarchical:antiriciclaggio:00177",
+       "hierarchical:antiriciclaggio:00206",
+       "hierarchical:antiriciclaggio:00305"
+      ]
+     },
+     "I-05": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:tub:01394",
+       "hierarchical:tub:01301",
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:00648",
+       "hierarchical:tub:00655"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "base": "hierarchical-ibrido-k5",
+   "spento": {
+    "domande_con_un_riassunto": 0,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00024",
+       "hierarchical:tub:00047",
+       "hierarchical:antiriciclaggio:00001",
+       "hierarchical:antiriciclaggio:00020",
+       "hierarchical:antiriciclaggio:00218"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:01331",
+       "hierarchical:antiriciclaggio:00555",
+       "hierarchical:tub:01304",
+       "hierarchical:tub:01294"
+      ]
+     },
+     "I-03": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00074",
+       "hierarchical:antiriciclaggio:00133",
+       "hierarchical:tub:00017",
+       "hierarchical:antiriciclaggio:00075",
+       "hierarchical:antiriciclaggio:00083"
+      ]
+     },
+     "I-04": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00204",
+       "hierarchical:antiriciclaggio:00388",
+       "hierarchical:antiriciclaggio:00405",
+       "hierarchical:antiriciclaggio:00166",
+       "hierarchical:antiriciclaggio:00390"
+      ]
+     },
+     "I-05": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00212",
+       "hierarchical:tub:01312",
+       "hierarchical:tub:01247",
+       "hierarchical:tub:00099",
+       "hierarchical:tub:00481"
+      ]
+     }
+    }
+   },
+   "acceso": {
+    "domande_con_un_riassunto": 2,
+    "per_domanda": {
+     "I-01": {
+      "riassunti": 2,
+      "livelli": [
+       1,
+       1
+      ],
+      "chunks": [
+       "hierarchical:tub:00047",
+       "raptor:L1:436a796e2cab",
+       "hierarchical:antiriciclaggio:00001",
+       "raptor:L1:10a75b211f1f",
+       "hierarchical:antiriciclaggio:00218"
+      ]
+     },
+     "I-02": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:pagamenti:00213",
+       "hierarchical:tub:01331",
+       "hierarchical:antiriciclaggio:00555",
+       "hierarchical:tub:01304",
+       "hierarchical:tub:01294"
+      ]
+     },
+     "I-03": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00074",
+       "hierarchical:antiriciclaggio:00133",
+       "hierarchical:tub:00017",
+       "hierarchical:antiriciclaggio:00075",
+       "hierarchical:antiriciclaggio:00083"
+      ]
+     },
+     "I-04": {
+      "riassunti": 0,
+      "livelli": [],
+      "chunks": [
+       "hierarchical:antiriciclaggio:00204",
+       "hierarchical:antiriciclaggio:00388",
+       "hierarchical:antiriciclaggio:00405",
+       "hierarchical:antiriciclaggio:00166",
+       "hierarchical:antiriciclaggio:00390"
+      ]
+     },
+     "I-05": {
+      "riassunti": 1,
+      "livelli": [
+       1
+      ],
+      "chunks": [
+       "hierarchical:pagamenti:00212",
+       "hierarchical:tub:01312",
+       "hierarchical:tub:01247",
+       "hierarchical:tub:00099",
+       "raptor:L1:10a75b211f1f"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

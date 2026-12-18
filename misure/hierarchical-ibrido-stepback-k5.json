@@ -1,0 +1,514 @@
+{
+ "nome": "hierarchical-ibrido-stepback-k5",
+ "configurazione": {
+  "vista": "hierarchical",
+  "recupero": "ibrido",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "stepback",
+  "riassunti": false,
+  "trasformazione_condizionale": false
+ },
+ "data": "2026-12-18T16:05:18",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.5714,
+  "mrr": 0.3563,
+  "ndcg_at_k": 0.2526
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.6,
+   "mrr": 0.18,
+   "ndcg_at_k": 0.1787
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.5,
+   "mrr": 0.3333,
+   "ndcg_at_k": 0.375
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 0.8,
+   "mrr": 0.7,
+   "ndcg_at_k": 0.3785
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 0.6,
+   "mrr": 0.35,
+   "ndcg_at_k": 0.2036
+  }
+ },
+ "latenza_ms": {
+  "mediana": 84.4,
+  "massima": 266.9,
+  "totale": 2201.1
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 2244,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 3,
+   "latenza_ms": 86.5,
+   "chunks": [
+    "hierarchical:tub:00649",
+    "hierarchical:tub:00656",
+    "hierarchical:tub:00655",
+    "hierarchical:tub:00289",
+    "hierarchical:tub:00651"
+   ],
+   "ricerche": [
+    "Che cosa disciplina l'articolo 106 del Testo Unico Bancario?",
+    "Come è organizzata la disciplina del Testo Unico Bancario e quali materie regolano i suoi titoli?"
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 91.1,
+   "chunks": [
+    "hierarchical:tub:00919",
+    "hierarchical:tub:00913",
+    "hierarchical:tub:00912",
+    "hierarchical:tub:01096",
+    "hierarchical:tub:00920"
+   ],
+   "ricerche": [
+    "Che cosa prevede l'articolo 117 del TUB sulla forma dei contratti?",
+    "Quali regole detta il Testo Unico Bancario sulla trasparenza delle condizioni contrattuali e sui rapporti tra banche e clienti?"
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 74.3,
+   "chunks": [
+    "hierarchical:antiriciclaggio:00433",
+    "hierarchical:antiriciclaggio:00431",
+    "hierarchical:antiriciclaggio:00436",
+    "hierarchical:antiriciclaggio:00437",
+    "hierarchical:antiriciclaggio:00432"
+   ],
+   "ricerche": [
+    "Che cosa stabilisce l'articolo 49 del decreto antiriciclaggio?",
+    "Quali obblighi e divieti stabilisce il decreto antiriciclaggio per prevenire l'utilizzo del sistema finanziario a scopo di riciclaggio e di finanziamento del terrorismo?"
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.48522855511632257,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 223.4,
+   "chunks": [
+    "hierarchical:pagamenti:00074",
+    "hierarchical:pagamenti:00075",
+    "hierarchical:pagamenti:00037",
+    "hierarchical:pagamenti:00072",
+    "hierarchical:pagamenti:00076"
+   ],
+   "ricerche": [
+    "Che cosa dice l'articolo 11 del decreto sui servizi di pagamento?",
+    "Come disciplina il decreto sui servizi di pagamento i diritti e gli obblighi del prestatore di servizi di pagamento e dell'utilizzatore nella prestazione e nell'utilizzo dei servizi di pagamento?"
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.14606834984270645,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 187.7,
+   "chunks": [
+    "hierarchical:pagamenti:00218",
+    "hierarchical:antiriciclaggio:00318",
+    "hierarchical:pagamenti:00219",
+    "hierarchical:tub:00151",
+    "hierarchical:pagamenti:00173"
+   ],
+   "ricerche": [
+    "Qual e' il contenuto dell'articolo 34 del TUB?",
+    "Come il Testo Unico Bancario disciplina le banche di credito cooperativo, in particolare la loro compagine sociale e i requisiti per esserne soci?"
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 84.4,
+   "chunks": [
+    "hierarchical:antiriciclaggio:00415",
+    "hierarchical:pagamenti:00105",
+    "hierarchical:tub:01129",
+    "hierarchical:tub:00876",
+    "hierarchical:tub:01144"
+   ],
+   "ricerche": [
+    "Qual e' il limite al trasferimento di denaro contante fra soggetti diversi?",
+    "Quali limitazioni all'uso del denaro contante e dei titoli al portatore prevede la normativa antiriciclaggio italiana?"
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 82.2,
+   "chunks": [
+    "hierarchical:tub:00151",
+    "hierarchical:tub:00152",
+    "hierarchical:tub:00120",
+    "hierarchical:tub:00161",
+    "hierarchical:tub:00155"
+   ],
+   "ricerche": [
+    "Quanti soci deve avere almeno una banca di credito cooperativo?",
+    "Quali sono i requisiti e le regole sulla compagine sociale delle banche di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 95.7,
+   "chunks": [
+    "hierarchical:tub:00151",
+    "hierarchical:tub:00152",
+    "hierarchical:tub:01362",
+    "hierarchical:tub:00154",
+    "hierarchical:tub:00155"
+   ],
+   "ricerche": [
+    "Qual e' il valore nominale massimo di azioni che un socio di una banca di credito cooperativo puo' possedere?",
+    "Quali sono le regole sulla partecipazione dei soci al capitale sociale delle banche di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 83.3,
+   "chunks": [
+    "hierarchical:tub:00917",
+    "hierarchical:tub:00212",
+    "hierarchical:tub:00940",
+    "hierarchical:pagamenti:00181",
+    "hierarchical:tub:00929"
+   ],
+   "ricerche": [
+    "Che cosa devono indicare i contratti bancari riguardo al tasso di interesse?",
+    "Quali obblighi di trasparenza e quali requisiti di forma e di contenuto impone la normativa bancaria ai contratti stipulati tra banche e clienti?"
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 266.9,
+   "chunks": [
+    "hierarchical:tub:00645",
+    "hierarchical:tub:00646",
+    "hierarchical:tub:01189",
+    "hierarchical:tub:00692",
+    "hierarchical:tub:01191"
+   ],
+   "ricerche": [
+    "Quali attivita' possono svolgere gli intermediari finanziari oltre alla concessione di finanziamenti?",
+    "Qual è la disciplina degli intermediari finanziari che esercitano nei confronti del pubblico l'attività di concessione di finanziamenti, quanto alle condizioni di accesso, all'oggetto dell'attività e alla vigilanza?"
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 3,
+   "hit_at_k": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg_at_k": 0.5,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 132.6,
+   "chunks": [
+    "hierarchical:tub:00120",
+    "hierarchical:tub:00152",
+    "hierarchical:tub:00151",
+    "hierarchical:tub:00153",
+    "hierarchical:tub:00166"
+   ],
+   "ricerche": [
+    "Ai soci di una banca di credito cooperativo si applica qualche norma sul recesso prevista per le banche popolari?",
+    "Come è disciplinato il diritto di recesso dei soci nelle banche costituite in forma cooperativa, cioè nelle banche popolari e nelle banche di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 86.6,
+   "chunks": [
+    "hierarchical:tub:00055",
+    "hierarchical:tub:00057",
+    "hierarchical:tub:00054",
+    "hierarchical:tub:01365",
+    "hierarchical:tub:00056"
+   ],
+   "ricerche": [
+    "Alle obbligazioni convertibili in azioni proprie emesse da una banca quali norme si applicano?",
+    "Quale disciplina regola l'emissione di obbligazioni e di altri strumenti finanziari da parte delle banche?"
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 81.5,
+   "chunks": [
+    "hierarchical:tub:00191",
+    "hierarchical:tub:00338",
+    "hierarchical:tub:00589",
+    "hierarchical:tub:00694",
+    "hierarchical:tub:00598"
+   ],
+   "ricerche": [
+    "In caso di recesso da una banca popolare resta fermo qualche obbligo?",
+    "Quale disciplina regola il recesso del socio e i suoi effetti nelle banche popolari?"
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 79.9,
+   "chunks": [
+    "hierarchical:tub:00166",
+    "hierarchical:tub:00050",
+    "hierarchical:tub:00014",
+    "hierarchical:tub:00417",
+    "hierarchical:tub:00940"
+   ],
+   "ricerche": [
+    "Il CICR puo' stabilire con una propria deliberazione delle modalita' generali in materia bancaria?",
+    "Quali sono le competenze e i poteri del Comitato interministeriale per il credito e il risparmio nell'ordinamento bancario?"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 86.0,
+   "chunks": [
+    "hierarchical:tub:00764",
+    "hierarchical:antiriciclaggio:00420",
+    "hierarchical:pagamenti:00162",
+    "hierarchical:tub:01134",
+    "hierarchical:antiriciclaggio:00415"
+   ],
+   "ricerche": [
+    "Quanti contanti posso dare a mio cognato senza passare dalla banca?",
+    "Quali limiti e obblighi pone la normativa antiriciclaggio all'uso del denaro contante nei trasferimenti tra privati?"
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 78.2,
+   "chunks": [
+    "hierarchical:pagamenti:00052",
+    "hierarchical:tub:00573",
+    "hierarchical:tub:00589",
+    "hierarchical:pagamenti:00054",
+    "hierarchical:pagamenti:00107"
+   ],
+   "ricerche": [
+    "Mi hanno clonato la carta e mi hanno svuotato il conto: in quanto tempo la banca deve ridarmi i soldi?",
+    "Quali sono le responsabilità del prestatore di servizi di pagamento e i diritti del pagatore in caso di operazioni di pagamento non autorizzate o eseguite in modo fraudolento?"
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 82.4,
+   "chunks": [
+    "hierarchical:tub:00573",
+    "hierarchical:tub:00938",
+    "hierarchical:tub:01357",
+    "hierarchical:tub:00080",
+    "hierarchical:tub:00764"
+   ],
+   "ricerche": [
+    "La banca mi ha fatto firmare un foglio senza darmene copia: vale lo stesso?",
+    "Quali requisiti di forma devono rispettare i contratti bancari e quali obblighi ha la banca di consegnare la documentazione contrattuale al cliente?"
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.6309297535714575,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 94.0,
+   "chunks": [
+    "hierarchical:tub:00152",
+    "hierarchical:tub:00151",
+    "hierarchical:tub:00166",
+    "hierarchical:tub:00120",
+    "hierarchical:tub:01363"
+   ],
+   "ricerche": [
+    "Voglio entrare in una banca di paese come socio: ci sono limiti a quante quote posso comprare?",
+    "Quale disciplina regola l'ammissione dei soci e la loro partecipazione al capitale nelle banche di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 3,
+   "latenza_ms": 75.9,
+   "chunks": [
+    "hierarchical:tub:00191",
+    "hierarchical:tub:00694",
+    "hierarchical:tub:01362",
+    "hierarchical:tub:00211",
+    "hierarchical:tub:00212"
+   ],
+   "ricerche": [
+    "Chi controlla le finanziarie che danno prestiti?",
+    "Come sono disciplinati l'esercizio nei confronti del pubblico dell'attività di concessione di finanziamenti da parte di soggetti diversi dalle banche e la relativa vigilanza?"
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 9,
+   "latenza_ms": 72.2,
+   "chunks": [
+    "hierarchical:pagamenti:00107",
+    "hierarchical:tub:00852",
+    "hierarchical:pagamenti:00002",
+    "hierarchical:tub:01132",
+    "hierarchical:pagamenti:00038"
+   ],
+   "ricerche": [
+    "Che cosa si intende per servizi di pagamento?",
+    "Qual è il quadro normativo che disciplina la prestazione dei servizi di pagamento nel mercato interno?"
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 56.3,
+   "chunks": [
+    "hierarchical:tub:01095",
+    "hierarchical:pagamenti:00107",
+    "hierarchical:pagamenti:00001",
+    "hierarchical:tub:00852",
+    "hierarchical:pagamenti:00074"
+   ],
+   "ricerche": [
+    "Che cosa si intende per operazione di pagamento?",
+    "Come sono disciplinati i servizi di pagamento e le relative operazioni nell'ordinamento italiano?"
+   ]
+  }
+ ],
+ "paragone": "hierarchical-ibrido-k5"
+}

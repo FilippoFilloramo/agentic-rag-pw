@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-18T16:07:30",
+ "nome": "trasformazione condizionale",
+ "coppia": [
+  "fixed-ibrido-hyde-k5",
+  "fixed-ibrido-hyde-condizionale-k5"
+ ],
+ "campo": "trasformazione_condizionale",
+ "domande": 21,
+ "domande_saltate": 12,
+ "ids_saltate": [
+  "L-01",
+  "L-02",
+  "L-03",
+  "L-04",
+  "L-05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "C-01",
+  "C-03",
+  "Q-02",
+  "B-01"
+ ],
+ "prima": {
+  "nome": "fixed-ibrido-hyde-k5",
+  "metriche": {
+   "hit_at_k": 0.7619,
+   "mrr": 0.4833,
+   "ndcg_at_k": 0.2914
+  },
+  "latenza_ms": {
+   "mediana": 125.9,
+   "massima": 258.9,
+   "totale": 2828.1
+  },
+  "chiamate_trasformazione_per_richiesta": 1.0,
+  "chiamate_totali_per_richiesta": 2.0
+ },
+ "dopo": {
+  "nome": "fixed-ibrido-hyde-condizionale-k5",
+  "metriche": {
+   "hit_at_k": 0.4286,
+   "mrr": 0.3071,
+   "ndcg_at_k": 0.2073
+  },
+  "latenza_ms": {
+   "mediana": 92.0,
+   "massima": 139.6,
+   "totale": 1914.4
+  },
+  "chiamate_trasformazione_per_richiesta": 0.43,
+  "chiamate_totali_per_richiesta": 1.43
+ },
+ "delta": {
+  "hit_at_k": -0.3333,
+  "mrr": -0.1762,
+  "ndcg_at_k": -0.0841
+ },
+ "paragone": {
+  "prima": "fixed-ibrido-hyde-k5",
+  "dopo": "fixed-ibrido-hyde-condizionale-k5",
+  "differenze": [
+   "trasformazione_condizionale"
+  ]
+ }
+}

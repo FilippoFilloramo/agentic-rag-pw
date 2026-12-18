@@ -1,11 +1,18 @@
-# src/lib/golden.py — le domande di prova di evals/golden.jsonl
+﻿# src/lib/golden.py — le domande di prova di evals/golden.jsonl
 from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 GOLDEN = Path("evals/golden.jsonl")
+
+
+class Turno(BaseModel):
+    """Un turno precedente della conversazione: chi ha parlato, e che cosa ha detto."""
+
+    ruolo: Literal["utente", "assistente"]
+    testo: str
 
 
 class Caso(BaseModel):
@@ -20,13 +27,23 @@ class Caso(BaseModel):
     fonte: dict[str, Any] | None = None
     atteso: str | None = None
     assente: str | None = None
+    # i turni che precedono la domanda: senza, una domanda come "e per le banche popolari?"
+    # non dice di che cosa si parla
+    storia: list[Turno] = Field(default_factory=list)
 
     @property
     def ha_un_chunk(self) -> bool:
-        """Se il recupero si può misurare: c'è una stringa attesa in un decreto preciso.
+        """Se il recupero si può misurare sulla domanda da sola: c'è una stringa attesa in un
+        decreto preciso, e la domanda si capisce senza i turni precedenti.
 
-        Le domande d'insieme (fonte «*») e quelle di astensione riguardano la generazione.
+        Le domande d'insieme (fonte "*") e quelle di astensione riguardano la generazione; le
+        domande multi-turno si misurano a parte, con la storia e senza.
         """
+        return self.ha_una_fonte and not self.storia
+
+    @property
+    def ha_una_fonte(self) -> bool:
+        """C'è un chunk da trovare, con la storia o senza."""
         return bool(self.atteso) and (self.fonte or {}).get("sigla") not in (None, "*")
 
 

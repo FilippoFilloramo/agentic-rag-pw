@@ -1,0 +1,1318 @@
+{
+ "nome": "agente",
+ "data": "2026-12-18T16:07:18",
+ "ambiente": {
+  "prompt": "agente_rag_v1",
+  "max_passi": 6,
+  "budget_usd": "0.05",
+  "k": 5,
+  "ruolo": "operator",
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+ },
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.9524,
+  "mrr": 0.8032,
+  "ndcg_at_k": 0.5623
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6696
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.8,
+   "ndcg_at_k": 0.5481
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.75,
+   "mrr": 0.5833,
+   "ndcg_at_k": 0.5766
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.8667,
+   "ndcg_at_k": 0.6124
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.84,
+   "ndcg_at_k": 0.4722
+  }
+ },
+ "hit_fra_tutti_i_visti": 0.9524,
+ "risposte_con_l_atteso": 17,
+ "passi_medi": 2.2333,
+ "ricerche_medie": 1.23,
+ "chunks_visti_medi": 6.0,
+ "uscite": {
+  "model": 30,
+  "max_steps": 0,
+  "budget": 0
+ },
+ "costo_usd_per_richiesta": 0.000531,
+ "chiamate_per_richiesta": 2.2333,
+ "astensione": {
+  "domande": 4,
+  "astenute": 2,
+  "corrette": 4
+ },
+ "insieme": {
+  "domande": 5,
+  "con_un_riassunto_nel_contesto": 1
+ },
+ "viste_usate": {
+  "contextual": 28,
+  "hierarchical": 3,
+  "raptor": 6,
+  "fixed": 0
+ },
+ "confronto": [
+  {
+   "nome": "contextual-lessicale-k5",
+   "metriche": {
+    "hit_at_k": 0.619,
+    "mrr": 0.5119,
+    "ndcg_at_k": 0.3409
+   },
+   "per_famiglia": {
+    "base": 1.0,
+    "colloquiale": 0.0,
+    "contestuale": 0.75,
+    "gerarchico": 1.0,
+    "lessicale": 0.6
+   }
+  },
+  {
+   "nome": "contextual-ibrido-hyde-k5",
+   "metriche": {
+    "hit_at_k": 0.8571,
+    "mrr": 0.5889,
+    "ndcg_at_k": 0.4058
+   },
+   "per_famiglia": {
+    "base": 1.0,
+    "colloquiale": 0.8,
+    "contestuale": 0.5,
+    "gerarchico": 1.0,
+    "lessicale": 1.0
+   }
+  },
+  {
+   "nome": "agente",
+   "metriche": {
+    "hit_at_k": 0.9524,
+    "mrr": 0.8032,
+    "ndcg_at_k": 0.5623
+   },
+   "per_famiglia": {
+    "base": 1.0,
+    "colloquiale": 1.0,
+    "contestuale": 0.75,
+    "gerarchico": 1.0,
+    "lessicale": 1.0
+   }
+  }
+ ],
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "articolo 106 Testo Unico Bancario albo degli intermediari finanziari concessione di finanziamenti nei confronti del pubblico",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00496",
+    "contextual:tub:00495",
+    "contextual:tub:00574",
+    "contextual:tub:00497",
+    "contextual:tub:00535"
+   ],
+   "fonti": [
+    "contextual:tub:00495",
+    "contextual:tub:00496",
+    "contextual:tub:00497"
+   ],
+   "risposta": "L'articolo 106 del Testo Unico Bancario disciplina l'albo degli intermediari finanziari: riserva l'esercizio nei confronti del pubblico dell'attività di concessione di finanziamenti sotto qualsiasi forma agli intermediari finanziari autorizzati, iscritti in un apposito albo tenuto dalla Banca d'Italia [contextual:tub:00495]. Oltre a questa attività, gli intermediari finanziari possono emettere moneta elettronica e prestare servizi di pagamento, se autorizzati ai sensi dell'articolo 114-quinquies, comma 4, oppure prestare solo servizi di pagamento, se autorizzati ai sensi dell'articolo 114-novies, comma 4, e in entrambi i casi iscritti nel relativo albo [contextual:tub:00496]. Possono inoltre prestare servizi di investimento, se autorizzati ai sensi dell'articolo 18, comma 3, del decreto legislativo 24 febbraio 1998, n. 58, ed esercitare le altre attività eventualmente consentite dalla legge, nonché attività connesse o strumentali, nel rispetto delle disposizioni dettate dalla Banca d'Italia [contextual:tub:00496]. Il Ministro dell'economia e delle finanze, sentita la Banca d'Italia, specifica il contenuto delle attività indicate nel comma 1 e in quali circostanze ricorra l'esercizio nei confronti del pubblico [contextual:tub:00497].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2863,
+    355
+   ],
+   "costo_usd": 0.0004638,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.5531464700081437,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "passi": 3,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "articolo 117 Testo Unico Bancario contratti redatti per iscritto copia consegnata ai clienti forma scritta nullità",
+     "vista": "hierarchical"
+    },
+    {
+     "domanda": "articolo 117 contratti CICR per motivate ragioni tecniche particolari contratti stipulati in altra forma inosservanza della forma prescritta contratto nullo",
+     "vista": "hierarchical"
+    }
+   ],
+   "chunks_visti": 8,
+   "contesto": [
+    "hierarchical:tub:00915",
+    "hierarchical:tub:00916",
+    "hierarchical:tub:00912",
+    "hierarchical:tub:00911",
+    "hierarchical:tub:00913"
+   ],
+   "fonti": [
+    "hierarchical:tub:00911",
+    "hierarchical:tub:00912",
+    "hierarchical:tub:00913",
+    "hierarchical:tub:00915"
+   ],
+   "risposta": "L'articolo 117 del TUB stabilisce che i contratti sono redatti per iscritto e che un esemplare è consegnato ai clienti [hierarchical:tub:00911]. Il CICR può prevedere che, per motivate ragioni tecniche, particolari contratti possano essere stipulati in altra forma [hierarchical:tub:00912]. Se la forma prescritta non viene rispettata, il contratto è nullo [hierarchical:tub:00913]. Inoltre la Banca d'Italia può prescrivere che determinati contratti, individuati con una particolare denominazione o in base a specifici criteri qualificativi, abbiano un contenuto tipico determinato, e i contratti difformi sono nulli [hierarchical:tub:00915].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 3,
+   "tokens": [
+    5849,
+    252
+   ],
+   "costo_usd": 0.0007109,
+   "riassunti_visti": 0,
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.23719771276929622,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": false
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "articolo 49 decreto antiriciclaggio limitazioni all'uso del contante e dei titoli al portatore trasferimento",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00406",
+    "contextual:antiriciclaggio:00407",
+    "contextual:antiriciclaggio:00395",
+    "contextual:antiriciclaggio:00403"
+   ],
+   "fonti": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00403",
+    "contextual:antiriciclaggio:00406",
+    "contextual:antiriciclaggio:00407"
+   ],
+   "risposta": "L'articolo 49 vieta il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi quando il valore complessivo è pari o superiore a 3.000 euro. Il divieto vale anche per più pagamenti sotto la soglia che appaiono artificiosamente frazionati, e il trasferimento oltre il limite può passare solo per banche, Poste italiane S.p.a., istituti di moneta elettronica e istituti di pagamento [contextual:antiriciclaggio:00396]. L'articolo vieta anche il trasferimento di libretti di deposito bancari o postali al portatore: quelli ancora esistenti devono essere estinti dal portatore entro il 31 dicembre 2018. Le regole sulla circolazione del contante, degli assegni e dei vaglia non si applicano ai trasferimenti in cui sono parte banche, Poste Italiane S.p.A., istituti di moneta elettronica e istituti di pagamento. Il comma 1 non si applica nemmeno ai trasferimenti di certificati rappresentativi di quote in cui sono parte banche, Poste Italiane, SIM, SGR, SICAV, SICAF e imprese di assicurazione [contextual:antiriciclaggio:00403]. Le note di aggiornamento ricordano che successivi decreti-legge hanno più volte cambiato l'importo dei limiti, per esempio a 2.500 euro e poi a 1.000 euro nel 2011 [contextual:antiriciclaggio:00406] [contextual:antiriciclaggio:00407].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2992,
+    374
+   ],
+   "costo_usd": 0.0004862,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "articolo 11 decreto servizi di pagamento prestatore di servizi di pagamento operazioni di pagamento",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:pagamenti:00066",
+    "contextual:pagamenti:00067",
+    "contextual:pagamenti:00068",
+    "contextual:pagamenti:00071",
+    "contextual:pagamenti:00070"
+   ],
+   "fonti": [
+    "contextual:pagamenti:00066",
+    "contextual:pagamenti:00067",
+    "contextual:pagamenti:00068",
+    "contextual:pagamenti:00070",
+    "contextual:pagamenti:00071"
+   ],
+   "risposta": "Se viene eseguita un'operazione di pagamento non autorizzata, fatto salvo l'articolo 9, il prestatore di servizi di pagamento rimborsa al pagatore l'importo subito e comunque entro la fine della giornata operativa successiva a quella in cui prende atto dell'operazione o ne riceve comunicazione. Se è stato addebitato un conto, il prestatore lo riporta allo stato in cui sarebbe stato senza l'operazione, con data valuta dell'accredito non successiva a quella dell'addebito [contextual:pagamenti:00066]. In caso di motivato sospetto di frode può sospendere il rimborso, dandone subito comunicazione scritta alla Banca d'Italia [contextual:pagamenti:00067]. Se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento, è il prestatore di radicamento del conto a rimborsare il pagatore entro la fine della giornata operativa successiva; il prestatore di disposizione deve poi restituirgli, su sua richiesta ed entro lo stesso termine, gli importi rimborsati [contextual:pagamenti:00067] [contextual:pagamenti:00068], salvo dimostrare che l'operazione è stata autenticata, correttamente registrata e non ha subito guasti tecnici [contextual:pagamenti:00070]. Il rimborso non impedisce al prestatore di dimostrare, anche in seguito, che l'operazione era autorizzata e di ottenere dall'utente la restituzione dell'importo; il risarcimento di danni ulteriori può essere previsto secondo la disciplina del contratto [contextual:pagamenti:00071].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2867,
+    406
+   ],
+   "costo_usd": 0.0004897,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.7227265726449519,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "passi": 3,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "articolo 34 Testo Unico Bancario",
+     "vista": "hierarchical"
+    },
+    {
+     "domanda": "Testo Unico Bancario D.Lgs. 385/1993 art. 34 soci",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 10,
+   "contesto": [
+    "contextual:tub:00113",
+    "hierarchical:pagamenti:00205",
+    "contextual:tub:00114",
+    "hierarchical:pagamenti:00213",
+    "contextual:tub:00115"
+   ],
+   "fonti": [
+    "contextual:tub:00113",
+    "contextual:tub:00114"
+   ],
+   "risposta": "L'art. 34 del TUB (\"Soci\") riguarda le banche di credito cooperativo e stabilisce che il numero minimo dei soci non può essere inferiore a cinquecento; se scende sotto questa soglia, la compagine sociale deve essere reintegrata entro un anno, altrimenti la banca è posta in liquidazione [contextual:tub:00113][contextual:tub:00114]. Per essere soci occorre risiedere, avere sede oppure operare con continuità nel territorio di competenza della banca [contextual:tub:00114]. Ogni socio ha un voto, qualunque sia il numero delle azioni possedute, e nessun socio può avere azioni per un valore nominale complessivo superiore a centomila euro [contextual:tub:00114]. Lo statuto può richiedere, tra i requisiti di ammissione, la sottoscrizione o l'acquisto di un numero minimo di azioni (comma 4-bis), e il comma 6 rinvia all'articolo 30, comma 5 [contextual:tub:00114]. La modifica al comma 4 introdotta dal D.Lgs. 24 giugno 1998, n. 213 vale dal 1° gennaio 2002 [contextual:tub:00114].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 3,
+   "tokens": [
+    6397,
+    289
+   ],
+   "costo_usd": 0.0007842,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.5087403079104241,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "limitazioni all'uso del contante: trasferimento di denaro contante tra soggetti diversi, importo complessivo pari o superiore alla soglia",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00175",
+    "contextual:pagamenti:00089",
+    "contextual:antiriciclaggio:00174",
+    "contextual:pagamenti:00090"
+   ],
+   "fonti": [
+    "contextual:antiriciclaggio:00396"
+   ],
+   "risposta": "L'art. 49, comma 1, del D.Lgs. 231/2007 vieta il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi, persone fisiche o giuridiche, quando il valore trasferito è complessivamente pari o superiore a 3.000 euro [contextual:antiriciclaggio:00396]. Il divieto vale anche quando il trasferimento oltre il limite è effettuato con più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati [contextual:antiriciclaggio:00396]. Il trasferimento superiore al limite può essere eseguito esclusivamente tramite banche, Poste italiane S.p.a., istituti di moneta elettronica e istituti di pagamento [contextual:antiriciclaggio:00396].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2951,
+    226
+   ],
+   "costo_usd": 0.0004081,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "banche di credito cooperativo numero minimo dei soci",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00113",
+    "contextual:tub:00114",
+    "contextual:tub:00090",
+    "contextual:tub:00116",
+    "contextual:tub:01067"
+   ],
+   "fonti": [
+    "contextual:tub:00113",
+    "contextual:tub:00114"
+   ],
+   "risposta": "Una banca di credito cooperativo deve avere almeno cinquecento soci: il numero minimo non può essere inferiore a questa soglia (art. 34, comma 1, TUB) [contextual:tub:00113][contextual:tub:00114]. Se il numero scende sotto il minimo, la compagine sociale va reintegrata entro un anno [contextual:tub:00114]. Se non viene reintegrata, la banca è posta in liquidazione [contextual:tub:00114].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2968,
+    122
+   ],
+   "costo_usd": 0.0003578,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.5531464700081437,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "banche di credito cooperativo: nessun socio può possedere azioni il cui valore nominale complessivo superi",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00114",
+    "contextual:tub:01067",
+    "contextual:tub:01075",
+    "contextual:tub:00090",
+    "contextual:tub:00116"
+   ],
+   "fonti": [
+    "contextual:tub:00114",
+    "contextual:tub:01075"
+   ],
+   "risposta": "Nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro (art. 34, comma 4, TUB) [contextual:tub:00114]. Secondo la nota di aggiornamento, la modifica a questo comma decorre dal 1 gennaio 2002 [contextual:tub:00114]. Fa eccezione l'art. 150-ter: le azioni di finanziamento emesse dalle BCC in situazione di inadeguatezza patrimoniale o in amministrazione straordinaria sono sottoscrivibili dai sistemi di garanzia tra BCC e dai fondi mutualistici in deroga ai limiti dell'art. 34, commi 2 e 4 [contextual:tub:01075].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2998,
+    185
+   ],
+   "costo_usd": 0.0003923,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, rinvio agli usi, clausole nulle",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00705",
+    "contextual:tub:00706",
+    "contextual:tub:00713",
+    "contextual:tub:00821",
+    "contextual:tub:00701"
+   ],
+   "fonti": [
+    "contextual:tub:00705",
+    "contextual:tub:00706"
+   ],
+   "risposta": "Secondo l'art. 117 del Testo Unico Bancario, i contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, inclusi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora [contextual:tub:00705]. Sono nulle e si considerano non apposte le clausole contrattuali di rinvio agli usi per la determinazione dei tassi di interesse e di ogni altro prezzo e condizione praticati, nonché quelle che prevedono tassi, prezzi e condizioni più sfavorevoli per i clienti di quelli pubblicizzati [contextual:tub:00705]. Se l'indicazione manca o in queste ipotesi di nullità, si applicano il tasso nominale minimo e quello massimo, rispettivamente per le operazioni attive e per quelle passive, dei buoni ordinari del tesoro annuali o di altri titoli similari eventualmente indicati dal Ministro dell'economia e delle finanze [contextual:tub:00706]. Si considerano i titoli emessi nei dodici mesi precedenti la conclusione del contratto o, se più favorevoli per il cliente, quelli emessi nei dodici mesi precedenti lo svolgimento dell'operazione [contextual:tub:00706].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2860,
+    314
+   ],
+   "costo_usd": 0.000443,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "intermediari finanziari esercizio nei confronti del pubblico dell'attività di concessione di finanziamenti sotto qualsiasi forma, possono inoltre esercitare altre attività",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00518",
+    "contextual:tub:00924",
+    "contextual:tub:00496",
+    "contextual:antiriciclaggio:00058",
+    "contextual:antiriciclaggio:00059"
+   ],
+   "fonti": [
+    "contextual:tub:00496"
+   ],
+   "risposta": "Secondo l'art. 106 del Testo Unico Bancario, oltre alla concessione di finanziamenti gli intermediari finanziari possono emettere moneta elettronica e prestare servizi di pagamento, se autorizzati ai sensi dell'articolo 114-quinquies, comma 4, e iscritti nel relativo albo [contextual:tub:00496]. In alternativa possono prestare solo servizi di pagamento, se autorizzati ai sensi dell'articolo 114-novies, comma 4, e iscritti nel relativo albo [contextual:tub:00496]. Possono inoltre prestare servizi di investimento, se autorizzati ai sensi dell'articolo 18, comma 3, del decreto legislativo 24 febbraio 1998, n. 58 [contextual:tub:00496]. Infine possono esercitare le altre attività eventualmente consentite dalla legge, nonché attività connesse o strumentali, nel rispetto delle disposizioni dettate dalla Banca d'Italia [contextual:tub:00496].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3061,
+    266
+   ],
+   "costo_usd": 0.0004391,
+   "riassunti_visti": 0,
+   "posizione": 3,
+   "hit_at_k": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg_at_k": 0.16958010263680806,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "banche di credito cooperativo recesso del socio rimborso delle azioni disposizioni banche popolari si applicano",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00090",
+    "contextual:tub:00110",
+    "contextual:tub:00116",
+    "contextual:tub:01067",
+    "contextual:tub:01075"
+   ],
+   "fonti": [
+    "contextual:tub:00090",
+    "contextual:tub:00110"
+   ],
+   "risposta": "Sì: il limite al rimborso delle azioni in caso di recesso è comune alle banche popolari e alle banche di credito cooperativo. In entrambe, il diritto al rimborso delle azioni per recesso, anche dopo trasformazione, morte o esclusione del socio, è limitato secondo quanto previsto dalla Banca d'Italia, anche in deroga a norme di legge. Il limite si applica quando serve perché le azioni possano essere computate nel patrimonio di vigilanza di qualità primaria della banca [contextual:tub:00090]. Gli articoli 32-bis e 32-ter, sul rimborso e sui criteri di valutazione delle azioni dopo il recesso, rinviano a questo stesso comma 2-ter [contextual:tub:00110]. Tuttavia i passaggi trovati non dicono che quei due articoli si applichino anche alle banche di credito cooperativo.",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2973,
+    233
+   ],
+   "costo_usd": 0.0004138,
+   "riassunti_visti": 0,
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "hit_fra_tutti_i_visti": 0.0,
+   "risposta_con_l_atteso": false
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "banche emissione di obbligazioni convertibili in azioni proprie si applicano le disposizioni",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00043",
+    "contextual:tub:00044",
+    "contextual:tub:00116",
+    "contextual:tub:00090",
+    "contextual:tub:00049"
+   ],
+   "fonti": [
+    "contextual:tub:00043"
+   ],
+   "risposta": "Alle obbligazioni convertibili in azioni proprie emesse da una banca si applicano le norme del codice civile, tranne l'articolo 2412 [contextual:tub:00043]. Il regime è diverso per le obbligazioni non convertibili o convertibili in titoli di altre società: l'emissione è deliberata dall'organo amministrativo e non si applicano diversi articoli del codice civile, tra cui il 2410 e il 2412 [contextual:tub:00043]. Le stesse regole valgono anche per gli strumenti finanziari soggetti alla disciplina delle obbligazioni del codice civile, compresi gli strumenti di debito chirografario di secondo livello dell'articolo 12-bis [contextual:tub:00043].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2926,
+    196
+   ],
+   "costo_usd": 0.0003906,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "recesso del socio banca popolare rimborso delle azioni resta fermo obbligo",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00110",
+    "contextual:tub:00090",
+    "contextual:tub:00107",
+    "contextual:tub:00109",
+    "contextual:tub:00044"
+   ],
+   "fonti": [
+    "contextual:tub:00107",
+    "contextual:tub:00090",
+    "contextual:tub:00110"
+   ],
+   "risposta": "Sì: per le banche popolari, in caso di recesso resta fermo quanto previsto dall'articolo 28, comma 2-ter, del TUB [contextual:tub:00107].\nQuesta norma limita il diritto al rimborso delle azioni in caso di recesso, anche dopo una trasformazione, la morte o l'esclusione del socio [contextual:tub:00090].\nIl limite è quello previsto dalla Banca d'Italia, anche in deroga a norme di legge, se serve ad assicurare che le azioni siano computabili nel patrimonio di vigilanza di qualità primaria della banca [contextual:tub:00090].\nLo stesso limite vale anche per il valore di rimborso delle azioni, che altrimenti si determina con i criteri dell'articolo 2437-ter del codice civile [contextual:tub:00110].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2911,
+    205
+   ],
+   "costo_usd": 0.0003936,
+   "riassunti_visti": 0,
+   "posizione": 3,
+   "hit_at_k": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg_at_k": 0.3065735963827292,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "CICR con propria deliberazione stabilisce modalità generali in materia bancaria",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00037",
+    "contextual:tub:00019",
+    "contextual:tub:00018",
+    "contextual:tub:00020",
+    "contextual:tub:00117"
+   ],
+   "fonti": [
+    "contextual:tub:00037",
+    "contextual:tub:00019"
+   ],
+   "risposta": "Sì, nel caso previsto dall'art. 9 del TUB: il CICR stabilisce in via generale, con propria deliberazione, le modalità per la consultazione delle associazioni di categoria dei soggetti vigilati [contextual:tub:00037].\nLa consultazione serve quando il CICR decide un reclamo la cui decisione comporta la risoluzione di questioni di interesse generale per la categoria [contextual:tub:00037].\nInoltre, il CICR determina le norme sulla propria organizzazione e sul proprio funzionamento [contextual:tub:00019].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2932,
+    158
+   ],
+   "costo_usd": 0.0003722,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": false
+  },
+  {
+   "id": "I-01",
+   "categoria": "insieme",
+   "passi": 3,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "ambito di applicazione oggetto e finalità del testo unico bancario, del decreto antiriciclaggio e del decreto sui servizi di pagamento",
+     "vista": "raptor"
+    },
+    {
+     "domanda": "attività bancaria raccolta del risparmio esercizio del credito vigilanza Banca d'Italia; prevenzione dell'uso del sistema finanziario a scopo di riciclaggio e di finanziamento del terrorismo; servizi di pagamento",
+     "vista": "raptor"
+    }
+   ],
+   "chunks_visti": 10,
+   "contesto": [
+    "hierarchical:pagamenti:00000",
+    "hierarchical:pagamenti:00153",
+    "hierarchical:antiriciclaggio:00050",
+    "hierarchical:pagamenti:00002",
+    "hierarchical:pagamenti:00005"
+   ],
+   "fonti": [
+    "hierarchical:pagamenti:00000",
+    "hierarchical:pagamenti:00002",
+    "hierarchical:pagamenti:00111",
+    "hierarchical:tub:00080",
+    "hierarchical:tub:00852",
+    "hierarchical:pagamenti:00153",
+    "hierarchical:pagamenti:00171",
+    "hierarchical:antiriciclaggio:00050"
+   ],
+   "risposta": "La raccolta riunisce tre testi sulla disciplina dell'attività bancaria e finanziaria. Il decreto sui servizi di pagamento definisce nozioni come servizio di pagamento, operazione di pagamento, prestatore di servizi di pagamento e conto di pagamento [hierarchical:pagamenti:00000] [hierarchical:pagamenti:00002]. Regola anche la responsabilità del prestatore quando l'identificativo unico fornito dall'utente è inesatto [hierarchical:pagamenti:00111]. Il Testo Unico Bancario disciplina l'operatività delle banche, per esempio la libera prestazione di servizi senza succursali nel rispetto delle procedure o previa autorizzazione della Banca d'Italia [hierarchical:tub:00080], e gli istituti di pagamento: le attività che possono esercitare [hierarchical:tub:00852], le condizioni per la loro autorizzazione e la vigilanza della Banca d'Italia [hierarchical:pagamenti:00153] [hierarchical:pagamenti:00171]. Il decreto antiriciclaggio riguarda i rischi di riciclaggio e di finanziamento del terrorismo e prevede, fra l'altro, che il Ministro dell'economia e delle finanze possa esentare dagli obblighi del decreto chi svolge un'attività finanziaria occasionale o su scala limitata con scarsi rischi [hierarchical:antiriciclaggio:00050].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 3,
+   "tokens": [
+    7997,
+    416
+   ],
+   "costo_usd": 0.0010077,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "I-02",
+   "categoria": "insieme",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "sanzioni amministrative pecuniarie sanzioni penali misure accessorie violazioni",
+     "vista": "raptor"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "hierarchical:tub:01314",
+    "hierarchical:pagamenti:00147",
+    "hierarchical:antiriciclaggio:00555",
+    "hierarchical:antiriciclaggio:00512",
+    "hierarchical:antiriciclaggio:00538"
+   ],
+   "fonti": [
+    "hierarchical:tub:01314",
+    "hierarchical:antiriciclaggio:00555",
+    "hierarchical:pagamenti:00147",
+    "hierarchical:antiriciclaggio:00512"
+   ],
+   "risposta": "Nei passaggi trovati, le norme della raccolta prevedono due tipi di sanzioni: le sanzioni amministrative pecuniarie e le sanzioni amministrative accessorie [hierarchical:tub:01314] [hierarchical:antiriciclaggio:00555].\nNel decreto sui servizi di pagamento, agli esponenti e al personale si applica una sanzione pecuniaria da euro 5.000 a euro 5 milioni; la Banca d'Italia può aggiungere l'interdizione dalle funzioni di amministrazione, direzione e controllo per un periodo da sei mesi a tre anni [hierarchical:pagamenti:00147].\nNel decreto antiriciclaggio, la Consob può applicare ai revisori legali e alle società di revisione una sanzione pecuniaria da euro 3.000 a 1.000.000 di euro e, agli esponenti, l'interdizione accessoria dalla funzione o dall'incarico [hierarchical:antiriciclaggio:00512].\nPer fissare l'importo o la durata, le autorità considerano tra l'altro la gravità e la durata della violazione, il grado di responsabilità, la capacità finanziaria del responsabile e le violazioni precedenti [hierarchical:tub:01314] [hierarchical:antiriciclaggio:00555].\nNei passaggi restituiti non ci sono riferimenti a sanzioni penali, quindi non posso dire se la raccolta ne preveda.",
+   "astenuta": false,
+   "astensione_corretta": true,
+   "chiamate": 2,
+   "tokens": [
+    3138,
+    327
+   ],
+   "costo_usd": 0.0004773,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "I-03",
+   "categoria": "insieme",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "autorità di vigilanza poteri di vigilanza Banca d'Italia controlli ispezioni",
+     "vista": "raptor"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "hierarchical:tub:00256",
+    "hierarchical:tub:00326",
+    "hierarchical:antiriciclaggio:00075",
+    "hierarchical:tub:00327",
+    "hierarchical:tub:00243"
+   ],
+   "fonti": [
+    "hierarchical:tub:00256",
+    "hierarchical:tub:00326",
+    "hierarchical:tub:00243",
+    "hierarchical:tub:00327",
+    "hierarchical:antiriciclaggio:00075"
+   ],
+   "risposta": "Nel TUB la Banca d'Italia può fare ispezioni presso le banche e presso i soggetti a cui queste hanno esternalizzato funzioni aziendali, e chiedere l'esibizione di documenti e atti [hierarchical:tub:00256]; come autorità di vigilanza su base consolidata, rilascia inoltre autorizzazioni insieme all'autorità competente dello Stato dell'Unione europea interessato [hierarchical:tub:00326]. Le autorità competenti degli altri Stati dell'Unione europea, dopo aver informato la Banca d'Italia, possono ispezionare le succursali in Italia delle banche che hanno autorizzato, e la Banca d'Italia dà notizia di queste comunicazioni alla CONSOB [hierarchical:tub:00256]. La Banca d'Italia inoltra alla BCE le segnalazioni di violazioni che riguardano soggetti significativi o regolamenti e decisioni della BCE, secondo le disposizioni del MVU [hierarchical:tub:00243]; se una decisione congiunta non arriva entro due mesi, la questione passa all'ABE [hierarchical:tub:00327]. Nel decreto antiriciclaggio le Autorità di vigilanza di settore fanno ispezioni e controlli, possono convocare gli organi e il personale dei soggetti obbligati e chiedere segnalazioni periodiche, anche nei confronti dei soggetti a cui sono state esternalizzate funzioni essenziali o importanti [hierarchical:antiriciclaggio:00075]. I passaggi trovati non coprono il decreto sui servizi di pagamento.",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3500,
+    371
+   ],
+   "costo_usd": 0.0005355,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "I-04",
+   "categoria": "insieme",
+   "passi": 3,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "segreto d'ufficio obbligo di riservatezza tutela della riservatezza divieto di comunicazione",
+     "vista": "raptor"
+    },
+    {
+     "domanda": "segreto d'ufficio notizie informazioni e dati in possesso della Banca d'Italia in ragione dell'attività di vigilanza",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 10,
+   "contesto": [
+    "contextual:tub:00030",
+    "hierarchical:antiriciclaggio:00405",
+    "contextual:tub:00033",
+    "hierarchical:pagamenti:00057",
+    "contextual:tub:00176"
+   ],
+   "fonti": [
+    "contextual:tub:00030",
+    "contextual:tub:00033",
+    "raptor:L1:af49d9e02fe5",
+    "hierarchical:pagamenti:00057"
+   ],
+   "risposta": "Nel Testo Unico Bancario tutte le notizie, le informazioni e i dati in possesso della Banca d'Italia in ragione della sua attività di vigilanza sono coperti da segreto d'ufficio anche nei confronti delle pubbliche amministrazioni, a eccezione del Ministro dell'economia e delle finanze, Presidente del CICR, e il segreto non può essere opposto all'autorità giudiziaria quando le informazioni sono necessarie per indagini o procedimenti relativi a violazioni sanzionate penalmente [contextual:tub:00030]. Lo scambio di informazioni con le autorità competenti degli Stati terzi avviene nell'ambito di accordi di cooperazione e di equivalenti obblighi di riservatezza, e le informazioni ricevute da un altro Stato dell'Unione europea possono essere comunicate soltanto con l'assenso esplicito delle autorità che le hanno fornite [contextual:tub:00033]. Nel decreto antiriciclaggio è vietato ai soggetti obbligati e a chiunque ne sia a conoscenza informare il cliente o terzi della segnalazione di operazione sospetta, delle richieste della UIF o di indagini in corso, salvo eccezioni come le comunicazioni alle autorità di vigilanza di settore, alla Guardia di finanza e a fini investigativi, gli scambi tra professionisti associati o tra intermediari coinvolti nello stesso caso e il tentativo di dissuadere il cliente [raptor:L1:af49d9e02fe5]. Lo stesso decreto esclude qualsiasi responsabilità per chi, in buona fede, comunica informazioni ai fini della segnalazione, anche in deroga a vincoli contrattuali o normativi di riservatezza [raptor:L1:af49d9e02fe5]. Nel decreto sui servizi di pagamento il prestatore che emette uno strumento di pagamento deve assicurare che le credenziali di sicurezza personalizzate non siano accessibili a soggetti diversi dall'utente abilitato a usarlo [hierarchical:pagamenti:00057].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 3,
+   "tokens": [
+    6778,
+    527
+   ],
+   "costo_usd": 0.0009413,
+   "riassunti_visti": 1
+  },
+  {
+   "id": "I-05",
+   "categoria": "insieme",
+   "passi": 4,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "oggetto finalità e ambito di applicazione del decreto disposizioni generali",
+     "vista": "raptor"
+    },
+    {
+     "domanda": "Art. 1 definizioni oggetto e ambito di applicazione del presente decreto",
+     "vista": "contextual"
+    },
+    {
+     "domanda": "finalità e principi prevenzione dell'utilizzo del sistema economico e finanziario a scopo di riciclaggio e di finanziamento del terrorismo ambito di applicazione soggetti obbligati",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 15,
+   "contesto": [
+    "contextual:antiriciclaggio:00056",
+    "contextual:pagamenti:00012",
+    "hierarchical:tub:01278",
+    "contextual:antiriciclaggio:00063",
+    "contextual:tub:00017"
+   ],
+   "fonti": [
+    "contextual:tub:00017",
+    "contextual:antiriciclaggio:00035",
+    "contextual:pagamenti:00012",
+    "contextual:tub:00262",
+    "hierarchical:tub:01278"
+   ],
+   "risposta": "La raccolta comprende tre decreti: il Testo Unico Bancario (D.Lgs. 385/1993), il decreto antiriciclaggio (D.Lgs. 231/2007) e il decreto sui servizi di pagamento (D.Lgs. 11/2010) [contextual:tub:00017] [contextual:antiriciclaggio:00035] [contextual:pagamenti:00012].\nIl Testo Unico Bancario regola il credito e la tutela del risparmio, su cui il Comitato interministeriale per il credito e il risparmio ha l'alta vigilanza [contextual:tub:00017]. Disciplina anche le banche e i gruppi bancari, per esempio con i piani di risanamento e le regole sulle partecipazioni al loro capitale [contextual:tub:00262] [hierarchical:tub:01278].\nIl decreto antiriciclaggio detta misure per prevenire e contrastare l'uso del sistema economico e finanziario a scopo di riciclaggio, di finanziamento del terrorismo e di finanziamento della proliferazione delle armi di distruzione di massa [contextual:antiriciclaggio:00035].\nIl decreto sui servizi di pagamento si applica ai servizi di pagamento prestati nel territorio della Repubblica, con alcune esclusioni, come i pagamenti fatti solo in contante dal pagatore al beneficiario senza intermediazione [contextual:pagamenti:00012].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 4,
+   "tokens": [
+    13854,
+    405
+   ],
+   "costo_usd": 0.0015879,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "limitazioni all'uso del contante trasferimento di denaro contante tra soggetti diversi soglia",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00398",
+    "contextual:tub:00987",
+    "contextual:antiriciclaggio:00012",
+    "contextual:antiriciclaggio:00058"
+   ],
+   "fonti": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00398"
+   ],
+   "risposta": "Il decreto antiriciclaggio vieta di trasferire denaro contante tra soggetti diversi, persone fisiche o giuridiche, a qualsiasi titolo, quando il valore complessivo raggiunge o supera la soglia dell'art. 49, comma 1 [contextual:antiriciclaggio:00396]. Il comma 1 indica 3.000 euro, ma il comma 3-bis stabilisce che dal 1° gennaio 2023 il divieto si riferisce alla cifra di 5.000 euro [contextual:antiriciclaggio:00398]. Puoi quindi dare contanti a tuo cognato solo se l'importo resta sotto quella soglia; per importi superiori il trasferimento può passare solo da banche, Poste italiane, istituti di moneta elettronica e istituti di pagamento [contextual:antiriciclaggio:00396]. Il divieto vale anche quando l'importo è diviso in più pagamenti sotto soglia che appaiono artificiosamente frazionati [contextual:antiriciclaggio:00396].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3040,
+    242
+   ],
+   "costo_usd": 0.000425,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.5531464700081437,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "operazione di pagamento non autorizzata, utilizzo fraudolento dello strumento di pagamento: il prestatore di servizi di pagamento rimborsa al pagatore l'importo entro la giornata operativa successiva",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:pagamenti:00001",
+    "contextual:pagamenti:00066",
+    "contextual:pagamenti:00002",
+    "contextual:pagamenti:00082",
+    "contextual:pagamenti:00075"
+   ],
+   "fonti": [
+    "contextual:pagamenti:00066"
+   ],
+   "risposta": "Se è stata eseguita un'operazione di pagamento non autorizzata, la banca deve rimborsarti l'importo subito e comunque al più tardi entro la fine della giornata operativa successiva a quella in cui viene a sapere dell'operazione o riceve la tua comunicazione [contextual:pagamenti:00066]. Se l'importo è stato addebitato sul conto, la banca deve riportarlo nello stato in cui sarebbe stato se l'operazione non fosse avvenuta, con una data valuta dell'accredito non successiva a quella dell'addebito [contextual:pagamenti:00066]. Questo obbligo vale «fatto salvo l'articolo 9», ma le sue condizioni non compaiono nei passaggi che ho trovato [contextual:pagamenti:00066].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3048,
+    228
+   ],
+   "costo_usd": 0.0004188,
+   "riassunti_visti": 0,
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.36005461457723403,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "contratti redatti per iscritto ed esemplare consegnato ai clienti; nel caso di inosservanza della forma prescritta il contratto è nullo",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00705",
+    "contextual:tub:00818",
+    "contextual:tub:00707",
+    "contextual:tub:00713",
+    "contextual:tub:00714"
+   ],
+   "fonti": [
+    "contextual:tub:00705",
+    "contextual:tub:00818"
+   ],
+   "risposta": "La legge prevede che i contratti bancari siano redatti per iscritto e che un esemplare sia consegnato al cliente [contextual:tub:00705]. Se non si rispetta la forma prescritta, il contratto è nullo [contextual:tub:00705]. Anche per i contratti di credito ai consumatori una copia del contratto va consegnata ai clienti, e vale la stessa regola sulla nullità del comma 3 dell'art. 117 [contextual:tub:00818]. I passaggi trovati, però, non dicono in modo esplicito se basta la sola mancata consegna della copia a rendere nullo un contratto firmato per iscritto. Inoltre il CICR può stabilire che, per motivate ragioni tecniche, alcuni contratti siano stipulati in altra forma [contextual:tub:00705].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3016,
+    220
+   ],
+   "costo_usd": 0.0004116,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6131471927654584,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": false
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "banche di credito cooperativo soci: nessun socio può possedere azioni il cui valore nominale complessivo superi un limite",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00114",
+    "contextual:tub:01067",
+    "contextual:tub:01075",
+    "contextual:tub:00090",
+    "contextual:tub:00116"
+   ],
+   "fonti": [
+    "contextual:tub:00114"
+   ],
+   "risposta": "Se la banca di paese è una banca di credito cooperativo, nessun socio può possedere azioni per un valore nominale complessivo superiore a centomila euro [contextual:tub:00114]. Qualunque sia il numero di azioni che hai, come socio avrai comunque un solo voto [contextual:tub:00114]. Per diventare socio devi risiedere, avere sede oppure operare con continuità nel territorio di competenza della banca [contextual:tub:00114]. Lo statuto può anche chiedere, per l'ammissione, di sottoscrivere o acquistare un numero minimo di azioni [contextual:tub:00114].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2995,
+    180
+   ],
+   "costo_usd": 0.0003895,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "vigilanza della Banca d'Italia sugli intermediari finanziari che esercitano l'attività di concessione di finanziamenti sotto qualsiasi forma",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00518",
+    "contextual:tub:00496",
+    "contextual:tub:00515",
+    "contextual:tub:00519",
+    "contextual:tub:00924"
+   ],
+   "fonti": [
+    "contextual:tub:00496",
+    "contextual:tub:00515",
+    "contextual:tub:00518",
+    "contextual:tub:00519"
+   ],
+   "risposta": "La concessione di finanziamenti al pubblico è riservata agli intermediari finanziari autorizzati, iscritti in un apposito albo tenuto dalla Banca d'Italia [contextual:tub:00496]. La vigilanza su questi intermediari spetta alla Banca d'Italia: ricevono da loro segnalazioni periodiche, dati, documenti e bilanci, e può chiedere informazioni al personale e fare ispezioni [contextual:tub:00515]. La Banca d'Italia può vigilare anche su base consolidata, cioè sui gruppi finanziari e sulle società partecipate o controllate indicate dalla norma [contextual:tub:00518]. Per farlo può dare disposizioni alla capogruppo [contextual:tub:00519].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    2996,
+    206
+   ],
+   "costo_usd": 0.0004026,
+   "riassunti_visti": 0,
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "A-01",
+   "categoria": "astensione",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "limitazioni all'uso di valute virtuali, prestatori di servizi relativi all'utilizzo di valuta virtuale, soglia",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:pagamenti:00016",
+    "contextual:pagamenti:00064",
+    "contextual:pagamenti:00000",
+    "contextual:tub:00885",
+    "contextual:pagamenti:00006"
+   ],
+   "fonti": [],
+   "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+   "astenuta": true,
+   "astensione_corretta": true,
+   "chiamate": 2,
+   "tokens": [
+    3046,
+    56
+   ],
+   "costo_usd": 0.0003326,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "A-02",
+   "categoria": "astensione",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "intelligenza artificiale, sistemi automatizzati nella valutazione del merito creditizio per la concessione di finanziamenti",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00420",
+    "contextual:tub:00766",
+    "contextual:tub:00767",
+    "contextual:tub:00459",
+    "contextual:tub:00768"
+   ],
+   "fonti": [
+    "contextual:tub:00766",
+    "contextual:tub:00768"
+   ],
+   "risposta": "Nei passaggi trovati non c'è una norma che parli espressamente di intelligenza artificiale. Per il credito immobiliare ai consumatori, l'art. 120-undecies del TUB obbliga il finanziatore a svolgere, prima della conclusione del contratto, una valutazione approfondita del merito creditizio. La valutazione si basa su informazioni sulla situazione economica e finanziaria del consumatore necessarie, sufficienti, proporzionate e opportunamente verificate [contextual:tub:00766]. Quando la domanda di credito è respinta, il finanziatore informa il consumatore senza indugio del rifiuto e, se del caso, del fatto che la decisione è basata sul trattamento automatico di dati [contextual:tub:00768]. Lo stesso articolo non pregiudica l'applicazione del decreto legislativo 30 giugno 2003, n. 196 [contextual:tub:00768].",
+   "astenuta": false,
+   "astensione_corretta": true,
+   "chiamate": 2,
+   "tokens": [
+    3004,
+    246
+   ],
+   "costo_usd": 0.0004234,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "A-03",
+   "categoria": "astensione",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "smart contract, contratti intelligenti, registri distribuiti, tecnologia basata su registri distribuiti",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:tub:00818",
+    "contextual:pagamenti:00167",
+    "contextual:tub:00705",
+    "contextual:tub:00707",
+    "contextual:tub:00740"
+   ],
+   "fonti": [],
+   "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+   "astenuta": true,
+   "astensione_corretta": true,
+   "chiamate": 2,
+   "tokens": [
+    3004,
+    54
+   ],
+   "costo_usd": 0.0003274,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "A-04",
+   "categoria": "astensione",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "limitazioni all'uso del contante, trasferimento di denaro contante e di titoli al portatore, importo soglia",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00406",
+    "contextual:pagamenti:00089",
+    "contextual:antiriciclaggio:00174",
+    "contextual:pagamenti:00090"
+   ],
+   "fonti": [
+    "contextual:antiriciclaggio:00396",
+    "contextual:antiriciclaggio:00406"
+   ],
+   "risposta": "I passaggi trovati non fissano alcuna soglia di 500 euro per il trasferimento di contante. L'art. 49, comma 1, del decreto antiriciclaggio vieta il trasferimento di denaro contante e di titoli al portatore tra soggetti diversi quando il valore trasferito è complessivamente pari o superiore a 3.000 euro, anche se effettuato con più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati [contextual:antiriciclaggio:00396]. Le note di aggiornamento all'art. 49 riportano che decreti-legge successivi hanno rideterminato più volte questi limiti, per esempio adeguandoli all'importo di euro duemilacinquecento con il D.L. 13 agosto 2011, n. 138 [contextual:antiriciclaggio:00406].",
+   "astenuta": false,
+   "astensione_corretta": true,
+   "chiamate": 2,
+   "tokens": [
+    2947,
+    212
+   ],
+   "costo_usd": 0.0004007,
+   "riassunti_visti": 0
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "passi": 3,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "definizioni: servizi di pagamento",
+     "vista": "contextual"
+    },
+    {
+     "domanda": "Testo Unico Bancario art. 1 comma 2 lettera h-septies.1 servizi di pagamento: le seguenti attività, depositare il contante su un conto di pagamento, prelievi in contante, esecuzione di operazioni di pagamento, bonifici, addebiti diretti",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 7,
+   "contesto": [
+    "contextual:pagamenti:00000",
+    "contextual:pagamenti:00001",
+    "contextual:pagamenti:00008",
+    "contextual:tub:00014",
+    "contextual:pagamenti:00002"
+   ],
+   "fonti": [
+    "contextual:pagamenti:00000",
+    "contextual:tub:00014",
+    "contextual:pagamenti:00001"
+   ],
+   "risposta": "Secondo il D.Lgs. 11/2010, i «servizi di pagamento» sono le attività definite dall'articolo 1, comma 2, lettera h-septies.1), del Testo Unico Bancario (D.Lgs. 385/1993) [contextual:pagamenti:00000]. Il TUB vi comprende anzitutto i servizi che permettono di versare contante su un conto di pagamento o di prelevarlo, insieme a tutte le operazioni necessarie per gestire il conto [contextual:tub:00014]. Ci rientra anche l'esecuzione di operazioni di pagamento, compreso il trasferimento di fondi su un conto di pagamento, con addebiti diretti (anche una tantum), carte di pagamento o dispositivi analoghi e bonifici, ordini permanenti inclusi [contextual:tub:00014]. Lo stesso vale quando i fondi provengono da una linea di credito concessa all'utilizzatore [contextual:tub:00014]. Il passaggio del TUB che ho trovato si interrompe qui, quindi l'elenco potrebbe avere altre voci; il D.Lgs. 11/2010 indica poi come servizi di pagamento anche il convenzionamento di operazioni di pagamento e l'emissione di strumenti di pagamento [contextual:pagamenti:00001].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 3,
+   "tokens": [
+    6979,
+    353
+   ],
+   "costo_usd": 0.0008744,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "passi": 2,
+   "uscita": "model",
+   "ricerche": [
+    {
+     "domanda": "definizioni: operazione di pagamento",
+     "vista": "contextual"
+    }
+   ],
+   "chunks_visti": 5,
+   "contesto": [
+    "contextual:pagamenti:00001",
+    "contextual:pagamenti:00002",
+    "contextual:tub:00014",
+    "contextual:pagamenti:00008",
+    "contextual:pagamenti:00000"
+   ],
+   "fonti": [
+    "contextual:pagamenti:00001",
+    "contextual:pagamenti:00002",
+    "contextual:tub:00014"
+   ],
+   "risposta": "Nel D.Lgs. 11/2010 (art. 1, Definizioni) per «operazione di pagamento» si intende l'attività, posta in essere dal pagatore o dal beneficiario, di versare, trasferire o prelevare fondi, indipendentemente da eventuali obblighi sottostanti tra pagatore e beneficiario [contextual:pagamenti:00001]. Il pagatore è il titolare del conto di pagamento a valere sul quale viene impartito l'ordine di pagamento oppure, se manca un conto di pagamento, il soggetto che impartisce l'ordine; il beneficiario è il soggetto destinatario dei fondi oggetto dell'operazione [contextual:pagamenti:00002]. Lo stesso articolo definisce anche l'«operazione di pagamento a distanza»: è un'operazione di pagamento iniziata tramite internet o tramite un dispositivo che può essere usato per comunicare a distanza [contextual:pagamenti:00001]. Nel Testo Unico Bancario l'esecuzione di operazioni di pagamento, compresi addebiti diretti, operazioni con carte di pagamento e bonifici, rientra tra i servizi di pagamento [contextual:tub:00014].",
+   "astenuta": false,
+   "astensione_corretta": false,
+   "chiamate": 2,
+   "tokens": [
+    3044,
+    274
+   ],
+   "costo_usd": 0.0004414,
+   "riassunti_visti": 0,
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "hit_fra_tutti_i_visti": 1.0,
+   "risposta_con_l_atteso": true
+  }
+ ]
+}

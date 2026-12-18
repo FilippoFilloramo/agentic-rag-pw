@@ -1,0 +1,493 @@
+{
+ "nome": "fixed-ibrido-hyde-k5",
+ "configurazione": {
+  "vista": "fixed",
+  "recupero": "ibrido",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "hyde",
+  "riassunti": false,
+  "trasformazione_condizionale": false
+ },
+ "data": "2026-12-18T16:07:28",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.7619,
+  "mrr": 0.4833,
+  "ndcg_at_k": 0.2914
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 0.5,
+   "mrr": 0.1,
+   "ndcg_at_k": 0.0656
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.8,
+   "mrr": 0.29,
+   "ndcg_at_k": 0.2665
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.25,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.25
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.6,
+   "ndcg_at_k": 0.3284
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.9,
+   "ndcg_at_k": 0.4028
+  }
+ },
+ "latenza_ms": {
+  "mediana": 125.9,
+  "massima": 258.9,
+  "totale": 2828.1
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 1881,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.5087403079104241,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 118.8,
+   "chunks": [
+    "fixed:tub:00495",
+    "fixed:tub:00564",
+    "fixed:tub:00496",
+    "fixed:tub:00010",
+    "fixed:tub:00950"
+   ],
+   "ricerche": [
+    "L'esercizio nei confronti del pubblico dell'attività di concessione di finanziamenti sotto qualsiasi forma è riservato agli intermediari finanziari autorizzati, iscritti in un apposito albo tenuto dalla Banca d'Italia. Oltre alle attività di cui al comma 1, gli intermediari finanziari possono esercitare le altre attività a loro eventualmente consentite dalla legge nonché attività connesse o strumentali, nel rispetto delle disposizioni emanate dalla Banca d'Italia."
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.6131471927654584,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 75.2,
+   "chunks": [
+    "fixed:tub:00705",
+    "fixed:tub:01015",
+    "fixed:pagamenti:00167",
+    "fixed:tub:00818",
+    "fixed:tub:00827"
+   ],
+   "ricerche": [
+    "I contratti sono redatti per iscritto e un esemplare è consegnato ai clienti. Nel caso di inosservanza della forma prescritta il contratto è nullo."
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 96.7,
+   "chunks": [
+    "fixed:antiriciclaggio:00396",
+    "fixed:antiriciclaggio:00395",
+    "fixed:antiriciclaggio:00175",
+    "fixed:tub:00174",
+    "fixed:tub:00632"
+   ],
+   "ricerche": [
+    "È vietato il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi, siano esse persone fisiche o giuridiche, quando il valore oggetto di trasferimento è complessivamente pari o superiore alla soglia stabilita dal presente articolo. Il trasferimento è vietato anche quando è effettuato con più pagamenti, inferiori alla soglia, che appaiono artificiosamente frazionati e può tuttavia essere eseguito per il tramite di banche, istituti di moneta elettronica e Poste Italiane S.p.A."
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 93.4,
+   "chunks": [
+    "fixed:pagamenti:00066",
+    "fixed:tub:00882",
+    "fixed:pagamenti:00087",
+    "fixed:pagamenti:00032",
+    "fixed:tub:00881"
+   ],
+   "ricerche": [
+    "Fatto salvo quanto previsto dall'articolo 9, nel caso in cui un'operazione di pagamento non sia stata autorizzata, il prestatore di servizi di pagamento rimborsa al pagatore l'importo dell'operazione medesima immediatamente e in ogni caso al più tardi entro la fine della giornata operativa successiva a quella in cui prende atto dell'operazione o riceve una comunicazione in merito. Ove per l'esecuzione dell'operazione sia stato addebitato un conto di pagamento, il prestatore di servizi di pagamento riporta il conto nello stato in cui si sarebbe trovato se l'operazione di pagamento non avesse avuto luogo, assicurando che la data valuta dell'accredito non sia successiva a quella dell'addebito dell'importo."
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 69.3,
+   "chunks": [
+    "fixed:tub:00115",
+    "fixed:tub:00114",
+    "fixed:pagamenti:00196",
+    "fixed:tub:00127",
+    "fixed:pagamenti:00199"
+   ],
+   "ricerche": [
+    "Art. 34 (Soci). 1. La Banca d'Italia stabilisce il numero minimo dei soci delle banche di credito cooperativo. 2. Per essere soci di una banca di credito cooperativo è necessario risiedere, aver sede ovvero operare con carattere di continuità nel territorio di competenza della banca; nessun socio può possedere azioni il cui valore nominale complessivo superi il limite fissato dalla legge."
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 96.1,
+   "chunks": [
+    "fixed:antiriciclaggio:00396",
+    "fixed:antiriciclaggio:00175",
+    "fixed:antiriciclaggio:00403",
+    "fixed:antiriciclaggio:00522",
+    "fixed:antiriciclaggio:00174"
+   ],
+   "ricerche": [
+    "È vietato il trasferimento di denaro contante e di titoli al portatore in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi, siano esse persone fisiche o giuridiche, quando il valore oggetto di trasferimento è complessivamente pari o superiore a 5.000 euro. Il trasferimento superiore al predetto limite, quale che ne sia la causa o il titolo, è vietato anche quando è effettuato con più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati e può essere eseguito esclusivamente per il tramite di banche, Poste Italiane S.p.a., istituti di moneta elettronica e istituti di pagamento."
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.14606834984270645,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 123.3,
+   "chunks": [
+    "fixed:tub:00128",
+    "fixed:tub:00127",
+    "fixed:tub:01067",
+    "fixed:tub:00114",
+    "fixed:tub:00111"
+   ],
+   "ricerche": [
+    "Il numero minimo dei soci della banca di credito cooperativo non può essere inferiore a cinquecento. Qualora tale numero diminuisca al di sotto del limite stabilito, la compagine sociale deve essere reintegrata entro un anno; in mancanza, la banca è posta in liquidazione."
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.43067655807339306,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 125.9,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:00111",
+    "fixed:tub:00127",
+    "fixed:tub:00114",
+    "fixed:tub:01075"
+   ],
+   "ricerche": [
+    "Nessun socio della banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro. Le azioni eccedenti tale limite sono alienate secondo le modalità stabilite dallo statuto."
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 196.0,
+   "chunks": [
+    "fixed:tub:00745",
+    "fixed:tub:00705",
+    "fixed:tub:00822",
+    "fixed:tub:00794",
+    "fixed:pagamenti:00078"
+   ],
+   "ricerche": [
+    "I contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, inclusi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora. Sono nulle e si considerano non apposte le clausole contrattuali di rinvio agli usi per la determinazione dei tassi di interesse."
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 230.0,
+   "chunks": [
+    "fixed:tub:00496",
+    "fixed:tub:00924",
+    "fixed:tub:00564",
+    "fixed:tub:00520",
+    "fixed:tub:00515"
+   ],
+   "ricerche": [
+    "Gli intermediari finanziari iscritti nell'albo possono altresì prestare servizi di pagamento, previa autorizzazione, ed esercitare le altre attività a essi consentite da norme di legge, nonché attività connesse o strumentali, nel rispetto delle disposizioni emanate dalla Banca d'Italia."
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 175.4,
+   "chunks": [
+    "fixed:tub:01075",
+    "fixed:tub:01072",
+    "fixed:tub:01067",
+    "fixed:tub:00091",
+    "fixed:tub:00199"
+   ],
+   "ricerche": [
+    "Le disposizioni di cui al presente articolo in materia di limitazione del diritto al rimborso delle azioni in caso di recesso del socio si applicano anche alle banche di credito cooperativo. Lo statuto può prevedere che il rimborso sia differito o limitato, anche in deroga alle norme del codice civile, ove ciò sia necessario ad assicurare la computabilità delle azioni nel patrimonio di vigilanza della banca."
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 169.2,
+   "chunks": [
+    "fixed:tub:00043",
+    "fixed:tub:00044",
+    "fixed:tub:00091",
+    "fixed:tub:00048",
+    "fixed:tub:00116"
+   ],
+   "ricerche": [
+    "Alle obbligazioni convertibili in azioni proprie emesse dalle banche si applicano, in quanto compatibili, le disposizioni del codice civile in materia di obbligazioni convertibili, nonché le disposizioni emanate dalla Banca d'Italia in attuazione del presente decreto. Le banche possono emettere obbligazioni convertibili in azioni proprie anche in deroga ai limiti all'emissione previsti dal codice civile."
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 129.2,
+   "chunks": [
+    "fixed:tub:00091",
+    "fixed:tub:00044",
+    "fixed:tub:00462",
+    "fixed:tub:00582",
+    "fixed:tub:00127"
+   ],
+   "ricerche": [
+    "In caso di recesso del socio dalla banca popolare, restano fermi gli obblighi assunti dal socio nei confronti della società anteriormente alla data in cui il recesso ha effetto, nonché le limitazioni al rimborso delle azioni stabilite dalla Banca d'Italia ai fini della computabilità delle stesse nel patrimonio di vigilanza."
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 109.3,
+   "chunks": [
+    "fixed:tub:00019",
+    "fixed:tub:00020",
+    "fixed:tub:00743",
+    "fixed:tub:00176",
+    "fixed:tub:00036"
+   ],
+   "ricerche": [
+    "Il CICR, con propria deliberazione, stabilisce le modalità di carattere generale in materia bancaria per l'esercizio delle funzioni attribuite alle autorità creditizie dal presente decreto legislativo. Le deliberazioni sono assunte su proposta della Banca d'Italia e pubblicate nella Gazzetta Ufficiale della Repubblica italiana."
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 137.9,
+   "chunks": [
+    "fixed:tub:00640",
+    "fixed:tub:00629",
+    "fixed:tub:00091",
+    "fixed:tub:00596",
+    "fixed:antiriciclaggio:00396"
+   ],
+   "ricerche": [
+    "È vietato il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi, siano esse persone fisiche o giuridiche, quando il valore oggetto di trasferimento è complessivamente pari o superiore a euro 5.000. Il trasferimento è vietato anche quando è effettuato con più pagamenti, inferiori alla soglia, che appaiono artificiosamente frazionati, e può comunque essere eseguito per il tramite di banche, istituti di moneta elettronica, istituti di pagamento e Poste Italiane S.p.A."
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38356636737133565,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 148.7,
+   "chunks": [
+    "fixed:pagamenti:00032",
+    "fixed:pagamenti:00095",
+    "fixed:pagamenti:00068",
+    "fixed:tub:00176",
+    "fixed:pagamenti:00101"
+   ],
+   "ricerche": [
+    "Nel caso in cui un'operazione di pagamento non sia stata autorizzata, il prestatore di servizi di pagamento rimborsa al pagatore l'importo dell'operazione immediatamente e, in ogni caso, al più tardi entro la fine della giornata operativa successiva a quella in cui prende atto dell'operazione o riceve una comunicazione in merito, salvo il caso in cui abbia un motivato sospetto di frode. Ove per l'esecuzione dell'operazione sia stato addebitato un conto di pagamento, il prestatore riporta il conto nello stato in cui si sarebbe trovato se l'operazione non avesse avuto luogo, e la data valuta dell'accredito non è successiva a quella dell'addebito dell'importo."
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 144.1,
+   "chunks": [
+    "fixed:tub:00058",
+    "fixed:tub:00705",
+    "fixed:tub:00199",
+    "fixed:tub:00714",
+    "fixed:tub:00068"
+   ],
+   "ricerche": [
+    "I contratti sono redatti per iscritto e un esemplare è consegnato ai clienti. Nel caso di inosservanza della forma prescritta il contratto è nullo e la nullità può essere fatta valere solo dal cliente."
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.43067655807339306,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 125.5,
+   "chunks": [
+    "fixed:tub:00090",
+    "fixed:tub:01067",
+    "fixed:tub:00302",
+    "fixed:tub:00114",
+    "fixed:tub:00058"
+   ],
+   "ricerche": [
+    "Nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi il limite stabilito dalla legge. Lo statuto può prevedere un numero minimo di azioni da sottoscrivere per l'ammissione a socio."
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 258.9,
+   "chunks": [
+    "fixed:tub:00518",
+    "fixed:tub:00520",
+    "fixed:tub:00061",
+    "fixed:tub:00517",
+    "fixed:tub:00250"
+   ],
+   "ricerche": [
+    "La Banca d'Italia esercita la vigilanza sugli intermediari finanziari iscritti nell'albo che esercitano nei confronti del pubblico l'attività di concessione di finanziamenti sotto qualsiasi forma, avendo riguardo alla sana e prudente gestione, al contenimento del rischio e alla stabilità patrimoniale. A tal fine la Banca d'Italia emana disposizioni di carattere generale in materia di adeguatezza patrimoniale, organizzazione amministrativa e contabile e controlli interni, e può richiedere agli intermediari la comunicazione di dati e documenti ed effettuare ispezioni."
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 10,
+   "latenza_ms": 137.8,
+   "chunks": [
+    "fixed:tub:00014",
+    "fixed:pagamenti:00001",
+    "fixed:pagamenti:00006",
+    "fixed:tub:00875",
+    "fixed:pagamenti:00037"
+   ],
+   "ricerche": [
+    "Ai fini del presente decreto si intendono per «servizi di pagamento» le seguenti attività: i servizi che permettono di depositare il contante su un conto di pagamento e di prelevarlo, nonché tutte le operazioni richieste per la gestione di un conto di pagamento; l'esecuzione di operazioni di pagamento, ivi compreso il trasferimento di fondi su un conto di pagamento, mediante addebiti diretti, carte di pagamento o bonifici; l'emissione di strumenti di pagamento e il convenzionamento di operazioni di pagamento; la rimessa di denaro; i servizi di disposizione di ordine di pagamento e i servizi di informazione sui conti."
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 67.4,
+   "chunks": [
+    "fixed:pagamenti:00006",
+    "fixed:pagamenti:00075",
+    "fixed:pagamenti:00032",
+    "fixed:pagamenti:00002",
+    "fixed:pagamenti:00031"
+   ],
+   "ricerche": [
+    "Ai fini del presente decreto si intende per «operazione di pagamento»: l'atto, disposto dal pagatore o per suo conto ovvero dal beneficiario, di collocare, trasferire o ritirare fondi, indipendentemente da eventuali obblighi sottostanti tra il pagatore e il beneficiario."
+   ]
+  }
+ ],
+ "paragone": null
+}

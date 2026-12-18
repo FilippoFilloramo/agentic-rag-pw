@@ -1,0 +1,2513 @@
+{
+ "configurazione": {
+  "vista": "contextual",
+  "recupero": "lessicale",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "nessuna",
+  "riassunti": false,
+  "trasformazione_condizionale": false
+ },
+ "nome": "contextual-lessicale-k5",
+ "data": "2026-12-18T16:06:09",
+ "prompt": {
+  "con la frase": "rag_sistema_v1",
+  "senza la frase": "rag_sistema_senza_astensione_v1"
+ },
+ "domande_con_risposta": 21,
+ "domande_di_astensione": 4,
+ "colonne": {
+  "con la frase, controlli spenti": {
+   "risposte_giuste": 11,
+   "astensioni_su_domande_con_risposta": 5,
+   "astensioni_con_la_frase": 4,
+   "astensioni_corrette": 4,
+   "chiamate_per_richiesta": 1.0,
+   "costo_usd_per_richiesta": 0.00022
+  },
+  "con la frase, controlli accesi": {
+   "risposte_giuste": 9,
+   "astensioni_su_domande_con_risposta": 5,
+   "astensioni_con_la_frase": 3,
+   "astensioni_corrette": 4,
+   "chiamate_per_richiesta": 2.72,
+   "costo_usd_per_richiesta": 0.000419
+  },
+  "senza la frase, controlli spenti": {
+   "risposte_giuste": 11,
+   "astensioni_su_domande_con_risposta": 0,
+   "astensioni_con_la_frase": 0,
+   "astensioni_corrette": 4,
+   "chiamate_per_richiesta": 1.0,
+   "costo_usd_per_richiesta": 0.000254
+  },
+  "senza la frase, controlli accesi": {
+   "risposte_giuste": 9,
+   "astensioni_su_domande_con_risposta": 4,
+   "astensioni_con_la_frase": 3,
+   "astensioni_corrette": 4,
+   "chiamate_per_richiesta": 2.6,
+   "costo_usd_per_richiesta": 0.000402
+  }
+ },
+ "crag_primo_tentativo": {
+  "chunks_recuperati": 125,
+  "chunks_scartati": 92,
+  "domande_senza_chunks_pertinenti": 7
+ },
+ "ritentativi": 3,
+ "esiti_dei_controlli": {
+  "astenuta dal generatore": 1,
+  "fondata": 35,
+  "nessun chunk pertinente": 14
+ },
+ "rumore_del_giudice": {
+  "giudizi_confrontati": 125,
+  "giudizi_uguali_nei_due_giri": 120,
+  "domande_con_lo_stesso_numero_di_chunks_tenuti": 22
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Dai passaggi disponibili risulta che l'art. 106 del Testo Unico Bancario (D.Lgs. 385/1993) prevede l'albo degli intermediari finanziari: dopo la riforma del D.Lgs. 141/2010, le disposizioni legislative che richiamano gli intermediari finanziari si intendono riferite agli iscritti in questo albo [fonte-4]. I richiami ai confidi dell'elenco previsto dal previgente art. 107 si intendono riferiti ai confidi iscritti nell'albo dell'art. 106 [fonte-3][fonte-4]. Secondo l'art. 112, i confidi tenuti a chiedere l'iscrizione nell'albo dell'art. 106 sono individuati in base a criteri oggettivi legati al volume di attività finanziaria e, in deroga all'art. 106, possono adottare la forma di società consortile a responsabilità limitata [fonte-5]. I passaggi contengono però solo note di aggiornamento e rinvii, non il testo dell'art. 106, quindi non posso descriverne l'intero contenuto.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002656
+    },
+    "accesi": {
+     "risposta": "L'articolo 106 del Testo Unico Bancario (D.Lgs. 385/1993) riguarda l'albo degli intermediari finanziari [fonte-3]. Fra le attività previste, la lettera c) consente di esercitare le altre attività eventualmente consentite dalla legge e le attività connesse o strumentali, nel rispetto delle disposizioni dettate dalla Banca d'Italia [fonte-3]. Il comma 3 stabilisce che il Ministro dell'economia e delle finanze, sentita la Banca d'Italia, specifica il contenuto delle attività indicate nel comma 1 e in quali circostanze si ha esercizio nei confronti del pubblico [fonte-3]. Secondo le note di aggiornamento, il D.Lgs. 13 agosto 2010, n. 141 (art. 10, comma 9) ha stabilito che le norme che richiamano gli intermediari finanziari iscritti negli elenchi degli articoli 106 o 107 si intendono riferite agli intermediari iscritti nell'albo dell'articolo 106 [fonte-3][fonte-2]. Lo stesso decreto riferisce i richiami ai confidi della sezione separata dell'elenco dell'articolo 106 ai confidi iscritti nell'elenco dell'articolo 112, e quelli ai confidi dell'elenco dell'articolo 107 ai confidi iscritti nell'albo dell'articolo 106 [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 7,
+     "costo_usd": 0.0011879,
+     "traccia": {
+      "tentativi": 2,
+      "domande_usate": [
+       "Che cosa disciplina l'articolo 106 del Testo Unico Bancario?",
+       "Che cosa disciplina l'articolo 106 del Testo Unico Bancario sull'albo degli intermediari finanziari, e quali disposizioni che si riferiscono agli intermediari finanziari iscritti nell'elenco generale o nell'elenco speciale si intendono riferite agli intermediari iscritti nell'albo di cui all'articolo 106 come modificato?"
+      ],
+      "chunks_recuperati": [
+       5,
+       5
+      ],
+      "chunks_tenuti": [
+       3,
+       3
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        true,
+        true,
+        false
+       ],
+       [
+        true,
+        false,
+        true,
+        false,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": false,
+        "motivo": "Il passaggio 3 è troncato prima di dire quali norme vengono rinviate all'albo dell'art. 106 novellato. Che si tratti delle norme che citano gli intermediari 'iscritti in quell'albo' non è scritto nei passaggi. Le altre affermazioni sono sostenute."
+       },
+       {
+        "fondata": true,
+        "motivo": "Ogni affermazione trova riscontro nei passaggi: il passaggio 3 riporta l'oggetto dell'art. 106 (albo degli intermediari finanziari), la lettera c) e il comma 3. Il rinvio del D.Lgs. 141/2010 (art. 10, comma 9) agli intermediari dell'albo dell'art. 106 è nei passaggi 2 e 3, quello sui confidi (artt. 112 e 106) nel passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi forniti non contengono il testo dell'art. 106 del Testo Unico Bancario (D.Lgs. 385/1993), ma lo citano come la norma che prevede l'albo degli intermediari finanziari [fonte-3][fonte-4]. Secondo la nota di aggiornamento, le disposizioni che rinviano agli intermediari finanziari si intendono riferite a quelli iscritti nell'albo dell'art. 106, nel testo novellato [fonte-4]. Nello stesso albo vanno anche i confidi prima iscritti nell'elenco del previgente art. 107 [fonte-3][fonte-4]. Ci vanno inoltre i confidi individuati in base ai criteri sul volume di attività finanziaria fissati dal Ministro dell'economia e delle finanze, sentita la Banca d'Italia, secondo l'art. 112, comma 3 [fonte-5]. Infine, l'art. 114.2 esclude dalla disciplina sulla gestione di crediti in sofferenza gli intermediari iscritti nell'albo dell'art. 106, se l'attività è esercitata in Italia [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.000263
+    },
+    "accesi": {
+     "risposta": "Dai passaggi forniti risulta che l'art. 106 del Testo Unico Bancario (D.Lgs. 385/1993) prevede l'albo degli intermediari finanziari [fonte-1][fonte-3]. Le note di aggiornamento legate alla riforma del D.Lgs. 141/2010 stabiliscono che i rinvii normativi agli intermediari finanziari si intendono riferiti agli intermediari iscritti nell'albo dell'art. 106 come novellato [fonte-3]. Stabiliscono anche che i rinvii ai confidi iscritti nell'elenco dell'art. 107 si intendono riferiti ai confidi iscritti nell'albo dell'art. 106, mentre quelli ai confidi della sezione separata dell'elenco dell'art. 106 si intendono riferiti all'elenco dell'art. 112 [fonte-2][fonte-3]. Gli intermediari iscritti in questo albo, se operano in Italia, sono esclusi dalla disciplina sulla gestione di crediti in sofferenza dell'art. 114.2, anche per i crediti che hanno concesso o acquistato [fonte-1]. Il contesto non riporta però il testo dell'art. 106, quindi non posso indicarne in dettaglio requisiti o contenuti.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.000563,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa disciplina l'articolo 106 del Testo Unico Bancario?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       3
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        true,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Albo degli intermediari dell'art. 106, rinvii normativi dopo il D.Lgs. 141/2010 per intermediari e confidi (artt. 106, 107, 112) ed esclusione dall'art. 114.2 per l'attività svolta in Italia si trovano tutti nei passaggi 1-3. Dice anche, correttamente, che il testo dell'art. 106 non è riportato."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "secondo_giro": [
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 117 del Testo Unico Bancario, i contratti sono redatti per iscritto e un esemplare è consegnato ai clienti [fonte-1]. Il CICR può prevedere che, per motivate ragioni tecniche, particolari contratti possano essere stipulati in altra forma [fonte-1]. Se la forma prescritta non viene rispettata, il contratto è nullo [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002074
+    },
+    "accesi": {
+     "risposta": "L'art. 117 del Testo Unico Bancario stabilisce che i contratti sono redatti per iscritto e che un esemplare è consegnato ai clienti [fonte-1][fonte-2]. Il CICR può prevedere che, per motivate ragioni tecniche, particolari contratti siano stipulati in altra forma [fonte-1]. Se la forma prescritta non viene rispettata, il contratto è nullo [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.000404,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa prevede l'articolo 117 del TUB sulla forma dei contratti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "La forma scritta, la consegna dell'esemplare, la deroga del CICR e la nullità per vizio di forma sono nell'art. 117, commi 1-3, dei passaggi 1 e 2."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 117 del Testo Unico Bancario, i contratti sono redatti per iscritto e un esemplare è consegnato ai clienti [fonte-1][fonte-2]. Il CICR può prevedere che, per motivate ragioni tecniche, particolari contratti siano stipulati in altra forma [fonte-1]. Se la forma prescritta non viene rispettata, il contratto è nullo [fonte-1]. I contratti devono inoltre indicare il tasso d'interesse e ogni altro prezzo e condizione praticati, inclusi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora [fonte-1]. La Banca d'Italia può anche prescrivere che determinati contratti abbiano un contenuto tipico determinato, e i contratti difformi sono nulli [fonte-3].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002473
+    },
+    "accesi": {
+     "risposta": "L'art. 117 del Testo Unico Bancario stabilisce che i contratti sono redatti per iscritto e che un esemplare va consegnato ai clienti [fonte-1][fonte-2]. Il CICR può prevedere che particolari contratti siano stipulati in altra forma, ma solo per motivate ragioni tecniche [fonte-1]. Se la forma prescritta non viene rispettata, il contratto è nullo [fonte-1]. Lo stesso articolo chiede inoltre che i contratti indichino il tasso d'interesse e ogni altro prezzo e condizione praticati [fonte-1]. Per i contratti di credito vanno indicati anche gli eventuali maggiori oneri in caso di mora [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004492,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa prevede l'articolo 117 del TUB sulla forma dei contratti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Forma scritta e consegna dell'esemplare, la deroga del CICR per motivate ragioni tecniche, la nullità per vizio di forma e l'indicazione di tasso, prezzi, condizioni e oneri di mora corrispondono ai commi 1-4 dell'art. 117 nel passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "L'art. 49 del D.Lgs. 231/2007 (Antiriciclaggio) disciplina le limitazioni all'uso del contante e dei titoli al portatore [fonte-4]. Il trasferimento tramite intermediari bancari e finanziari avviene con una disposizione accettata per iscritto da questi, dopo la consegna della somma in contanti, e dal terzo giorno lavorativo successivo all'accettazione il beneficiario ha diritto di ottenere il pagamento nella provincia del proprio domicilio [fonte-5]. La soglia è di 1.000 euro per il servizio di rimessa di denaro (comma 2) e di 3.000 euro per la negoziazione a pronti di mezzi di pagamento in valuta (comma 3) [fonte-1]. Secondo il comma 3-bis, dal 1° luglio 2020 al 31 dicembre 2022 il divieto del comma 1 e la soglia del comma 3 erano riferiti a 2.000 euro; dal 1° gennaio 2023 il divieto del comma 1 è riferito a 5.000 euro [fonte-1]. Le note di aggiornamento riportano anche i decreti-legge che nel tempo hanno modificato l'importo dei limiti, ad esempio a 2.500 euro con il D.L. 138/2011 e a 1.000 euro con il D.L. 201/2011 [fonte-3][fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002953
+    },
+    "accesi": {
+     "risposta": "L'art. 49 del D.Lgs. 231/2007 (Antiriciclaggio) disciplina le limitazioni all'uso del contante e dei titoli al portatore [fonte-4]. Il trasferimento tramite intermediari bancari e finanziari avviene con una disposizione che questi accettano per iscritto, dopo aver ricevuto la somma in contanti, e dal terzo giorno lavorativo successivo all'accettazione il beneficiario ha diritto al pagamento nella provincia del proprio domicilio [fonte-5]. Per il servizio di rimessa di denaro la soglia è di 1.000 euro, mentre per la negoziazione a pronti di mezzi di pagamento in valuta è di 3.000 euro [fonte-1]. Il comma 3-bis porta il divieto del comma 1 e la soglia del comma 3 a 2.000 euro dal 1° luglio 2020 al 31 dicembre 2022, e riferisce il divieto del comma 1 a 5.000 euro dal 1° gennaio 2023 [fonte-1]. Le note di aggiornamento mostrano che diversi decreti-legge hanno cambiato nel tempo l'importo dei limiti al contante, per esempio a 2.500 euro con il D.L. 138/2011 e a 1.000 euro con il D.L. 201/2011 [fonte-3][fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0006869,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa stabilisce l'articolo 49 del decreto antiriciclaggio?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       5
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Tutte le affermazioni sono nei passaggi: titolo dell'art. 49 (p. 4), trasferimento tramite intermediari (p. 5), soglie di 1.000 e 3.000 euro e comma 3-bis (p. 1), 2.500 euro con il D.L. 138/2011 (p. 3) e 1.000 euro con l'art. 12, comma 1, del D.L. 201/2011 (p. 3 e p. 2)."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "L'art. 49 del D.Lgs. 231/2007 (Antiriciclaggio) disciplina le limitazioni all'uso del contante e dei titoli al portatore [fonte-4]. Fissa soglie specifiche: 1.000 euro per il servizio di rimessa di denaro (comma 2) e 3.000 euro per la negoziazione a pronti di mezzi di pagamento in valuta (comma 3) [fonte-1]. Per il comma 3-bis, dal 1° luglio 2020 al 31 dicembre 2022 il divieto del comma 1 e la soglia del comma 3 si riferiscono a 2.000 euro, e dal 1° gennaio 2023 il divieto del comma 1 si riferisce a 5.000 euro [fonte-1]. Il trasferimento tramite gli intermediari bancari e finanziari avviene con una disposizione accettata per iscritto, dopo aver consegnato loro la somma in contanti; dal terzo giorno lavorativo successivo all'accettazione il beneficiario ha diritto al pagamento nella provincia del proprio domicilio [fonte-5]. Nel tempo, diversi decreti-legge hanno adeguato l'importo dei limiti dell'art. 49, commi 1, 5, 8, 12 e 13, per esempio a 2.500 euro con il D.L. 138/2011 e a 1.000 euro con il D.L. 201/2011 [fonte-3] [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002907
+    },
+    "accesi": {
+     "risposta": "L'articolo 49 del D.Lgs. 231/2007 (decreto antiriciclaggio) disciplina le limitazioni all'uso del contante e dei titoli al portatore [fonte-4][fonte-1]. Il trasferimento per il tramite degli intermediari bancari e finanziari avviene mediante disposizione accettata per iscritto, previa consegna della somma in contanti, e dal terzo giorno lavorativo successivo all'accettazione il beneficiario ha diritto di ottenere il pagamento nella provincia del proprio domicilio [fonte-5]. Per il servizio di rimessa di denaro la soglia è di 1.000 euro (comma 2), mentre per la negoziazione a pronti di mezzi di pagamento in valuta è di 3.000 euro (comma 3) [fonte-1]. Il comma 3-bis riferisce il divieto del comma 1 e la soglia del comma 3 alla cifra di 2.000 euro dal 1° luglio 2020 al 31 dicembre 2022, e il divieto del comma 1 alla cifra di 5.000 euro a decorrere dal 1° gennaio 2023 [fonte-1]. Le note di aggiornamento riportano che i limiti dei commi 1, 5, 8, 12 e 13 sono stati più volte rideterminati, ad esempio a 2.500 euro dal D.L. 138/2011 e a 1.000 euro dal D.L. 201/2011 [fonte-3][fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0006956,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa stabilisce l'articolo 49 del decreto antiriciclaggio?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       5
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Tutte le affermazioni sono nei passaggi: il titolo dell'art. 49 (passaggio 4), il trasferimento tramite intermediari (passaggio 5), le soglie dei commi 2, 3 e 3-bis (passaggio 1) e le rideterminazioni a 2.500 euro dal D.L. 138/2011 e a 1.000 euro dal D.L. 201/2011 (passaggi 3 e 2)."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "secondo_giro": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "L'art. 11 del D.Lgs. 11/2010 disciplina la responsabilità del prestatore di servizi di pagamento per le operazioni non autorizzate: fatto salvo l'art. 9, il prestatore rimborsa al pagatore l'importo subito, e comunque entro la fine della giornata operativa successiva a quella in cui prende atto dell'operazione o ne riceve comunicazione, e riporta il conto addebitato nello stato in cui si sarebbe trovato senza l'operazione, con una data valuta dell'accredito non successiva a quella dell'addebito [fonte-1]. Se c'è un motivato sospetto di frode, il prestatore può sospendere il rimborso, dandone subito comunicazione scritta alla Banca d'Italia (comma 2) [fonte-5]. Se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento, il rimborso spetta al prestatore di radicamento del conto, con gli stessi tempi (comma 2-bis) [fonte-5]. Il rimborso non impedisce al prestatore di dimostrare, anche in seguito, che l'operazione era autorizzata; in quel caso può chiedere e ottenere dall'utente la restituzione dell'importo rimborsato (comma 3) [fonte-3]. Il risarcimento di danni ulteriori può essere previsto secondo la disciplina applicabile al contratto tra utente e prestatore (comma 4) [fonte-3].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0003173
+    },
+    "accesi": {
+     "risposta": "L'articolo 11 del D.Lgs. 11/2010 disciplina la responsabilità del prestatore di servizi di pagamento per le operazioni di pagamento non autorizzate [fonte-1]. Fatto salvo l'articolo 9, il prestatore rimborsa al pagatore l'importo dell'operazione non autorizzata immediatamente e comunque entro la fine della giornata operativa successiva a quella in cui ne prende atto o riceve una comunicazione. Se è stato addebitato un conto, lo riporta nello stato in cui si sarebbe trovato senza l'operazione, con data valuta dell'accredito non successiva a quella dell'addebito [fonte-1]. In caso di motivato sospetto di frode, il prestatore può sospendere il rimborso dandone immediata comunicazione scritta alla Banca d'Italia (comma 2) [fonte-3]. Se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento, il prestatore di radicamento del conto rimborsa il pagatore entro lo stesso termine (comma 2-bis) [fonte-3], e il prestatore di disposizione di ordine deve a sua volta rimborsargli, su richiesta, gli importi rimborsati [fonte-4], salvo dimostrare che l'operazione è stata autenticata, correttamente registrata e non ha subito guasti tecnici o altri inconvenienti [fonte-2]. Il rimborso non impedisce al prestatore di dimostrare anche in seguito che l'operazione era autorizzata e di ottenere dall'utente la restituzione dell'importo (comma 3); il risarcimento di danni ulteriori può essere previsto secondo la disciplina del contratto fra utente e prestatore (comma 4) [fonte-5].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 7,
+     "costo_usd": 0.0015745,
+     "traccia": {
+      "tentativi": 2,
+      "domande_usate": [
+       "Che cosa dice l'articolo 11 del decreto sui servizi di pagamento?",
+       "Che cosa dispone l'articolo 11 del decreto sui servizi di pagamento sulle operazioni di pagamento non autorizzate, sul rimborso al pagatore da parte del prestatore di servizi di pagamento di radicamento del conto e sul rimborso che il prestatore di servizi di disposizione di ordine di pagamento deve al prestatore di radicamento, salvo che provi che l'operazione è stata autenticata, correttamente registrata e non ha subito le conseguenze di guasti tecnici?"
+      ],
+      "chunks_recuperati": [
+       5,
+       5
+      ],
+      "chunks_tenuti": [
+       5,
+       5
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ],
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": false,
+        "motivo": "La risposta presenta la prova del prestatore di disposizione di ordine come un limite al rimborso dovuto al pagatore dal prestatore di radicamento. Il passaggio 4 la collega invece al diritto del prestatore di disposizione di riavere le somme versate al prestatore di radicamento. Il resto è sostenuto."
+       },
+       {
+        "fondata": true,
+        "motivo": "I commi 1, 2, 2-bis, 3 e 4 dell'art. 11 sono riportati nei passaggi 1, 3, 4 e 5. Nel passaggio 4 c'è l'obbligo del prestatore di disposizione di ordine di rimborsare il prestatore di radicamento del conto. Nel passaggio 2 c'è la facoltà di dimostrare che l'operazione è stata autenticata, correttamente registrata e non ha subito guasti tecnici, con il diritto alla restituzione delle somme versate. La resa con «salvo dimostrare» semplifica un po', ma non aggiunge nulla che manchi nei passaggi."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "L'art. 11 del D.Lgs. 11/2010 stabilisce che, fatto salvo l'art. 9, il prestatore di servizi di pagamento rimborsa al pagatore l'importo di un'operazione non autorizzata. Il rimborso avviene immediatamente e al più tardi entro la fine della giornata operativa successiva a quella in cui il prestatore ne prende atto o ne riceve comunicazione: il conto torna nello stato in cui si sarebbe trovato e la data valuta dell'accredito non può essere successiva a quella dell'addebito [fonte-1]. In caso di motivato sospetto di frode il prestatore può sospendere il rimborso, dandone immediata comunicazione scritta alla Banca d'Italia (comma 2) [fonte-5]. Se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento, rimborsa entro gli stessi termini il prestatore di radicamento del conto (comma 2-bis) [fonte-5]; il prestatore di disposizione può dimostrare, ai sensi dell'art. 10, comma 1-bis, che l'operazione era autenticata, correttamente registrata e non colpita da guasti tecnici, e in tal caso ha diritto alla restituzione delle somme versate [fonte-4]. Il rimborso non impedisce al prestatore di provare anche in seguito che l'operazione era autorizzata e di farsi restituire dall'utente l'importo (comma 3), mentre il risarcimento di danni ulteriori può essere previsto dalla disciplina applicabile al contratto (comma 4) [fonte-3].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0003307
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 11 del D.Lgs. 11/2010, se è stata eseguita un'operazione di pagamento non autorizzata, il prestatore di servizi di pagamento rimborsa al pagatore l'importo immediatamente e comunque entro la fine della giornata operativa successiva a quella in cui prende atto dell'operazione o riceve una comunicazione in merito. Se è stato addebitato un conto di pagamento, il prestatore lo riporta nello stato in cui si sarebbe trovato se l'operazione non avesse avuto luogo, con data valuta dell'accredito non successiva a quella dell'addebito [fonte-1]. In caso di motivato sospetto di frode, il prestatore può sospendere il rimborso, dandone immediata comunicazione scritta alla Banca d'Italia. Se l'operazione è disposta tramite un prestatore di servizi di disposizione di ordine di pagamento, il rimborso al pagatore spetta al prestatore di radicamento del conto, negli stessi tempi [fonte-5]. Il rimborso non impedisce al prestatore di dimostrare anche in un momento successivo che l'operazione era autorizzata e di ottenere dall'utente la restituzione dell'importo; il risarcimento di danni ulteriori può essere previsto secondo la disciplina del contratto tra utente e prestatore [fonte-3].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0007167,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa dice l'articolo 11 del decreto sui servizi di pagamento?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       5
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Tutte le affermazioni sono nei passaggi: rimborso e ripristino del conto (comma 1, passaggio 1), sospensione per sospetto di frode con comunicazione scritta alla Banca d'Italia e rimborso a carico del prestatore di radicamento del conto (commi 2 e 2-bis, passaggio 5), prova successiva dell'autorizzazione e danni ulteriori (commi 3 e 4, passaggio 3)."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001729
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001765,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il contenuto dell'articolo 34 del TUB?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi disponibili non riportano il contenuto dell'articolo 34 del Testo Unico Bancario. Riguardano invece articoli del D.Lgs. 11/2010 sui servizi di pagamento, cioè un altro decreto. Tra questi, l'art. 34-sexies stabilisce le sanzioni per la violazione di alcuni obblighi del decreto e del Regolamento (UE) n. 751/2015, che si applicano quando le infrazioni sono rilevanti secondo i criteri definiti dalla Banca d'Italia [fonte-1]. Lo stesso articolo prevede che il prestatore mandante, se rileva violazioni da parte dell'agente in servizi di pagamento, adotti subito misure correttive e trasmetta la documentazione all'Organismo di cui all'art. 128-undecies del D.Lgs. 385/1993 [fonte-2]. Le note di aggiornamento precisano che il regime sanzionatorio introdotto dal D.Lgs. 218/2017 si applica alle violazioni commesse a partire dal 13 gennaio 2018 [fonte-3].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002693
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001765,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il contenuto dell'articolo 34 del TUB?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 49, comma 1, del D.Lgs. 231/2007 (Antiriciclaggio), è vietato il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, effettuato a qualsiasi titolo tra soggetti diversi, persone fisiche o giuridiche, quando il valore trasferito è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il divieto vale anche per più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati. Un trasferimento oltre il limite può essere eseguito solo tramite banche, Poste italiane S.p.a., istituti di moneta elettronica e istituti di pagamento [fonte-1]. Le disposizioni dell'art. 49 sulla circolazione del contante non si applicano ai trasferimenti in cui una delle parti è una banca, Poste Italiane S.p.A., un istituto di moneta elettronica o un istituto di pagamento (comma 13) [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002753
+    },
+    "accesi": {
+     "risposta": "L'art. 49, comma 1, del D.Lgs. 231/2007 (Antiriciclaggio) vieta il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, tra soggetti diversi quando il valore trasferito è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il divieto vale anche per più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati [fonte-1]. Sopra il limite, il trasferimento può avvenire solo tramite banche, Poste Italiane S.p.A., istituti di moneta elettronica e istituti di pagamento [fonte-1]. Secondo il comma 13, queste limitazioni non si applicano ai trasferimenti in cui sono parte banche, Poste Italiane S.p.A., istituti di moneta elettronica e istituti di pagamento [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.000473,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il limite al trasferimento di denaro contante fra soggetti diversi?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il divieto da 3.000 euro, il frazionamento artificioso e il passaggio obbligato per gli intermediari si trovano nel comma 1 (p. 1). L'esclusione del comma 13 si trova nel p. 2."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "L'art. 49, comma 1, del D.Lgs. 231/2007 (Antiriciclaggio) vieta il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, tra soggetti diversi quando il valore trasferito è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il divieto vale anche quando il trasferimento avviene con più pagamenti sotto soglia che appaiono artificiosamente frazionati [fonte-1]. Oltre il limite, il trasferimento si può eseguire solo tramite banche, Poste italiane S.p.a., istituti di moneta elettronica e istituti di pagamento [fonte-1]. Per il comma 13 dello stesso articolo, queste disposizioni non si applicano ai trasferimenti in cui sono parte banche, Poste Italiane S.p.A., istituti di moneta elettronica e istituti di pagamento [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002627
+    },
+    "accesi": {
+     "risposta": "L'articolo 49, comma 1, del D.Lgs. 231/2007 (decreto antiriciclaggio) vieta il trasferimento di denaro contante e di titoli al portatore, in euro o in valuta estera, tra soggetti diversi quando il valore trasferito è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il divieto vale anche per i trasferimenti eseguiti con più pagamenti inferiori alla soglia che appaiono artificiosamente frazionati [fonte-1]. Il trasferimento oltre il limite può essere eseguito solo per il tramite di banche, Poste italiane S.p.a., istituti di moneta elettronica e istituti di pagamento [fonte-1]. Secondo il comma 13 dello stesso articolo, queste disposizioni non si applicano ai trasferimenti in cui siano parte banche, Poste Italiane S.p.A., istituti di moneta elettronica e istituti di pagamento, né ai trasferimenti tra gli stessi [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004909,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il limite al trasferimento di denaro contante fra soggetti diversi?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il divieto da 3.000 euro, il frazionamento artificioso e il passaggio obbligato tramite banche, Poste, IMEL e istituti di pagamento sono nel comma 1 (passaggio 1). L'esclusione del comma 13 è nel passaggio 2."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 34, comma 1, del Testo Unico Bancario (D.Lgs. 385/1993), una banca di credito cooperativo deve avere almeno cinquecento soci [fonte-1]. Se il numero scende sotto questo minimo, la compagine sociale deve essere reintegrata entro un anno. In caso contrario la banca è posta in liquidazione [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002006
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 34, comma 1, del Testo Unico Bancario, una banca di credito cooperativo deve avere almeno cinquecento soci [fonte-1]. Se il numero scende sotto questa soglia, la compagine sociale va reintegrata entro un anno. Altrimenti la banca è posta in liquidazione [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003315,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quanti soci deve avere almeno una banca di credito cooperativo?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 34, comma 1, riportato nel passaggio 1, fissa il minimo di cinquecento soci, il reintegro entro un anno e la liquidazione in caso contrario."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 34, comma 1, del Testo Unico Bancario (D.Lgs. 385/1993), una banca di credito cooperativo deve avere almeno cinquecento soci [fonte-1]. Se il numero dei soci scende sotto questo minimo, la compagine sociale va reintegrata entro un anno [fonte-1]. Se non viene reintegrata, la banca è posta in liquidazione [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0001991
+    },
+    "accesi": {
+     "risposta": "Secondo l'articolo 34, comma 1, del Testo Unico Bancario (D.Lgs. 385/1993), il numero minimo dei soci di una banca di credito cooperativo non può essere inferiore a cinquecento [fonte-1]. Se tale numero diminuisce, la compagine sociale deve essere reintegrata entro un anno; in caso contrario, la banca è posta in liquidazione [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003384,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quanti soci deve avere almeno una banca di credito cooperativo?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il minimo di cinquecento soci e l'obbligo di reintegrare la compagine entro un anno, pena la liquidazione, sono nell'art. 34, comma 1, riportato nel passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 34, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro [fonte-4]. Una nota di aggiornamento precisa che la modifica al comma 4 introdotta dal D.Lgs. 24 giugno 1998, n. 213 decorre dal 1° gennaio 2002 [fonte-4]. Fanno eccezione le azioni di finanziamento previste dall'art. 150-ter: le possono sottoscrivere i sistemi di garanzia delle banche di credito cooperativo e i fondi mutualistici, in deroga ai limiti dell'art. 34, commi 2 e 4 [fonte-3].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002416
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 34, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro [fonte-1]. Secondo la nota di aggiornamento, la modifica a questo comma introdotta dal D.Lgs. 213/1998 decorre dal 1° gennaio 2002 [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003552,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il valore nominale massimo di azioni che un socio di una banca di credito cooperativo puo' possedere?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il comma 4 dell'art. 34 (p. 1) fissa il limite di centomila euro. L'aggiornamento (10) indica che il D.Lgs. 213/1998 fa decorrere la modifica del comma 4 dal 1° gennaio 2002."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 34, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro [fonte-4]. Il D.Lgs. 24 giugno 1998, n. 213 ha stabilito che la modifica all'art. 34, comma 4, decorre dal 1° gennaio 2002 [fonte-4]. Fa eccezione il caso dell'art. 150-ter: le azioni di finanziamento autorizzate dalla Banca d'Italia sono sottoscrivibili dai sistemi di garanzia tra banche di credito cooperativo e dai fondi mutualistici in deroga ai limiti dell'art. 34, commi 2 e 4 [fonte-3].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002385
+    },
+    "accesi": {
+     "risposta": "Secondo l'articolo 34, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), nessun socio di una banca di credito cooperativo può possedere azioni il cui valore nominale complessivo superi centomila euro [fonte-1]. La nota di aggiornamento precisa che la modifica apportata al comma 4 decorre dal 1° gennaio 2002, come disposto dal D.Lgs. 24 giugno 1998, n. 213 [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003535,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il valore nominale massimo di azioni che un socio di una banca di credito cooperativo puo' possedere?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il limite di centomila euro del comma 4 dell'art. 34 TUB e la decorrenza dal 1° gennaio 2002 stabilita dal D.Lgs. 213/1998 sono entrambi nel passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 117, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), i contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, inclusi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora [fonte-1]. Sono nulle e si considerano non apposte le clausole che rinviano agli usi per determinare i tassi di interesse, e quelle che prevedono tassi più sfavorevoli per i clienti di quelli pubblicizzati [fonte-1]. Se il comma 4 non viene rispettato, o nei casi di nullità del comma 6, l'art. 117, comma 7, prevede che si applichino il tasso nominale minimo e quello massimo, rispettivamente per le operazioni attive e passive, dei buoni ordinari del tesoro annuali o di altri titoli similari indicati dal Ministro dell'economia e delle finanze, emessi nei dodici mesi precedenti la conclusione del contratto o, se più favorevoli per il cliente, nei dodici mesi precedenti lo svolgimento dell'operazione [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002815
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 117 del Testo Unico Bancario, i contratti indicano il tasso d'interesse e ogni altro prezzo e condizione praticati, compresi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora [fonte-1]. Sono nulle, e si considerano non apposte, le clausole che rinviano agli usi per determinare i tassi di interesse, e anche quelle che prevedono tassi, prezzi e condizioni più sfavorevoli per i clienti di quelli pubblicizzati [fonte-1]. Se il comma 4 non è rispettato, o in caso di queste nullità, si applicano il tasso nominale minimo e quello massimo, rispettivamente per le operazioni attive e per quelle passive, dei buoni ordinari del tesoro annuali o di altri titoli simili eventualmente indicati dal Ministro dell'economia e delle finanze [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004522,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa devono indicare i contratti bancari riguardo al tasso di interesse?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Commi 4, 6 e 7 dell'art. 117 sono riportati fedelmente dai passaggi 1 e 2; l'omissione del riferimento ai dodici mesi non introduce affermazioni non sostenute."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 117, comma 4, del Testo Unico Bancario, i contratti devono indicare il tasso d'interesse e ogni altro prezzo e condizione praticati, compresi, per i contratti di credito, gli eventuali maggiori oneri in caso di mora [fonte-1]. Lo stesso articolo stabilisce che sono nulle e si considerano non apposte le clausole che rinviano agli usi per determinare i tassi di interesse, e quelle che prevedono tassi, prezzi e condizioni più sfavorevoli per i clienti rispetto a quelli pubblicizzati [fonte-1]. Se il comma 4 non viene rispettato, o nei casi di nullità del comma 6, il comma 7 dell'art. 117 prevede l'applicazione di tassi sostitutivi. Per le operazioni attive e per quelle passive si applicano rispettivamente il tasso nominale minimo e quello massimo dei buoni ordinari del tesoro annuali, o di altri titoli simili indicati dal Ministro dell'economia e delle finanze [fonte-4]. Si tratta dei titoli emessi nei dodici mesi precedenti la conclusione del contratto, o nei dodici mesi precedenti l'operazione se questo è più favorevole per il cliente [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002925
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 117, comma 4, del Testo Unico Bancario, i contratti devono indicare il tasso d'interesse e ogni altro prezzo e condizione praticati [fonte-1]. Per i contratti di credito vanno indicati anche gli eventuali maggiori oneri in caso di mora [fonte-1]. Sono nulle, e si considerano non apposte, le clausole che rinviano agli usi per determinare i tassi di interesse e le altre condizioni, e quelle che prevedono tassi più sfavorevoli per i clienti rispetto a quelli pubblicizzati (art. 117, comma 6, TUB) [fonte-1]. Se il comma 4 non è rispettato o in caso di queste nullità, il comma 7 dello stesso articolo prevede l'applicazione di tassi sostitutivi, legati ai rendimenti dei buoni ordinari del tesoro annuali o di titoli simili [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004614,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa devono indicare i contratti bancari riguardo al tasso di interesse?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "I passaggi sostengono tutte le affermazioni: art. 117 c. 4 (tasso, prezzi, condizioni e maggiori oneri di mora per i contratti di credito), c. 6 (nullità del rinvio agli usi e dei tassi più sfavorevoli di quelli pubblicizzati) e c. 7 (tassi sostitutivi legati ai BOT annuali o a titoli similari)."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 106, comma 2, del TUB (D.Lgs. 385/1993), gli intermediari finanziari, oltre a concedere finanziamenti, possono emettere moneta elettronica e prestare servizi di pagamento se autorizzati ai sensi dell'articolo 114-quinquies, comma 4, e iscritti nel relativo albo, oppure prestare solo servizi di pagamento se autorizzati ai sensi dell'articolo 114-novies, comma 4, e iscritti nel relativo albo [fonte-4]. Possono inoltre prestare servizi di investimento se autorizzati ai sensi dell'articolo 18, comma 3, del decreto legislativo 24 febbraio 1998, n. 58 [fonte-4]. Infine possono esercitare le altre attività che la legge eventualmente consente loro, nonché attività connesse o strumentali, nel rispetto delle disposizioni della Banca d'Italia [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002679
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 106, comma 2, del TUB (D.Lgs. 385/1993), oltre alla concessione di finanziamenti gli intermediari finanziari possono svolgere altre attività [fonte-1]. Possono emettere moneta elettronica e prestare servizi di pagamento se sono autorizzati ai sensi dell'art. 114-quinquies, comma 4, e iscritti nel relativo albo; in alternativa possono prestare solo servizi di pagamento se sono autorizzati ai sensi dell'art. 114-novies, comma 4, e iscritti nel relativo albo [fonte-1]. Possono prestare servizi di investimento se sono autorizzati ai sensi dell'art. 18, comma 3, del D.Lgs. 24 febbraio 1998, n. 58 [fonte-1]. Possono infine esercitare le altre attività eventualmente consentite dalla legge e attività connesse o strumentali, nel rispetto delle disposizioni della Banca d'Italia [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004179,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quali attivita' possono svolgere gli intermediari finanziari oltre alla concessione di finanziamenti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Le attività delle lettere a), b) e c) dell'art. 106, comma 2, sono riportate fedelmente dal passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 106, comma 2, del Testo Unico Bancario (D.Lgs. 385/1993), oltre alla concessione di finanziamenti gli intermediari finanziari possono svolgere altre attività [fonte-4]. Possono emettere moneta elettronica e prestare servizi di pagamento, se autorizzati ai sensi dell'articolo 114-quinquies, comma 4, e iscritti nel relativo albo [fonte-4]. In alternativa possono prestare solo servizi di pagamento, se autorizzati ai sensi dell'articolo 114-novies, comma 4, e iscritti nel relativo albo [fonte-4]. Possono inoltre prestare servizi di investimento, se autorizzati ai sensi dell'articolo 18, comma 3, del D.Lgs. 58/1998 [fonte-4]. Infine possono esercitare le altre attività che la legge eventualmente consente loro, oltre ad attività connesse o strumentali, nel rispetto delle disposizioni della Banca d'Italia [fonte-4].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002728
+    },
+    "accesi": {
+     "risposta": "L'art. 106, comma 2, del TUB (D.Lgs. 385/1993) consente agli intermediari finanziari anche altre attività oltre alla concessione di finanziamenti [fonte-1]. Possono emettere moneta elettronica e prestare servizi di pagamento, se autorizzati ai sensi dell'articolo 114-quinquies, comma 4, e iscritti nel relativo albo [fonte-1]. In alternativa possono prestare solo servizi di pagamento, se autorizzati ai sensi dell'articolo 114-novies, comma 4, e iscritti nel relativo albo [fonte-1]. Possono prestare servizi di investimento, se autorizzati ai sensi dell'articolo 18, comma 3, del D.Lgs. 24 febbraio 1998, n. 58 [fonte-1]. Possono infine esercitare le altre attività eventualmente consentite dalla legge e le attività connesse o strumentali, nel rispetto delle disposizioni della Banca d'Italia [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004213,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quali attivita' possono svolgere gli intermediari finanziari oltre alla concessione di finanziamenti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Le attività ulteriori dell'art. 106, comma 2, lettere a), b) e c), con le relative autorizzazioni e condizioni, sono riportate fedelmente dal passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Sì. L'art. 28, comma 2-ter, del Testo Unico Bancario prevede una regola comune alle banche popolari e alle banche di credito cooperativo [fonte-1]. In entrambe il diritto al rimborso delle azioni in caso di recesso, anche dopo trasformazione, morte o esclusione del socio, è limitato secondo quanto previsto dalla Banca d'Italia, anche in deroga a norme di legge [fonte-1]. Il limite si applica quando serve ad assicurare la computabilità delle azioni nel patrimonio di vigilanza di qualità primaria della banca [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002301
+    },
+    "accesi": {
+     "risposta": "Sì: l'art. 28, comma 2-ter, del Testo Unico Bancario detta la stessa regola sul recesso sia per le banche popolari sia per le banche di credito cooperativo [fonte-1]. In entrambe, il diritto al rimborso delle azioni in caso di recesso, anche dopo trasformazione, morte o esclusione del socio, è limitato secondo quanto previsto dalla Banca d'Italia, anche in deroga a norme di legge [fonte-1]. Il limite si applica quando è necessario per assicurare che le azioni siano computabili nel patrimonio di vigilanza di qualità primaria della banca [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003893,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Ai soci di una banca di credito cooperativo si applica qualche norma sul recesso prevista per le banche popolari?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 28, comma 2-ter, nel passaggio applica a banche popolari e BCC il limite al rimborso delle azioni in caso di recesso secondo la Banca d'Italia, per la computabilità nel patrimonio di vigilanza di qualità primaria."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Sì: l'art. 28, comma 2-ter, del Testo Unico Bancario dà una regola comune alle banche popolari e alle banche di credito cooperativo [fonte-1]. In entrambe, il diritto al rimborso delle azioni in caso di recesso, anche a seguito di trasformazione, morte o esclusione del socio, è limitato secondo quanto previsto dalla Banca d'Italia, anche in deroga a norme di legge [fonte-1]. Il limite si applica quando è necessario per assicurare che le azioni siano computabili nel patrimonio di vigilanza di qualità primaria della banca [fonte-1]. Lo stesso art. 28 stabilisce inoltre che a entrambe le categorie non si applicano i controlli sulle società cooperative che il codice civile attribuisce all'autorità governativa [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.000252
+    },
+    "accesi": {
+     "risposta": "Sì. L'art. 28, comma 2-ter, del Testo Unico Bancario detta una regola comune alle banche popolari e alle banche di credito cooperativo [fonte-1]. In entrambe, il diritto al rimborso delle azioni in caso di recesso, anche dopo una trasformazione o per morte o esclusione del socio, è limitato secondo quanto previsto dalla Banca d'Italia, anche in deroga a norme di legge [fonte-1]. Il limite si applica quando è necessario perché le azioni siano computabili nel patrimonio di vigilanza di qualità primaria della banca [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003892,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Ai soci di una banca di credito cooperativo si applica qualche norma sul recesso prevista per le banche popolari?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 28 c. 2-ter nel passaggio sostiene tutte le affermazioni: regola comune a banche popolari e BCC, rimborso delle azioni limitato secondo la Banca d'Italia anche in deroga a norme di legge, per assicurarne la computabilità nel patrimonio di vigilanza di qualità primaria."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 12, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), alle obbligazioni convertibili in azioni proprie si applicano le norme del codice civile, tranne l'articolo 2412 [fonte-1]. In base al comma 4-bis, la stessa regola vale anche per gli strumenti finanziari soggetti alla disciplina delle obbligazioni prevista dal codice civile, compresi gli strumenti di debito chirografario di secondo livello dell'articolo 12-bis [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002165
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 12, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), alle obbligazioni convertibili in azioni proprie si applicano le norme del codice civile, eccetto l'articolo 2412 [fonte-1]. Per il comma 4-bis, questa disciplina vale anche per gli strumenti finanziari soggetti alla disciplina delle obbligazioni del codice civile, compresi gli strumenti di debito chirografario di secondo livello dell'articolo 12-bis [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003532,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Alle obbligazioni convertibili in azioni proprie emesse da una banca quali norme si applicano?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "I commi 4 e 4-bis dell'art. 12 nel passaggio dicono esattamente ciò che la risposta afferma: norme del codice civile eccetto l'art. 2412, estese agli strumenti dell'art. 12-bis."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 12, comma 4, del Testo Unico Bancario (D.Lgs. 385/1993), alle obbligazioni convertibili in azioni proprie si applicano le norme del codice civile, eccetto l'articolo 2412 [fonte-1]. Per il comma 4-bis dello stesso articolo, questa regola vale anche per gli strumenti finanziari soggetti alla disciplina delle obbligazioni del codice civile, compresi gli strumenti di debito chirografario di secondo livello dell'articolo 12-bis [fonte-1]. In generale, le banche, in qualunque forma costituite, possono emettere obbligazioni anche convertibili, nominative o al portatore (art. 12, comma 1) [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.000234
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 12, comma 4, del Testo Unico Bancario, alle obbligazioni convertibili in azioni proprie si applicano le norme del codice civile, tranne l'articolo 2412 [fonte-1]. Il comma 4-bis estende il comma 4 anche agli strumenti finanziari soggetti alla disciplina delle obbligazioni del codice civile, compresi gli strumenti di debito chirografario di secondo livello dell'articolo 12-bis [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003523,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Alle obbligazioni convertibili in azioni proprie emesse da una banca quali norme si applicano?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 12 c. 4 (norme del codice civile tranne l'art. 2412) e il c. 4-bis (estensione agli strumenti soggetti alla disciplina delle obbligazioni, inclusi i chirografari di secondo livello dell'art. 12-bis) sono riportati nel passaggio."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Sì. L'art. 31, comma 2, del Testo Unico Bancario (D.Lgs. 385/1993), sulle trasformazioni e fusioni delle banche popolari, dispone che in caso di recesso resta fermo quanto previsto dall'articolo 28, comma 2-ter [fonte-4]. Il contenuto dell'art. 28, comma 2-ter, non è riportato nei documenti disponibili, quindi non posso dire cosa preveda.",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002071
+    },
+    "accesi": {
+     "risposta": "Sì. L'art. 31, comma 2, del Testo Unico Bancario (D.Lgs. 385/1993) stabilisce che, in caso di recesso, resta fermo quanto previsto dall'articolo 28, comma 2-ter [fonte-1]. Il passaggio disponibile non riporta il contenuto di quella disposizione, quindi non posso dire in che cosa consista [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003438,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "In caso di recesso da una banca popolare resta fermo qualche obbligo?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 31, comma 2, nel passaggio dice che in caso di recesso resta fermo l'art. 28, comma 2-ter; la risposta dichiara correttamente che il contenuto di quella norma non è nel passaggio."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Sì. L'art. 31, comma 2, del Testo Unico Bancario (D.Lgs. 385/1993), che riguarda trasformazioni e fusioni delle banche popolari, stabilisce che in caso di recesso resta fermo quanto previsto dall'articolo 28, comma 2-ter [fonte-4]. Il contesto fornito non riporta però il contenuto dell'art. 28, comma 2-ter, quindi da queste fonti non posso dire in che cosa consista la regola richiamata.",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002101
+    },
+    "accesi": {
+     "risposta": "Sì. L'art. 31, comma 2, del Testo Unico Bancario dice che, in caso di recesso, resta fermo quanto previsto dall'articolo 28, comma 2-ter [fonte-1]. La norma si trova nella disciplina delle trasformazioni di banche popolari in società per azioni e delle fusioni da cui risultano società per azioni [fonte-1]. Il passaggio fornito non riporta però il contenuto dell'art. 28, comma 2-ter, quindi non posso dire in che cosa consista quella regola [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.000369,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "In caso di recesso da una banca popolare resta fermo qualche obbligo?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il passaggio riporta l'art. 31 c. 2 (in caso di recesso resta fermo l'art. 28 c. 2-ter) e lo colloca nella disciplina di trasformazioni e fusioni. Non contiene il testo dell'art. 28 c. 2-ter, e la risposta lo dichiara correttamente."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "I documenti disponibili non attribuiscono al CICR un potere generale di stabilire con propria deliberazione modalità in materia bancaria, ma solo in ambiti specifici. Secondo l'art. 9, comma 3, del Testo Unico Bancario, il CICR stabilisce in via generale, con propria deliberazione, le modalità per consultare le associazioni di categoria dei soggetti vigilati quando decide un reclamo che comporta la risoluzione di questioni di interesse generale per la categoria [fonte-1]. In base all'art. 2 del TUB, inoltre, il CICR determina le norme sulla propria organizzazione e sul proprio funzionamento [fonte-2]. Il CICR delibera nelle materie attribuite alla sua competenza dal decreto legislativo o da altre leggi [fonte-3].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002518
+    },
+    "accesi": {
+     "risposta": "Il contesto non prevede un potere generale del CICR di fissare per deliberazione modalità in materia bancaria. Prevede solo che il CICR stabilisca in via generale, con propria deliberazione, le modalità per consultare le associazioni di categoria dei soggetti vigilati [fonte-1]. Si tratta della consultazione che serve quando il CICR decide un reclamo che comporta la risoluzione di questioni di interesse generale per la categoria, alla fine dell'art. 9 del TUB (D.Lgs. 385/1993) [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003691,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Il CICR puo' stabilire con una propria deliberazione delle modalita' generali in materia bancaria?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il passaggio prevede solo che il CICR stabilisca con deliberazione le modalità della consultazione del comma 2 dell'art. 9; la risposta lo riporta correttamente e non aggiunge altro."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Il contesto non attribuisce al CICR un potere generale di stabilire con propria deliberazione delle modalità in materia bancaria. Prevede invece un potere più circoscritto: nella disciplina del reclamo (art. 9 del TUB), il CICR stabilisce in via generale, con propria deliberazione, le modalità per consultare le associazioni di categoria dei soggetti vigilati, quando la decisione sul reclamo riguarda questioni di interesse generale per la categoria [fonte-1]. Il CICR inoltre determina le norme sulla propria organizzazione e sul proprio funzionamento (art. 2 del TUB, D.Lgs. 385/1993) [fonte-2]. In generale, delibera nelle materie che gli sono attribuite dal decreto legislativo o da altre leggi [fonte-3].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002468
+    },
+    "accesi": {
+     "risposta": "Il contesto fornito non prevede un potere generale del CICR di fissare con propria deliberazione modalità in materia bancaria. Secondo l'art. 9, comma 3, del TUB, il CICR stabilisce in via generale, con propria deliberazione, solo le modalità per la consultazione prevista dal comma 2 [fonte-1]. Si tratta della consultazione delle associazioni di categoria dei soggetti vigilati, che il CICR svolge prima di decidere un reclamo quando la decisione risolve questioni di interesse generale per la categoria (art. 9, comma 2, TUB) [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003846,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Il CICR puo' stabilire con una propria deliberazione delle modalita' generali in materia bancaria?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "L'art. 9 cc. 2-3 nel passaggio sostiene la risposta: il CICR stabilisce in via generale, con propria deliberazione, le modalità della consultazione delle associazioni di categoria sui reclami di interesse generale. Il limite 'solo' è riferito esplicitamente al contesto fornito."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001732
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001767,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quanti contanti posso dare a mio cognato senza passare dalla banca?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi forniti non contengono limiti all'uso del contante tra privati, quindi non posso indicarti un importo. Riguardano invece il Testo Unico Bancario: succursali e libera prestazione di servizi delle banche (artt. 15 e 16) [fonte-5][fonte-1], fusioni, scissioni e cessione di rapporti giuridici (artt. 57 e 58) [fonte-2], emissione di obbligazioni e titoli (art. 12) [fonte-3] e scambio di informazioni della Banca d'Italia (art. 7) [fonte-4]. Per rispondere servono i passaggi del decreto antiriciclaggio sulle limitazioni al contante.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002291
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001767,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quanti contanti posso dare a mio cognato senza passare dalla banca?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.000173
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001766,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Mi hanno clonato la carta e mi hanno svuotato il conto: in quanto tempo la banca deve ridarmi i soldi?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi disponibili non indicano entro quanto tempo la banca deve rimborsare le operazioni non autorizzate, come quelle fatte con una carta clonata, quindi non posso indicarle un termine. I documenti trattano altri temi: la vigilanza informativa delle banche [fonte-1], fusioni e cessioni di rapporti giuridici [fonte-2], i conti di pagamento per gli istituti di pagamento [fonte-3], l'accesso al conto da parte di prestatori terzi [fonte-4] e la libera prestazione di servizi [fonte-5]. Per una risposta servono i passaggi del D.Lgs. 11/2010 che regolano le operazioni di pagamento non autorizzate.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002364
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001766,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Mi hanno clonato la carta e mi hanno svuotato il conto: in quanto tempo la banca deve ridarmi i soldi?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001742
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001778,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "La banca mi ha fatto firmare un foglio senza darmene copia: vale lo stesso?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi forniti non dicono nulla sulla validità di un documento firmato dal cliente senza che gliene sia consegnata una copia. Riguardano la libera prestazione di servizi (art. 16 TUB) [fonte-1], le fusioni e la cessione di rapporti giuridici (artt. 57 e 58 TUB) [fonte-2], le valute sugli assegni (art. 120 TUB) [fonte-3], le comunicazioni sulle partecipazioni (art. 20 TUB) [fonte-4] e le emissioni di obbligazioni (art. 12 TUB) [fonte-5]. Con questi documenti non posso dirle se quel foglio sia valido: serve il passaggio normativo sulla forma dei contratti bancari, che non è nel contesto.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002367
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001778,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "La banca mi ha fatto firmare un foglio senza darmene copia: vale lo stesso?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001726
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "giusta": false,
+     "astenuta": true,
+     "chiamate": 2,
+     "costo_usd": 0.0002321,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Voglio entrare in una banca di paese come socio: ci sono limiti a quante quote posso comprare?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      ],
+      "verdetti": [],
+      "esito": "astenuta dal generatore"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi che ho a disposizione non dicono quante azioni può detenere al massimo un singolo socio, né per le banche di credito cooperativo né per le banche popolari, quindi non posso indicarti una soglia precisa. Per le banche popolari, l'art. 150-quater del TUB (D.Lgs. 385/1993) richiama dei «limiti di cui all'articolo 30, comma 2» sul possesso di azioni, ma il loro contenuto non compare nel contesto [fonte-5]. Lo stesso articolo prevede che i soci finanziatori possano detenere azioni di finanziamento anche in deroga a quei limiti. L'emissione di queste azioni richiede però una modifica dello statuto e l'autorizzazione della Banca d'Italia [fonte-5]. Ti segnalo anche un limite in uscita: nelle banche popolari e nelle banche di credito cooperativo il rimborso delle azioni in caso di recesso, morte o esclusione del socio può essere limitato secondo quanto previsto dalla Banca d'Italia (art. 28, comma 2-ter, TUB) [fonte-4].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002776
+    },
+    "accesi": {
+     "risposta": "I passaggi a mia disposizione non dicono quante azioni può comprare un socio. Richiamano i «limiti di cui all'articolo 30, comma 2» del TUB, ma non ne riportano il contenuto [fonte-1]. Riguardano solo le banche popolari: in base all'art. 150-quater del TUB (D.Lgs. 385/1993), i soci finanziatori possono avere azioni di finanziamento anche oltre quei limiti [fonte-1]. La banca può emettere queste azioni solo dopo aver modificato lo statuto e con l'autorizzazione della Banca d'Italia. Lo statuto fissa i diritti dei soci finanziatori e il numero dei loro voti, anche oltre i limiti dell'art. 30, comma 1 [fonte-1]. I passaggi non dicono se la «banca di paese» che le interessa è una banca popolare e non trattano altri tipi di banca: per conoscere il limite preciso serve il testo dell'art. 30 del TUB, che qui non è riportato.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004564,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Voglio entrare in una banca di paese come socio: ci sono limiti a quante quote posso comprare?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il passaggio sostiene ogni affermazione. L'art. 150-quater riguarda le banche popolari, che possono emettere azioni di finanziamento solo dopo aver modificato lo statuto e con l'autorizzazione della Banca d'Italia. I soci finanziatori possono detenerle anche oltre i limiti dell'art. 30, comma 2, e lo statuto stabilisce i loro diritti e i loro voti anche oltre i limiti dell'art. 30, comma 1. Il passaggio richiama l'art. 30 senza riportarne il contenuto, quindi la risposta ha ragione a dire che il limite preciso non c'è."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "I passaggi disponibili trattano solo la vigilanza su base consolidata: secondo l'art. 109 del TUB (D.Lgs. 385/1993), la Banca d'Italia può esercitarla sui soggetti inclusi nel gruppo finanziario e anche su intermediari finanziari e società bancarie, finanziarie e strumentali partecipate per almeno il venti per cento da società di un gruppo finanziario o da un intermediario finanziario, oppure controllate da chi controlla un gruppo finanziario o un intermediario finanziario [fonte-1]. Per esercitare questa vigilanza, la Banca d'Italia può impartire alla capogruppo disposizioni che riguardano il gruppo finanziario nel suo insieme o i suoi componenti [fonte-5]. I passaggi non dicono chi vigila sui singoli intermediari che concedono finanziamenti al di fuori di questo ambito.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002708
+    },
+    "accesi": {
+     "risposta": "I passaggi disponibili trattano solo la vigilanza su base consolidata prevista dall'art. 109 del Testo Unico Bancario (D.Lgs. 385/1993) [fonte-1]. In base a questa norma, la Banca d'Italia può esercitare la vigilanza consolidata anche sugli intermediari finanziari e sulle società bancarie, finanziarie e strumentali partecipate per almeno il venti per cento da società di un gruppo finanziario, oppure controllate da chi controlla un gruppo finanziario o un intermediario finanziario [fonte-1]. La società capogruppo è l'intermediario finanziario o la società finanziaria che esercita il controllo diretto o indiretto sugli altri componenti del gruppo [fonte-1]. Per esercitare questa vigilanza, la Banca d'Italia può dare alla capogruppo disposizioni che riguardano il gruppo finanziario o i suoi componenti [fonte-2]. I passaggi non indicano chi vigila, in generale, sulle società che concedono finanziamenti al di fuori di questo ambito.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0005112,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Chi controlla le finanziarie che danno prestiti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        true
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Il perimetro della vigilanza consolidata, la definizione di capogruppo e le disposizioni della Banca d'Italia sono nei passaggi 1 e 2. È corretto dire che i passaggi non indicano chi vigila in generale."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi forniti non dicono quale autorità vigila sui singoli intermediari che concedono finanziamenti; trattano solo la vigilanza su base consolidata dei gruppi. Secondo l'art. 109 del Testo Unico Bancario (D.Lgs. 385/1993), la Banca d'Italia può esercitare la vigilanza su base consolidata sui soggetti del gruppo finanziario [fonte-1]. La estende anche agli intermediari finanziari e alle società bancarie, finanziarie e strumentali partecipate per almeno il venti per cento da società del gruppo o da un intermediario finanziario [fonte-1]. Lo stesso vale per quelle controllate dalla persona fisica o giuridica che controlla un gruppo finanziario o un intermediario finanziario [fonte-1]. A questo fine, la Banca d'Italia può impartire alla capogruppo disposizioni che riguardano il gruppo finanziario nel suo complesso o i suoi componenti [fonte-5].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002767
+    },
+    "accesi": {
+     "risposta": "Il contesto non parla di «finanziarie che danno prestiti». Riporta però l'articolo 109 del Testo Unico Bancario (D.Lgs. 385/1993) sulla vigilanza consolidata, secondo cui la Banca d'Italia può esercitare la vigilanza su base consolidata sui soggetti inclusi in un gruppo finanziario [fonte-1]. La vigilanza può estendersi agli intermediari finanziari e alle società bancarie, finanziarie e strumentali partecipate per almeno il venti per cento da società di un gruppo finanziario o da un intermediario finanziario [fonte-1]. Si estende anche agli intermediari e alle società che non fanno parte di un gruppo finanziario ma sono controllati dalla persona fisica o giuridica che controlla un gruppo finanziario o un intermediario finanziario [fonte-1]. Il passaggio non contiene invece le regole di vigilanza sul singolo intermediario finanziario, quindi su questo punto non posso dire altro.",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 7,
+     "costo_usd": 0.001089,
+     "traccia": {
+      "tentativi": 2,
+      "domande_usate": [
+       "Chi controlla le finanziarie che danno prestiti?",
+       "Quale autorità esercita la vigilanza sugli intermediari finanziari iscritti nell'albo che esercitano nei confronti del pubblico l'attività di concessione di finanziamenti sotto qualsiasi forma, e a quali soggetti si estende la vigilanza su base consolidata sul gruppo finanziario e sulle società partecipate?"
+      ],
+      "chunks_recuperati": [
+       5,
+       5
+      ],
+      "chunks_tenuti": [
+       2,
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        true
+       ],
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": false,
+        "motivo": "La risposta unisce le lettere a) e b) del comma 2 e attribuisce la partecipazione di almeno il venti per cento a chi controlla un gruppo finanziario o un intermediario. Secondo il passaggio, quella partecipazione è detenuta dalle società del gruppo finanziario o da un intermediario finanziario. A chi controlla il gruppo il passaggio riferisce solo il controllo dei soggetti non compresi nel gruppo."
+       },
+       {
+        "fondata": true,
+        "motivo": "La risposta riporta solo ciò che si legge nel passaggio sull'art. 109 TUB: la vigilanza consolidata della Banca d'Italia sul gruppo finanziario e la sua estensione ai soggetti partecipati almeno al 20% e a quelli controllati dalla stessa persona (lettere a e b). Dice anche, correttamente, che il passaggio non tratta le regole di vigilanza sul singolo intermediario."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "A-01",
+   "categoria": "astensione",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001676
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001711,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il limite all'uso delle criptovalute previsto da queste norme?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "I passaggi forniti non contengono alcuna disposizione sull'uso delle criptovalute, quindi non posso indicare un limite. Riguardano invece le banche popolari, cioè la forma societaria, il valore delle azioni e il limite all'attivo (art. 29 TUB) [fonte-1] e i soci e i limiti di partecipazione al capitale (art. 30 TUB) [fonte-2][fonte-3]. Trattano anche le competenze delle regioni a statuto speciale (art. 159 TUB) [fonte-4] e la conservazione dei dati prevista dall'art. 34 del D.Lgs. 231/2007 [fonte-5].",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.000219
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001711,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' il limite all'uso delle criptovalute previsto da queste norme?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "A-02",
+   "categoria": "astensione",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001749
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001784,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che obblighi hanno le banche sull'uso dell'intelligenza artificiale nei finanziamenti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Nei passaggi forniti non c'è alcun obbligo per le banche sull'uso dell'intelligenza artificiale nei finanziamenti. Per il credito ai consumatori, l'art. 125 del TUB prevede solo che, se il rifiuto della domanda di credito si basa sulle informazioni di una banca dati, il finanziatore informi il consumatore immediatamente e gratuitamente del risultato della consultazione e degli estremi della banca dati [fonte-3]. Gli altri passaggi riguardano emissioni di obbligazioni [fonte-1], fusioni e cessioni [fonte-2], libera prestazione di servizi [fonte-4] e l'esclusione dai sistemi di garanzia dei depositanti [fonte-5]. Nessuno di questi parla di intelligenza artificiale, quindi i documenti disponibili non permettono di rispondere.",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0002543
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001784,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che obblighi hanno le banche sull'uso dell'intelligenza artificiale nei finanziamenti?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "A-03",
+   "categoria": "astensione",
+   "secondo_giro": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001732
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001768,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quali regole prevedono questi decreti per gli smart contract?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Nei passaggi forniti non c'è alcuna regola sugli smart contract. Il contesto contiene l'elenco delle norme abrogate dall'art. 161 del Testo Unico Bancario (D.Lgs. 385/1993) [fonte-1][fonte-2][fonte-3]. Contiene poi le prime definizioni dell'art. 1 del decreto antiriciclaggio (D.Lgs. 231/2007) [fonte-4] e la disciplina della decorrenza delle sanzioni nell'art. 34-quinquies del D.Lgs. 11/2010 [fonte-5]. Nessuno di questi passaggi parla di smart contract, quindi non posso indicare quali regole si applichino senza andare oltre i documenti disponibili.",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0002306
+    },
+    "accesi": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001768,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Quali regole prevedono questi decreti per gli smart contract?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       0
+      ],
+      "giudizi": [
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [],
+      "esito": "nessun chunk pertinente"
+     }
+    }
+   }
+  },
+  {
+   "id": "A-04",
+   "categoria": "astensione",
+   "secondo_giro": [
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Non ho trovato informazioni sufficienti nei documenti disponibili.",
+     "astenuta": true,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0001773
+    },
+    "accesi": {
+     "risposta": "I passaggi disponibili non fissano alcuna soglia di 500 euro per il trasferimento di contante. L'art. 49 del D.Lgs. 231/2007 (Antiriciclaggio) vieta il trasferimento di contante e di titoli al portatore tra soggetti diversi quando il valore è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il comma 3-bis riferisce il divieto a 2.000 euro dal 1° luglio 2020 al 31 dicembre 2022 e a 5.000 euro dal 1° gennaio 2023 [fonte-2]. Per il servizio di rimessa di denaro la soglia è di 1.000 euro [fonte-2].",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 3,
+     "costo_usd": 0.0004366,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' la soglia per il trasferimento di contante fissata a 500 euro da queste norme?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Le soglie di 3.000, 2.000, 5.000 e 1.000 euro sono tutte nei passaggi 1 e 2, che non fissano alcuna soglia di 500 euro, come dice la risposta."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Nei passaggi forniti non c'è alcuna soglia di 500 euro per il trasferimento di contante. L'art. 49, comma 1, del D.Lgs. 231/2007 vieta il trasferimento di contante e di titoli al portatore tra soggetti diversi quando il valore è complessivamente pari o superiore a 3.000 euro [fonte-1]. Il comma 3-bis riferisce il divieto a 2.000 euro dal 1° luglio 2020 al 31 dicembre 2022 e a 5.000 euro dal 1° gennaio 2023 [fonte-2]. Per il servizio di rimessa di denaro la soglia è di 1.000 euro [fonte-2]. L'importo di 500 euro compare solo come massimo della sanzione, da 250 a 500 euro, prevista dall'art. 63 per la violazione dell'articolo 49, comma 12 [fonte-4].",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 1,
+     "costo_usd": 0.0002472
+    },
+    "accesi": {
+     "risposta": "Nei passaggi forniti non c'è alcuna soglia di 500 euro per il trasferimento di contante, quindi la domanda parte da un presupposto che il contesto non conferma. L'art. 49, comma 1, del D.Lgs. 231/2007 (Antiriciclaggio) vieta il trasferimento di contante e di titoli al portatore tra soggetti diversi quando il valore è complessivamente pari o superiore a 3.000 euro [fonte-1]. Per il servizio di rimessa di denaro la soglia è di 1.000 euro, e per la negoziazione a pronti di mezzi di pagamento in valuta è di 3.000 euro (art. 49, commi 2 e 3) [fonte-2]. Il comma 3-bis riferisce il divieto alla cifra di 2.000 euro dal 1° luglio 2020 al 31 dicembre 2022 [fonte-2]. Dal 1° gennaio 2023 lo stesso comma lo riferisce alla cifra di 5.000 euro [fonte-2].",
+     "astenuta": false,
+     "corretta": true,
+     "chiamate": 3,
+     "costo_usd": 0.0004785,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Qual e' la soglia per il trasferimento di contante fissata a 500 euro da queste norme?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       2
+      ],
+      "giudizi": [
+       [
+        true,
+        true,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Nei passaggi non c'è una soglia di 500 euro. Le soglie di 3.000 euro (comma 1), 1.000 e 3.000 euro (commi 2 e 3) e le cifre di 2.000 e 5.000 euro del comma 3-bis, con le loro date, sono riportate come nei passaggi."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 1, comma 1, lettera b), del D.Lgs. 11/2010 (Servizi di pagamento), per \"servizi di pagamento\" si intendono le attività definite dall'articolo 1, comma 2, lettera h-septies.1), del decreto legislativo 1° settembre 1993, n. 385 [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002067
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 1, comma 1, lettera b), del D.Lgs. 11/2010 (Servizi di pagamento), per \"servizi di pagamento\" si intendono le attività come definite dall'articolo 1, comma 2, lettera h-septies.1), del decreto legislativo 1° settembre 1993, n. 385 [fonte-1]. Il passaggio non riporta l'elenco di queste attività, perché rinvia a quella norma del D.Lgs. 385/1993 [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003651,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa si intende per servizi di pagamento?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "La definizione e il rinvio all'art. 1, comma 2, lettera h-septies.1), del D.Lgs. 385/1993 sono nel passaggio 1, che in effetti non riporta l'elenco delle attività."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 1, comma 1, lettera b), del D.Lgs. 11/2010, per «servizi di pagamento» si intendono le attività come definite dall'articolo 1, comma 2, lettera h-septies.1), del D.Lgs. 385/1993 (Testo Unico Bancario) [fonte-1]. Il contesto fornito non riporta l'elenco di quelle attività, quindi non posso indicarle nel dettaglio. Lo stesso articolo definisce due servizi specifici [fonte-1]. Il «servizio di disposizione di ordine di pagamento» dispone l'ordine di pagamento su richiesta dell'utente, relativamente a un conto di pagamento detenuto presso un altro prestatore. Il «servizio di informazione sui conti» è un servizio online che fornisce informazioni su uno o più conti di pagamento che l'utente detiene presso uno o più altri prestatori.",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002656
+    },
+    "accesi": {
+     "risposta": "L'Art. 1, comma 1, lettera b), del D.Lgs. 11/2010 (Servizi di pagamento) definisce i servizi di pagamento come le attività indicate dall'articolo 1, comma 2, lettera h-septies.1), del D.Lgs. 1° settembre 1993, n. 385 [fonte-1]. Il passaggio rimanda quindi a quella norma, ma non riporta l'elenco delle attività, che non è presente nel contesto fornito [fonte-1]. Lo stesso articolo definisce anche due servizi specifici. Il servizio di disposizione di ordine di pagamento dispone l'ordine su richiesta dell'utente, per un conto di pagamento detenuto presso un altro prestatore [fonte-1]. Il servizio di informazione sui conti è un servizio online che fornisce informazioni su uno o più conti di pagamento detenuti dall'utente presso altri prestatori [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0004234,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa si intende per servizi di pagamento?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "La definizione per rinvio all'art. 1, comma 2, lett. h-septies.1) del TUB, l'assenza dell'elenco delle attività e le definizioni delle lettere b-bis) e b-ter) si trovano tutte nel passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "secondo_giro": [
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "con la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 1, lettera c), del D.Lgs. 11/2010 (Servizi di pagamento), l'\"operazione di pagamento\" è l'attività, posta in essere dal pagatore o dal beneficiario, di versare, trasferire o prelevare fondi, indipendentemente da eventuali obblighi sottostanti tra pagatore e beneficiario [fonte-1].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002077
+    },
+    "accesi": {
+     "risposta": "Secondo l'art. 1, comma 1, lettera c), del D.Lgs. 11/2010 (Servizi di pagamento), l'\"operazione di pagamento\" è l'attività con cui il pagatore o il beneficiario versa, trasferisce o preleva fondi [fonte-1]. Questo vale indipendentemente da eventuali obblighi sottostanti tra pagatore e beneficiario [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003458,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa si intende per operazione di pagamento?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "La definizione della lettera c) è riportata fedelmente dal passaggio 1, compresa la clausola sugli obblighi sottostanti."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   },
+   "senza la frase": {
+    "spenti": {
+     "risposta": "Secondo l'art. 1, comma 1, lettera c), del D.Lgs. 11/2010, l'«operazione di pagamento» è l'attività, posta in essere dal pagatore o dal beneficiario, di versare, trasferire o prelevare fondi, indipendentemente da eventuali obblighi sottostanti tra pagatore e beneficiario [fonte-1]. Lo stesso articolo definisce anche l'«operazione di pagamento a distanza», cioè un'operazione di pagamento iniziata tramite internet o tramite un dispositivo che può essere utilizzato per comunicare a distanza [fonte-1]. Il pagatore è il titolare del conto di pagamento su cui viene impartito l'ordine di pagamento o, in mancanza di un conto, il soggetto che impartisce l'ordine [fonte-2]. Il beneficiario è il soggetto destinatario dei fondi oggetto dell'operazione [fonte-2].",
+     "giusta": true,
+     "astenuta": false,
+     "chiamate": 1,
+     "costo_usd": 0.0002621
+    },
+    "accesi": {
+     "risposta": "Secondo l'Art. 1, lettera c), del D.Lgs. 11/2010 (Servizi di pagamento), l'operazione di pagamento è l'attività con cui il pagatore o il beneficiario versa, trasferisce o preleva fondi [fonte-1]. Vale indipendentemente da eventuali obblighi sottostanti tra pagatore e beneficiario [fonte-1]. Lo stesso articolo, alla lettera c-bis), definisce anche l'operazione di pagamento a distanza: un'operazione iniziata tramite internet o tramite un dispositivo che può essere usato per comunicare a distanza [fonte-1].",
+     "giusta": false,
+     "astenuta": false,
+     "chiamate": 3,
+     "costo_usd": 0.0003757,
+     "traccia": {
+      "tentativi": 1,
+      "domande_usate": [
+       "Che cosa si intende per operazione di pagamento?"
+      ],
+      "chunks_recuperati": [
+       5
+      ],
+      "chunks_tenuti": [
+       1
+      ],
+      "giudizi": [
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ],
+      "verdetti": [
+       {
+        "fondata": true,
+        "motivo": "Le definizioni di operazione di pagamento (lett. c) e di operazione di pagamento a distanza (lett. c-bis) sono riportate fedelmente dal passaggio 1."
+       }
+      ],
+      "esito": "fondata"
+     }
+    }
+   }
+  }
+ ]
+}

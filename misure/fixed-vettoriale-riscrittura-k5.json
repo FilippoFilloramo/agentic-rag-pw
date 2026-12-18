@@ -1,0 +1,493 @@
+{
+ "nome": "fixed-vettoriale-riscrittura-k5",
+ "configurazione": {
+  "vista": "fixed",
+  "recupero": "vettoriale",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "riscrittura",
+  "riassunti": false,
+  "trasformazione_condizionale": false
+ },
+ "data": "2026-12-18T16:04:44",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.5238,
+  "mrr": 0.319,
+  "ndcg_at_k": 0.2301
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 0.5,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.3155
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.6,
+   "mrr": 0.29,
+   "ndcg_at_k": 0.1802
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.25,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.25
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.7,
+   "ndcg_at_k": 0.4308
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 0.2,
+   "mrr": 0.05,
+   "ndcg_at_k": 0.0292
+  }
+ },
+ "latenza_ms": {
+  "mediana": 42.3,
+  "massima": 158.6,
+  "totale": 1045.2
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 1881,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 158.6,
+   "chunks": [
+    "fixed:tub:01014",
+    "fixed:tub:01100",
+    "fixed:tub:01072",
+    "fixed:tub:01093",
+    "fixed:tub:00193"
+   ],
+   "ricerche": [
+    "Quale materia è disciplinata dall'articolo 106 del Testo unico delle leggi in materia bancaria e creditizia?"
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 63.0,
+   "chunks": [
+    "fixed:tub:00790",
+    "fixed:tub:01072",
+    "fixed:pagamenti:00081",
+    "fixed:pagamenti:00167",
+    "fixed:tub:00769"
+   ],
+   "ricerche": [
+    "Che cosa dispone l'articolo 117 del Testo unico delle leggi in materia bancaria e creditizia in ordine alla forma dei contratti?"
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 72.3,
+   "chunks": [
+    "fixed:antiriciclaggio:00405",
+    "fixed:antiriciclaggio:00072",
+    "fixed:antiriciclaggio:00406",
+    "fixed:antiriciclaggio:00063",
+    "fixed:tub:00952"
+   ],
+   "ricerche": [
+    "Che cosa dispone l'articolo 49 del decreto legislativo recante misure per la prevenzione dell'utilizzo del sistema finanziario a scopo di riciclaggio dei proventi di attività criminose e di finanziamento del terrorismo?"
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 42.3,
+   "chunks": [
+    "fixed:tub:00013",
+    "fixed:antiriciclaggio:00383",
+    "fixed:pagamenti:00204",
+    "fixed:antiriciclaggio:00002",
+    "fixed:antiriciclaggio:00381"
+   ],
+   "ricerche": [
+    "Che cosa dispone l'articolo 11 del decreto legislativo di attuazione della direttiva relativa ai servizi di pagamento nel mercato interno?"
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.14606834984270645,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 30.2,
+   "chunks": [
+    "fixed:tub:01072",
+    "fixed:tub:01079",
+    "fixed:tub:01086",
+    "fixed:tub:00113",
+    "fixed:pagamenti:00081"
+   ],
+   "ricerche": [
+    "Quali disposizioni detta l'articolo 34 del Testo Unico delle leggi in materia bancaria e creditizia?"
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 36.7,
+   "chunks": [
+    "fixed:antiriciclaggio:00396",
+    "fixed:pagamenti:00150",
+    "fixed:pagamenti:00147",
+    "fixed:tub:00682",
+    "fixed:antiriciclaggio:00175"
+   ],
+   "ricerche": [
+    "Qual è il limite di valore oltre il quale è vietato il trasferimento di denaro contante, effettuato a qualsiasi titolo tra soggetti diversi, siano essi persone fisiche o giuridiche?"
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 31.7,
+   "chunks": [
+    "fixed:tub:00111",
+    "fixed:tub:00114",
+    "fixed:tub:01067",
+    "fixed:tub:00128",
+    "fixed:tub:00710"
+   ],
+   "ricerche": [
+    "Qual è il numero minimo dei soci di una banca di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 44.2,
+   "chunks": [
+    "fixed:tub:00114",
+    "fixed:pagamenti:00147",
+    "fixed:tub:00710",
+    "fixed:tub:00048",
+    "fixed:tub:00806"
+   ],
+   "ricerche": [
+    "Qual è il limite massimo del valore nominale complessivo delle azioni che ciascun socio di una banca di credito cooperativo può possedere?"
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 52.5,
+   "chunks": [
+    "fixed:tub:00715",
+    "fixed:tub:00706",
+    "fixed:tub:00159",
+    "fixed:tub:00701",
+    "fixed:tub:00822"
+   ],
+   "ricerche": [
+    "Quali indicazioni relative al tasso d'interesse devono essere contenute nei contratti relativi alle operazioni e ai servizi bancari?"
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.21398626473452756,
+   "pertinenti_nella_vista": 7,
+   "latenza_ms": 33.4,
+   "chunks": [
+    "fixed:tub:00514",
+    "fixed:tub:00496",
+    "fixed:antiriciclaggio:00342",
+    "fixed:tub:00924",
+    "fixed:tub:00800"
+   ],
+   "ricerche": [
+    "Quali attività possono essere esercitate dagli intermediari finanziari oltre all'attività di concessione di finanziamenti sotto qualsiasi forma?"
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 35.3,
+   "chunks": [
+    "fixed:tub:01067",
+    "fixed:tub:00090",
+    "fixed:tub:01075",
+    "fixed:tub:00111",
+    "fixed:tub:00127"
+   ],
+   "ricerche": [
+    "Ai soci delle banche di credito cooperativo si applicano disposizioni in materia di diritto di recesso previste per i soci delle banche popolari?"
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 31.8,
+   "chunks": [
+    "fixed:tub:00043",
+    "fixed:tub:00044",
+    "fixed:antiriciclaggio:00015",
+    "fixed:tub:00048",
+    "fixed:tub:00259"
+   ],
+   "ricerche": [
+    "Quali disposizioni si applicano alle obbligazioni convertibili in azioni proprie emesse dalle banche?"
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 35.5,
+   "chunks": [
+    "fixed:tub:00736",
+    "fixed:tub:00141",
+    "fixed:tub:00114",
+    "fixed:tub:00373",
+    "fixed:tub:00099"
+   ],
+   "ricerche": [
+    "Nel caso di recesso del socio da una banca popolare, restano fermi taluni obblighi?"
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 42.4,
+   "chunks": [
+    "fixed:tub:00128",
+    "fixed:tub:01080",
+    "fixed:tub:00954",
+    "fixed:tub:00125",
+    "fixed:tub:00159"
+   ],
+   "ricerche": [
+    "Il Comitato interministeriale per il credito e il risparmio può stabilire, con propria deliberazione, modalità di carattere generale in materia bancaria?"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 6,
+   "latenza_ms": 38.9,
+   "chunks": [
+    "fixed:pagamenti:00090",
+    "fixed:antiriciclaggio:00397",
+    "fixed:pagamenti:00147",
+    "fixed:tub:00596",
+    "fixed:tub:00881"
+   ],
+   "ricerche": [
+    "Qual è il limite al trasferimento di denaro contante effettuato da una persona fisica a favore del proprio cognato senza il tramite di banche o di altri intermediari abilitati?"
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 11,
+   "latenza_ms": 43.0,
+   "chunks": [
+    "fixed:pagamenti:00105",
+    "fixed:pagamenti:00080",
+    "fixed:pagamenti:00071",
+    "fixed:pagamenti:00111",
+    "fixed:pagamenti:00069"
+   ],
+   "ricerche": [
+    "Entro quale termine il prestatore di servizi di pagamento è tenuto a rimborsare al pagatore l'importo delle operazioni di pagamento non autorizzate, eseguite mediante l'utilizzo fraudolento di una carta di pagamento clonata e addebitate sul conto di pagamento fino ad azzerarne le disponibilità?"
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 42.3,
+   "chunks": [
+    "fixed:pagamenti:00071",
+    "fixed:antiriciclaggio:00411",
+    "fixed:tub:00897",
+    "fixed:tub:00596",
+    "fixed:pagamenti:00077"
+   ],
+   "ricerche": [
+    "È valido il documento sottoscritto dal cliente su richiesta della banca qualora la banca non abbia consegnato al cliente un esemplare del documento medesimo?"
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.43067655807339306,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 36.8,
+   "chunks": [
+    "fixed:tub:00935",
+    "fixed:tub:00111",
+    "fixed:tub:00762",
+    "fixed:tub:00114",
+    "fixed:tub:00732"
+   ],
+   "ricerche": [
+    "Quali limiti sono previsti al numero di azioni che un soggetto ammesso come socio può sottoscrivere o detenere in una banca di credito cooperativo?"
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 30.0,
+   "chunks": [
+    "fixed:tub:00496",
+    "fixed:tub:00514",
+    "fixed:antiriciclaggio:00342",
+    "fixed:tub:00955",
+    "fixed:antiriciclaggio:00007"
+   ],
+   "ricerche": [
+    "Quale autorità esercita la vigilanza sugli intermediari finanziari che esercitano nei confronti del pubblico l'attività di concessione di finanziamenti?"
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 10,
+   "latenza_ms": 63.4,
+   "chunks": [
+    "fixed:pagamenti:00001",
+    "fixed:tub:00874",
+    "fixed:pagamenti:00040",
+    "fixed:pagamenti:00094",
+    "fixed:pagamenti:00011"
+   ],
+   "ricerche": [
+    "Che cosa si intende per servizi di pagamento ai sensi della disciplina dei servizi di pagamento nel mercato interno?"
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.6309297535714575,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 80.9,
+   "chunks": [
+    "fixed:pagamenti:00006",
+    "fixed:pagamenti:00001",
+    "fixed:pagamenti:00040",
+    "fixed:pagamenti:00094",
+    "fixed:pagamenti:00011"
+   ],
+   "ricerche": [
+    "Quale è la definizione di operazione di pagamento ai sensi della disciplina dei servizi di pagamento?"
+   ]
+  }
+ ],
+ "paragone": "fixed-vettoriale-k5"
+}

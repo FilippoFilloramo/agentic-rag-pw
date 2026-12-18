@@ -1,4 +1,4 @@
-# src/services/rag_service.py — il RAG di partenza: cerca per ruolo, genera citando, o si astiene
+﻿# src/services/rag_service.py — il RAG di partenza: cerca per ruolo, genera citando, o si astiene
 import asyncio
 import hashlib
 import logging
@@ -16,6 +16,7 @@ from src.llm.rerank import Reranker
 from src.llm.types import Message
 from src.services.rag_config import RAGConfig
 from src.services.retrieval_service import RetrievalResult, RetrievalService
+from src.services.trasformazioni import serve_trasformazione, testi_di_ricerca
 from src.types.domanda import Fonte
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,10 @@ PARTENZA = RAGConfig()
 VISTA_DI_PARTENZA = PARTENZA.vista
 RICERCA_DI_PARTENZA = PARTENZA.recupero
 PROMPT_SISTEMA = "rag_sistema_v1"
+# La migliore configurazione fissa della prima giornata senza reranker, con il criterio del
+# banco (hit@5, poi MRR, poi nDCG@5): il reranker la batte, ma con una decina di secondi di
+# latenza per domanda su CPU, e per questo è un'estensione.
+MIGLIORE = RAGConfig(vista="contextual", recupero="lessicale")
 
 RIFIUTO = "Non ho trovato informazioni sufficienti nei documenti disponibili."
 MARCATORE = re.compile(r"\[fonte-(\d+)\]")
@@ -49,17 +54,28 @@ def messaggi_rag(prompt: str, domanda: str, chunks: list[RetrievalResult]) -> li
     ]
 
 
-def chiave_risposta(domanda: str) -> str:
-    """La chiave stabile della risposta: l'id della domanda nel golden set, se c'è.
-
-    Non il testo del prompt: il prompt contiene i chunk recuperati, e basterebbe un chunking
-    diverso a far mancare la risposta senza dire perché.
-    """
+def id_stabile(domanda: str) -> str:
+    """L'id della domanda nel golden set, se c'è; altrimenti un'impronta del suo testo."""
     id_caso = id_della_domanda(domanda)
     if id_caso is not None:
-        return f"risposta_base:{id_caso}"
-    impronta = hashlib.sha256(normalizza(domanda).encode("utf-8")).hexdigest()[:12]
-    return f"risposta_base:domanda-{impronta}"
+        return id_caso
+    return "domanda-" + hashlib.sha256(normalizza(domanda).encode("utf-8")).hexdigest()[:12]
+
+
+def chiave_risposta(
+    domanda: str, config: RAGConfig = PARTENZA, prompt: str = PROMPT_SISTEMA
+) -> str:
+    """La chiave stabile della risposta: la domanda, la configurazione, il prompt.
+
+    Non il testo del prompt: il prompt contiene i chunk recuperati, e basterebbe un chunking
+    diverso a far mancare la risposta senza dire perché. Le risposte del RAG di partenza
+    tengono la loro chiave breve, qualunque sia il k.
+    """
+    if RAGConfig(**{**config.model_dump(), "k": PARTENZA.k}) == PARTENZA and (
+        prompt == PROMPT_SISTEMA
+    ):
+        return f"risposta_base:{id_stabile(domanda)}"
+    return f"risposta:{prompt}:{config.nome}:{id_stabile(domanda)}"
 
 
 def citazioni(risposta: str, chunks: list[RetrievalResult]) -> list[Fonte]:
@@ -117,6 +133,7 @@ class RAGService:
         config: RAGConfig,
         soglia: float,
         reranker: Reranker | None = None,
+        nome_prompt: str = PROMPT_SISTEMA,
     ) -> None:
         self.retrieval = retrieval
         self.embedder = embedder
@@ -125,8 +142,14 @@ class RAGService:
         self.config = config
         self.soglia = soglia
         self.reranker = reranker
+        self.nome_prompt = nome_prompt
 
     async def recupera(self, domanda: str, role: str) -> list[RetrievalResult]:
+        ricerche = None
+        if serve_trasformazione(
+            self.config.trasformazione, domanda, [], self.config.trasformazione_condizionale
+        ):  # la domanda, trasformata dal modello
+            ricerche = await testi_di_ricerca(self.config.trasformazione, domanda, [], self.llm)
         return await self.retrieval.recupera(
             self.config,
             domanda,
@@ -134,6 +157,7 @@ class RAGService:
             embedder=self.embedder,
             soglia=self.soglia,
             reranker=self.reranker,
+            ricerche=ricerche,
         )
 
     async def rispondi(self, domanda: str, user: UserContext) -> Esito:
@@ -168,7 +192,9 @@ class RAGService:
         try:
             async with asyncio.timeout(self.TIMEOUT_GENERAZIONE_S):
                 r = await self.llm.complete(
-                    messaggi, max_tokens=500, chiave=chiave_risposta(domanda)
+                    messaggi,
+                    max_tokens=500,
+                    chiave=chiave_risposta(domanda, self.config, self.nome_prompt),
                 )
         except (LLMProviderError, TimeoutError):
             # Il fornitore non risponde: si consegnano i chunk, dichiarando che non è una

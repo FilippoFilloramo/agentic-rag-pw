@@ -20,18 +20,20 @@ from src.llm.embedding import Embedder
 from src.llm.replay import Provenienza, RigaArtefatto, RispostaRegistrata
 from src.llm.types import LLMResponse, Message, impronta_messaggi
 
+
 @dataclass
 class Chunk:
     """Un chunk pronto per l'indice, prima dell'embedding."""
 
     id: str
-    document_id: str
+    document_id: str | None  # vuoto per un riassunto, che viene da più articoli
     chunk_index: int
     vista: str
     content: str
     percorso: list[str]
     visibility: str
     metadata: dict[str, Any] = field(default_factory=dict)
+    livello: int = 0  # il piano dell'albero RAPTOR: 0 le foglie, 1 e 2 i riassunti
 
 
 def indicizzabile(doc: Document) -> bool:
@@ -282,7 +284,7 @@ class IngestService:
                         document_id=f.document_id,
                         chunk_index=f.chunk_index,
                         vista=f.vista,
-                        livello=0,
+                        livello=f.livello,
                         percorso=f.percorso,
                         content=f.content,
                         embedding=v,

@@ -1,0 +1,226 @@
+{
+ "data": "2026-12-18T16:05:53",
+ "domande": [
+  "T-01",
+  "T-02",
+  "T-03",
+  "T-04"
+ ],
+ "configurazioni": [
+  {
+   "base": "fixed-vettoriale-k5",
+   "nuda": {
+    "metriche": {
+     "hit_at_k": 0.0,
+     "mrr": 0.0,
+     "ndcg_at_k": 0.0
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 0
+    }
+   },
+   "riscritta": {
+    "metriche": {
+     "hit_at_k": 0.25,
+     "mrr": 0.25,
+     "ndcg_at_k": 0.25
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 1
+    },
+    "ricerche": {
+     "T-01": [
+      "Qual è il numero minimo dei soci di una banca popolare?"
+     ],
+     "T-02": [
+      "Il divieto di trasferimento di denaro contante tra soggetti diversi oltre la soglia previsto dal decreto antiriciclaggio si applica anche quando una delle parti del trasferimento è una banca?"
+     ],
+     "T-03": [
+      "Quale autorità è competente a revocare l'autorizzazione all'esercizio dell'attività bancaria?"
+     ],
+     "T-04": [
+      "Chi sopporta le perdite derivanti da operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata, qualora l'utilizzatore abbia agito in mala fede?"
+     ]
+    }
+   }
+  },
+  {
+   "base": "fixed-ibrido-k5",
+   "nuda": {
+    "metriche": {
+     "hit_at_k": 0.0,
+     "mrr": 0.0,
+     "ndcg_at_k": 0.0
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 0
+    }
+   },
+   "riscritta": {
+    "metriche": {
+     "hit_at_k": 0.75,
+     "mrr": 0.4375,
+     "ndcg_at_k": 0.5154
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 2,
+     "T-03": 4,
+     "T-04": 1
+    },
+    "ricerche": {
+     "T-01": [
+      "Qual è il numero minimo dei soci di una banca popolare?"
+     ],
+     "T-02": [
+      "Il divieto di trasferimento di denaro contante tra soggetti diversi oltre la soglia previsto dal decreto antiriciclaggio si applica anche quando una delle parti del trasferimento è una banca?"
+     ],
+     "T-03": [
+      "Quale autorità è competente a revocare l'autorizzazione all'esercizio dell'attività bancaria?"
+     ],
+     "T-04": [
+      "Chi sopporta le perdite derivanti da operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata, qualora l'utilizzatore abbia agito in mala fede?"
+     ]
+    }
+   }
+  },
+  {
+   "base": "hierarchical-ibrido-k5",
+   "nuda": {
+    "metriche": {
+     "hit_at_k": 0.0,
+     "mrr": 0.0,
+     "ndcg_at_k": 0.0
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 0
+    }
+   },
+   "riscritta": {
+    "metriche": {
+     "hit_at_k": 1.0,
+     "mrr": 0.4458,
+     "ndcg_at_k": 0.5794
+    },
+    "posizioni": {
+     "T-01": 3,
+     "T-02": 5,
+     "T-03": 1,
+     "T-04": 4
+    },
+    "ricerche": {
+     "T-01": [
+      "Qual è il numero minimo dei soci di una banca popolare?"
+     ],
+     "T-02": [
+      "Il divieto di trasferimento di denaro contante tra soggetti diversi oltre la soglia previsto dal decreto antiriciclaggio si applica anche quando una delle parti del trasferimento è una banca?"
+     ],
+     "T-03": [
+      "Quale autorità è competente a revocare l'autorizzazione all'esercizio dell'attività bancaria?"
+     ],
+     "T-04": [
+      "Chi sopporta le perdite derivanti da operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata, qualora l'utilizzatore abbia agito in mala fede?"
+     ]
+    }
+   }
+  },
+  {
+   "base": "contextual-ibrido-k5",
+   "nuda": {
+    "metriche": {
+     "hit_at_k": 0.0,
+     "mrr": 0.0,
+     "ndcg_at_k": 0.0
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 0
+    }
+   },
+   "riscritta": {
+    "metriche": {
+     "hit_at_k": 1.0,
+     "mrr": 0.625,
+     "ndcg_at_k": 0.7282
+    },
+    "posizioni": {
+     "T-01": 2,
+     "T-02": 2,
+     "T-03": 1,
+     "T-04": 2
+    },
+    "ricerche": {
+     "T-01": [
+      "Qual è il numero minimo dei soci di una banca popolare?"
+     ],
+     "T-02": [
+      "Il divieto di trasferimento di denaro contante tra soggetti diversi oltre la soglia previsto dal decreto antiriciclaggio si applica anche quando una delle parti del trasferimento è una banca?"
+     ],
+     "T-03": [
+      "Quale autorità è competente a revocare l'autorizzazione all'esercizio dell'attività bancaria?"
+     ],
+     "T-04": [
+      "Chi sopporta le perdite derivanti da operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata, qualora l'utilizzatore abbia agito in mala fede?"
+     ]
+    }
+   }
+  },
+  {
+   "base": "contextual-lessicale-k5",
+   "nuda": {
+    "metriche": {
+     "hit_at_k": 0.0,
+     "mrr": 0.0,
+     "ndcg_at_k": 0.0
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 0,
+     "T-03": 0,
+     "T-04": 0
+    }
+   },
+   "riscritta": {
+    "metriche": {
+     "hit_at_k": 0.75,
+     "mrr": 0.2583,
+     "ndcg_at_k": 0.3794
+    },
+    "posizioni": {
+     "T-01": 0,
+     "T-02": 3,
+     "T-03": 2,
+     "T-04": 5
+    },
+    "ricerche": {
+     "T-01": [
+      "Qual è il numero minimo dei soci di una banca popolare?"
+     ],
+     "T-02": [
+      "Il divieto di trasferimento di denaro contante tra soggetti diversi oltre la soglia previsto dal decreto antiriciclaggio si applica anche quando una delle parti del trasferimento è una banca?"
+     ],
+     "T-03": [
+      "Quale autorità è competente a revocare l'autorizzazione all'esercizio dell'attività bancaria?"
+     ],
+     "T-04": [
+      "Chi sopporta le perdite derivanti da operazioni di pagamento non autorizzate, eseguite con una carta di pagamento clonata, qualora l'utilizzatore abbia agito in mala fede?"
+     ]
+    }
+   }
+  }
+ ]
+}

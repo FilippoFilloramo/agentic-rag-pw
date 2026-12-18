@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from src.api.domanda import CONFIGURAZIONI
 from src.exceptions import RispostaNonRegistrataError
 from src.lib.golden import carica_casi
 from src.llm.replay import (
@@ -15,7 +16,7 @@ from src.llm.replay import (
     scrivi_artefatti,
 )
 from src.llm.types import Message, impronta_messaggi
-from src.services.rag_service import chiave_risposta
+from src.services.rag_service import PROMPT_SISTEMA, chiave_risposta
 
 MESSAGGI = [Message(role="system", content="regole"), Message(role="user", content="domanda")]
 
@@ -86,6 +87,9 @@ def test_gli_artefatti_del_progetto_coprono_tutto_il_golden_set():
     """Il flusso offline regge su ogni domanda di prova: una risposta registrata per ciascuna,
     con la provenienza scritta."""
     artefatti = leggi_artefatti(Path("data/generati"))
-    for caso in carica_casi():
+    migliore = CONFIGURAZIONI["migliore"]
+    for caso in (c for c in carica_casi() if not c.storia):  # le multi-turno non vanno da sole
         riga_ = artefatti[chiave_risposta(caso.domanda)]
         assert riga_.provenienza.modello and riga_.provenienza.messaggi
+        # e la modalità migliore di POST /domanda: senza, in replay sarebbe un 503
+        assert chiave_risposta(caso.domanda, migliore, PROMPT_SISTEMA) in artefatti, caso.id

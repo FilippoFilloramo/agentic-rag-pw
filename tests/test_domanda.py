@@ -12,12 +12,12 @@ from src.llm.replay import (
     RispostaRegistrata,
     scrivi_artefatti,
 )
-from src.llm.types import impronta_messaggi
+from src.llm.types import LLMResponse, impronta_messaggi
 from src.main import app
 from src.services.rag_service import PROMPT_SISTEMA, chiave_risposta, messaggi_rag
 from src.services.retrieval_service import RetrievalService
 from tests.conftest import DOMANDA_RISERVATA
-from tests.finti import EmbedderFinto, ModelloFisso
+from tests.finti import EmbedderFinto, ModelloFisso, ModelloScriptato, risposta_con_strumento
 
 
 def intestazione(utente: str, ruolo: str) -> dict[str, str]:
@@ -158,3 +158,52 @@ async def test_in_replay_la_risposta_registrata_torna_con_la_sua_provenienza(
         "/domanda", json={"domanda": DOMANDA_RISERVATA}, headers=intestazione("grossi", "admin")
     )
     assert r.json()["registrazione"]["contesto_cambiato"] is True
+
+
+async def test_la_configurazione_migliore_si_chiede_per_nome_e_il_ruolo_no(client, indice_di_prova):
+    con_modello(ModelloFisso("Secondo la norma [fonte-1]."))
+    r = await client.post(
+        "/domanda",
+        json={"domanda": DOMANDA_RISERVATA, "modalita": "migliore"},
+        headers=intestazione("mbianchi", "operator"),
+    )
+    configurazione = r.json()["configurazione"]
+    assert (configurazione["modalita"], configurazione["vista"]) == ("migliore", "contextual")
+    assert configurazione["ricerca"] == "lessicale"
+    # la vista contestuale di prova è vuota: niente chunk, il modello non si chiama
+    assert r.json()["astenuta"] is True
+    sbagliata = await client.post(
+        "/domanda",
+        json={"domanda": DOMANDA_RISERVATA, "modalita": "agente", "ruolo": "admin"},
+        headers=intestazione("mbianchi", "operator"),
+    )
+    assert sbagliata.status_code == 422
+
+
+async def test_l_agente_cerca_con_il_ruolo_del_token(client, indice_di_prova):
+    """Lo stesso modello che chiede la stessa ricerca, due token: le fonti seguono il token."""
+
+    def copione() -> ModelloScriptato:
+        return ModelloScriptato(
+            [
+                risposta_con_strumento("cerca", {"domanda": DOMANDA_RISERVATA, "vista": "fixed"}),
+                LLMResponse(content="La procedura [fixed:prova:00001].", model="finto"),
+            ]
+        )
+
+    esiti = {}
+    for utente, ruolo in (("mbianchi", "operator"), ("grossi", "compliance_lead")):
+        con_modello(copione())
+        r = await client.post(
+            "/domanda",
+            json={"domanda": DOMANDA_RISERVATA, "modalita": "agente"},
+            headers=intestazione(utente, ruolo),
+        )
+        assert r.status_code == 200
+        esiti[ruolo] = r.json()
+    assert esiti["operator"]["fonti"] == []
+    assert esiti["compliance_lead"]["fonti"][0]["chunk_id"] == "fixed:prova:00001"
+    configurazione = esiti["operator"]["configurazione"]
+    assert (configurazione["modalita"], configurazione["passi"]) == ("agente", 2)
+    assert configurazione["uscita"] == "model"
+    assert configurazione["ricerche"] == [{"domanda": DOMANDA_RISERVATA, "vista": "fixed"}]

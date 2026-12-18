@@ -1,0 +1,430 @@
+{
+ "nome": "hierarchical-vettoriale-raptor-k5",
+ "configurazione": {
+  "vista": "hierarchical",
+  "recupero": "vettoriale",
+  "rerank": false,
+  "k": 5,
+  "trasformazione": "nessuna",
+  "riassunti": true,
+  "trasformazione_condizionale": false
+ },
+ "data": "2026-12-18T16:05:33",
+ "domande": 21,
+ "metriche": {
+  "hit_at_k": 0.3333,
+  "mrr": 0.1976,
+  "ndcg_at_k": 0.1435
+ },
+ "per_famiglia": {
+  "base": {
+   "domande": 2,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0
+  },
+  "colloquiale": {
+   "domande": 5,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0
+  },
+  "contestuale": {
+   "domande": 4,
+   "hit_at_k": 0.5,
+   "mrr": 0.3,
+   "ndcg_at_k": 0.3467
+  },
+  "gerarchico": {
+   "domande": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.59,
+   "ndcg_at_k": 0.3254
+  },
+  "lessicale": {
+   "domande": 5,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0
+  }
+ },
+ "latenza_ms": {
+  "mediana": 25.9,
+  "massima": 136.9,
+  "totale": 735.2
+ },
+ "ambiente": {
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "fastembed": "0.9.1",
+  "reranker": null,
+  "frasi_di_contesto": null,
+  "chunks_nella_vista": 2244,
+  "chunking": [
+   1000,
+   200
+  ],
+  "soglia_similarita": 0.25,
+  "candidati": 50,
+  "ruolo": "operator"
+ },
+ "per_domanda": [
+  {
+   "id": "L-01",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 3,
+   "latenza_ms": 26.5,
+   "chunks": [
+    "hierarchical:tub:00266",
+    "raptor:L1:6045492e131c",
+    "hierarchical:tub:01266",
+    "hierarchical:tub:00954",
+    "raptor:L1:92a8cf9c24e5"
+   ]
+  },
+  {
+   "id": "L-02",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 27.7,
+   "chunks": [
+    "hierarchical:tub:00535",
+    "hierarchical:tub:01096",
+    "hierarchical:tub:00912",
+    "hierarchical:tub:00954",
+    "hierarchical:tub:01020"
+   ]
+  },
+  {
+   "id": "L-03",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 24.0,
+   "chunks": [
+    "hierarchical:antiriciclaggio:00580",
+    "hierarchical:antiriciclaggio:00478",
+    "raptor:L1:10a75b211f1f",
+    "hierarchical:antiriciclaggio:00494",
+    "hierarchical:antiriciclaggio:00547"
+   ]
+  },
+  {
+   "id": "L-04",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 21.8,
+   "chunks": [
+    "hierarchical:pagamenti:00226",
+    "hierarchical:antiriciclaggio:00478",
+    "hierarchical:pagamenti:00037",
+    "hierarchical:antiriciclaggio:00001",
+    "hierarchical:pagamenti:00204"
+   ]
+  },
+  {
+   "id": "L-05",
+   "categoria": "lessicale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 22.2,
+   "chunks": [
+    "hierarchical:tub:00096",
+    "hierarchical:tub:00099",
+    "hierarchical:antiriciclaggio:00318",
+    "hierarchical:tub:00112",
+    "hierarchical:tub:00870"
+   ]
+  },
+  {
+   "id": "G-01",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 28.3,
+   "chunks": [
+    "hierarchical:antiriciclaggio:00415",
+    "hierarchical:antiriciclaggio:00420",
+    "hierarchical:pagamenti:00105",
+    "hierarchical:tub:01134",
+    "raptor:L1:cf5ce803493b"
+   ]
+  },
+  {
+   "id": "G-02",
+   "categoria": "gerarchico",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 0.3391602052736161,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 25.7,
+   "chunks": [
+    "hierarchical:tub:00151",
+    "hierarchical:tub:00144",
+    "hierarchical:tub:01343",
+    "hierarchical:tub:00152",
+    "hierarchical:tub:00147"
+   ]
+  },
+  {
+   "id": "G-03",
+   "categoria": "gerarchico",
+   "posizione": 4,
+   "hit_at_k": 1.0,
+   "mrr": 0.25,
+   "ndcg_at_k": 0.43067655807339306,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 31.4,
+   "chunks": [
+    "hierarchical:tub:01362",
+    "hierarchical:tub:00154",
+    "hierarchical:tub:00149",
+    "hierarchical:tub:00151",
+    "hierarchical:tub:01279"
+   ]
+  },
+  {
+   "id": "G-04",
+   "categoria": "gerarchico",
+   "posizione": 2,
+   "hit_at_k": 1.0,
+   "mrr": 0.5,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 2,
+   "latenza_ms": 28.3,
+   "chunks": [
+    "hierarchical:tub:00926",
+    "hierarchical:tub:00914",
+    "hierarchical:tub:00938",
+    "hierarchical:tub:00929",
+    "hierarchical:pagamenti:00181"
+   ]
+  },
+  {
+   "id": "G-05",
+   "categoria": "gerarchico",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.13120507751234178,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 25.9,
+   "chunks": [
+    "hierarchical:tub:01022",
+    "hierarchical:tub:01189",
+    "hierarchical:tub:00692",
+    "hierarchical:tub:00645",
+    "hierarchical:tub:00646"
+   ]
+  },
+  {
+   "id": "C-01",
+   "categoria": "contestuale",
+   "posizione": 5,
+   "hit_at_k": 1.0,
+   "mrr": 0.2,
+   "ndcg_at_k": 0.38685280723454163,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 30.4,
+   "chunks": [
+    "raptor:L1:456b00f797b7",
+    "hierarchical:tub:00152",
+    "hierarchical:tub:00120",
+    "raptor:L1:404ad66f5ee7",
+    "hierarchical:tub:00151"
+   ]
+  },
+  {
+   "id": "C-02",
+   "categoria": "contestuale",
+   "posizione": 1,
+   "hit_at_k": 1.0,
+   "mrr": 1.0,
+   "ndcg_at_k": 1.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 29.1,
+   "chunks": [
+    "hierarchical:tub:00055",
+    "hierarchical:tub:00053",
+    "hierarchical:tub:00054",
+    "hierarchical:tub:00880",
+    "hierarchical:tub:00056"
+   ]
+  },
+  {
+   "id": "C-03",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 91.4,
+   "chunks": [
+    "hierarchical:tub:00191",
+    "hierarchical:tub:00945",
+    "raptor:L1:42ed84aa5fb0",
+    "hierarchical:tub:00185",
+    "hierarchical:tub:00589"
+   ]
+  },
+  {
+   "id": "C-04",
+   "categoria": "contestuale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 136.9,
+   "chunks": [
+    "raptor:L1:47018b41e9fb",
+    "hierarchical:tub:00940",
+    "raptor:L1:404ad66f5ee7",
+    "raptor:L1:6ff5ebe2df51",
+    "raptor:L1:88119cf08cf0"
+   ]
+  },
+  {
+   "id": "Q-01",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 51.3,
+   "chunks": [
+    "hierarchical:tub:01080",
+    "hierarchical:tub:01037",
+    "hierarchical:tub:00764",
+    "hierarchical:antiriciclaggio:00420",
+    "hierarchical:tub:00141"
+   ]
+  },
+  {
+   "id": "Q-02",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 5,
+   "latenza_ms": 22.8,
+   "chunks": [
+    "hierarchical:tub:01037",
+    "hierarchical:tub:00574",
+    "hierarchical:tub:00264",
+    "hierarchical:tub:01245",
+    "hierarchical:tub:01342"
+   ]
+  },
+  {
+   "id": "Q-03",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 24.0,
+   "chunks": [
+    "hierarchical:tub:00764",
+    "hierarchical:tub:00847",
+    "hierarchical:tub:00060",
+    "hierarchical:tub:00062",
+    "hierarchical:antiriciclaggio:00427"
+   ]
+  },
+  {
+   "id": "Q-04",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 25.4,
+   "chunks": [
+    "hierarchical:tub:00123",
+    "hierarchical:tub:00141",
+    "hierarchical:tub:00154",
+    "hierarchical:tub:00694",
+    "raptor:L1:9d6554323e80"
+   ]
+  },
+  {
+   "id": "Q-05",
+   "categoria": "colloquiale",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 3,
+   "latenza_ms": 22.2,
+   "chunks": [
+    "hierarchical:tub:00694",
+    "hierarchical:tub:00191",
+    "hierarchical:tub:01362",
+    "hierarchical:tub:00192",
+    "hierarchical:tub:00170"
+   ]
+  },
+  {
+   "id": "B-01",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 9,
+   "latenza_ms": 18.7,
+   "chunks": [
+    "hierarchical:tub:00845",
+    "raptor:L1:17870c2a682c",
+    "hierarchical:pagamenti:00001",
+    "hierarchical:pagamenti:00003",
+    "hierarchical:tub:01103"
+   ]
+  },
+  {
+   "id": "B-02",
+   "categoria": "base",
+   "posizione": 0,
+   "hit_at_k": 0.0,
+   "mrr": 0.0,
+   "ndcg_at_k": 0.0,
+   "pertinenti_nella_vista": 1,
+   "latenza_ms": 21.2,
+   "chunks": [
+    "hierarchical:tub:01103",
+    "hierarchical:pagamenti:00107",
+    "hierarchical:pagamenti:00084",
+    "hierarchical:pagamenti:00001",
+    "raptor:L1:17870c2a682c"
+   ]
+  }
+ ],
+ "paragone": "hierarchical-vettoriale-k5"
+}
